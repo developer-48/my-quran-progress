@@ -76,7 +76,6 @@
   </div>
   <div id="q-import-error" role="alert"></div>
 </dialog>
-<dialog id="q-picker" aria-labelledby="q-pick-title"></dialog>
     <div id="q-toast" hidden class="q-toast"></div>
     <div class="q-sr" role="status" aria-live="polite"></div>
   </div>
@@ -379,7 +378,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #mq26 .q-mark[aria-pressed=mixed]{background:var(--wash);box-shadow:inset 0 0 0 1px var(--tint)}
 #mq26 .q-mark[aria-pressed=mixed]::before{content:'';position:absolute;height:3px;background:var(--tone);left:5px;bottom:1px;width:calc((100% - 10px)*var(--amount));min-width:6px;border-radius:4px}
 @media(hover:hover){
- #mq26 .q-mark:hover{border-color:var(--tone);color:var(--tone)}
 }
 #mq26 .q-foot{background:var(--wash);border-top:1px solid var(--rule);color:var(--soft);font-size:11px;padding:11px var(--pad);gap:6px;flex-wrap:wrap}
 #mq26 .q-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -391,15 +389,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #mq26 .q-editor .q-marks{width:100%;gap:10px}
 #mq26 .q-editor .q-mark{min-height:44px;font-size:14px}
 #mq26 .q-editor .q-marks{margin-top:15px}
-#mq26 .q-ranges{padding:14px var(--pad) 16px;border-top:1px solid var(--rule)}
-#mq26 .q-ranges h3{margin:0;font:inherit;font-weight:700}
-#mq26 .q-ranges small{font-size:12px;color:var(--soft);font-weight:500}
-#mq26 .q-intervals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#mq26 .q-interval{min-height:34px;min-width:42px;padding:0 12px;background:var(--pale);color:var(--green);font-size:13px;font-weight:700}
-#mq26 .q-interval[aria-pressed=true]{background:var(--mint);box-shadow:inset 0 0 0 1px var(--green)}
-#mq26 .q-interval:hover{background:var(--mint)}
-#mq26 .q-ranges summary{font-size:12px;cursor:pointer;color:var(--green);margin-top:10px}
-#mq26 .q-range-top{display:flex;align-items:baseline;gap:4px 12px;justify-content:space-between;flex-wrap:wrap}
 #mq26 .q-tabs{gap:clamp(10px,1.9cqw,20px)}
 #mq26 .q-find{max-width:185px;flex-shrink:1}
 #mq26 .q-editor .q-mark[aria-pressed=mixed]::before{height:4px}
@@ -471,7 +460,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 @media(pointer:coarse){
  #mq26 .q-theme{width:44px;height:44px}
- #mq26 .q-interval{min-height:44px;min-width:44px}
  #mq26 .q-mark,#mq26 .q-back,#mq26 .q-find,#mq26 select{min-height:44px}
 #mq26 .q-find input{font-size:16px}
 }
@@ -483,13 +471,13 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
 #mq26 .q-app{box-shadow:0 12px 55px #061e1710}
 #mq26 .q-banner{padding-top:24px;padding-bottom:24px}
 #mq26 .q-back,#mq26 .q-find input,#mq26 .q-name{font-size:1rem}
-#mq26 .q-sub,#mq26 .q-range-top small{font-size:.875rem}
+#mq26 .q-sub{font-size:.875rem}
 #mq26 .q-link-data{padding:0 14px;min-height:40px;border-radius:22px;border:1px solid #d5f1e54d;background:#0b37358c;color:#fff4d8;font-size:.875rem;font-weight:600}
 #mq26 .q-theme{height:40px;width:40px}
 #mq26 .q-link-data:hover{background:#206559}
 #mq26 .q-entry{min-height:81px}
 #mq26 .q-marks{width:362px}
-#mq26 .q-mark,#mq26 .q-interval{min-height:44px;font-size:.875rem}
+#mq26 .q-mark{min-height:44px;font-size:.875rem}
 #mq26 .q-foot{font-size:.8125rem;padding-top:14px;padding-bottom:14px}
 #mq26 .q-data-note{font-size:.875rem;line-height:1.55;padding:12px var(--pad);background:var(--sand);color:var(--gold)}
 #mq26 .q-tabs button{font-size:.875rem}
@@ -621,65 +609,70 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
 #mq26 .q-toast button{min-height:44px;font-weight:750;color:#ffe1a3;flex:none}
 #mq26 .q-toast span{overflow-wrap:anywhere}
 #mq26 .q-toast svg{width:16px}
-/* Selection */
-#mq26 .q-editor{padding:21px var(--pad) 24px}
-#mq26 .q-choice,#mq26 .q-rest-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:15px;background:var(--pale);padding:4px}
-#mq26 .q-choice button,#mq26 .q-rest-switch button{min-height:42px;border-radius:12px;color:var(--soft);font-size:14px;font-weight:650;line-height:1.2}
+/* Отметки по аятам */
+#mq26 .q-detail-counts .q-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mq26 .q-detail-counts .q-counts span:last-child{justify-self:end}
+#mq26 .q-detail-counts .q-counts .q-ic{color:#abe3c9}
+#mq26 .q-detail-counts .q-counts span:last-child .q-ic{color:#a7d6fa}
+#mq26 .q-editor{position:sticky;top:0;z-index:5;padding:14px var(--pad);background:var(--paper);box-shadow:0 1px var(--rule),0 6px 12px #00241a06}
+#mq26 .q-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:15px;background:var(--pale);padding:4px}
+#mq26 .q-choice button{min-height:44px;border-radius:12px;color:var(--soft);font-size:14px;font-weight:650;line-height:1.2}
 #mq26 .q-choice button[aria-pressed=true]{color:light-dark(#fff,#12392f);background:var(--green);box-shadow:0 2px 6px #002c2517}
-#mq26 .q-inputs{display:flex;align-items:center;gap:12px;margin:17px 0 0}
-#mq26 .q-inputs>.q-ic{color:var(--soft);width:18px;flex:none}
-#mq26 .q-number,#mq26 .q-whole{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px;flex:1;background:var(--wash);border:1px solid var(--rule);border-radius:14px;padding:10px 16px;color:var(--soft);font-size:14px;font-weight:600}
-#mq26 .q-number strong,#mq26 .q-whole span{margin-left:auto;color:var(--ink);font-weight:750;font-size:17px}
-#mq26 .q-number .q-ic{border-radius:50%;color:var(--green);width:20px;flex-shrink:0}
-#mq26 .q-whole strong,#mq26 .q-whole svg{color:var(--green)}
-#mq26 .q-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.925rem;font-weight:750;margin-top:22px}
-#mq26 .q-caption small,#mq26 .q-remaining small{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap}
-#mq26 .q-editor .q-marks{margin-top:10px}
-#mq26 .q-editor .q-mark{min-height:52px}
-#mq26 .q-ranges{padding:17px var(--pad) 22px}
-#mq26 .q-rest-switch{grid-template-columns:repeat(2,1fr);padding:3px;gap:2px;border-radius:13px}
-#mq26 .q-rest-switch button{min-height:38px;font-size:13px;padding:0 12px;border-radius:11px}
-#mq26 .q-rest-switch button[aria-pressed=true]{color:var(--green);background:var(--paper);box-shadow:0 1px 5px #0e312011}
-#mq26 .q-range-top{align-items:center;gap:10px}
-#mq26 .q-range-top h3{font-size:.925rem;font-weight:750}
-#mq26 .q-remaining{margin-top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#mq26 .q-intervals{gap:7px;margin:0}
-#mq26 .q-interval{padding-inline:16px;background:var(--mint);border-radius:12px}
-#mq26 .q-ranges summary{min-height:44px;line-height:44px;font-size:14px}
-#mq26 .q-complete{display:flex;align-items:center;gap:8px;color:var(--green);font-size:15px;font-weight:700;margin:16px 0 0}
-/* Custom number selector */
-html.q-picking{overflow:hidden}
-#mq26 #q-picker{padding:0;width:min(380px,calc(100% - 28px));border-radius:22px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #051e2144;max-height:90vh;max-height:90dvh;overflow:hidden}
-#mq26 #q-picker[open]{display:flex;flex-direction:column}
-#mq26 #q-picker::backdrop{background:#031d1bbb;backdrop-filter:blur(3px)}
-#mq26 .q-pick-top,#mq26 .q-pick-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 14px}
-#mq26 .q-pick-top h3{font-size:18px;font-weight:750;margin:0}
-#mq26 .q-pick-top span{font-size:13px;color:var(--soft)}
-#mq26 .q-dismiss{border-radius:50%;height:44px;width:44px;background:var(--pale);color:var(--green)}
-#mq26 .q-pick-tools{padding-top:0;border-bottom:1px solid var(--rule)}
-#mq26 .q-pick-tools label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--wash);border:1px solid var(--rule);border-radius:13px;color:var(--soft)}
-#mq26 .q-pick-tools label:focus-within{border-color:var(--green)}
-#mq26 .q-pick-tools input{height:44px;width:100%;font-size:16px;color:var(--ink)}
-#mq26 .q-pick-tools .q-last{border-radius:12px;min-height:46px;color:var(--green);background:var(--mint);font-size:14px;font-weight:700;padding:0 13px;flex-shrink:0}
-#mq26 #q-choices{position:relative;padding:6px;max-height:min(350px,48vh);max-height:min(350px,48dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--green) transparent;scrollbar-width:thin}
-#mq26 #q-choices p{padding:10px;color:var(--soft);font-size:14px}
-#mq26 .q-option{width:100%;min-height:47px;font-size:15px;font-weight:600;justify-content:space-between;padding:0 15px}
-#mq26 .q-option[aria-pressed=true]{background:var(--mint);color:var(--green);font-weight:750}
+#mq26 .q-caption{min-height:41px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+#mq26 .q-caption span{font-size:13px;font-weight:600;color:var(--soft)}
+#mq26 .q-editor .q-marks{margin-top:0}
+#mq26 .q-editor .q-mark{min-height:46px}
+#mq26 .q-editor .q-mark:disabled{opacity:.52}
+#mq26 .q-legend{display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad) 14px;gap:9px;color:var(--soft);font-size:13px}
+#mq26 .q-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#mq26 .q-legend strong{color:var(--ink);font-weight:750}
+#mq26 .q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;padding:3px var(--pad) 26px}
+#mq26 .q-blank{--tone:var(--soft);--tint:var(--wash)}
+#mq26 .q-cell{position:relative;flex-direction:column;gap:0;min-height:46px;aspect-ratio:1;width:100%;border-radius:12px;background:var(--tint);border:1px solid color-mix(in srgb,var(--tone) 21%,var(--paper));color:var(--tone);font-size:15px;font-weight:750;line-height:1.2;scroll-margin:184px 0 78px}
+#mq26 .q-cell.q-blank{font-weight:550;border-color:var(--rule)}
+#mq26 .q-cell[aria-pressed=true]{border-color:color-mix(in srgb,var(--ink) 60%,var(--tint));color:var(--ink);font-weight:750}
+#mq26 .q-cell.q-edge{box-shadow:0 0 0 1px var(--paper),0 0 0 3px var(--ink)}
+#mq26 .q-cell:focus-visible{outline-offset:3px}
+#mq26 .q-dots{display:flex;justify-content:center;gap:4px}
+#mq26 .q-dots:not(:empty){margin-top:4px}
+#mq26 .q-dot{display:block;width:9px;height:9px;border-radius:50%;background:var(--tone);flex-shrink:0}
+#mq26 .q-legend .q-blank .q-dot{background:var(--wash);border:1px solid var(--soft)}
+#mq26 .q-cell .q-dot{width:6px;height:6px}
 @media(hover:hover){
- #mq26 .q-mark:hover{border-color:var(--tone);color:var(--tone);background:var(--tint)}
- #mq26 .q-number:hover{border-color:var(--green)}
- #mq26 .q-option:hover{background:var(--pale)}
+ #mq26 .q-cell:hover{border-color:var(--tone)}
+}
+@container mq (max-width:610px){
+ #mq26 .q-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+ #mq26 .q-cell{min-height:44px;font-size:14px;border-radius:10px}
+ #mq26 .q-editor{padding-block:11px}
+ #mq26 .q-caption{font-size:14px;min-height:38px}
+ #mq26 .q-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:12px;padding:16px var(--pad)}
+ #mq26 .q-legend strong{margin-left:auto}
+}
+@container mq (max-width:490px){
+ #mq26 .q-detail-counts .q-counts span{flex-direction:column;align-items:start;gap:1px;font-size:12px}
+ #mq26 .q-detail-counts .q-counts span:last-child{align-items:end}
+ #mq26 .q-detail-counts .q-counts strong{font-size:17px}
+}
+@container mq (max-width:355px){
+ #mq26 .q-detail-counts .q-counts span,#mq26 .q-legend{font-size:11px}
+ #mq26 .q-caption span{font-size:12px}
+ #mq26 .q-legend{column-gap:12px}
+}
+@media(max-height:460px){
+ #mq26 .q-editor{padding-block:5px}
+ #mq26 .q-caption{min-height:30px}
+ #mq26 .q-editor .q-mark,#mq26 .q-choice button{min-height:40px}
+ #mq26 .q-cell{scroll-margin-top:145px}
+}
+@media(hover:hover){
+ #mq26 .q-mark:enabled:hover{border-color:var(--tone);color:var(--tone);background:var(--tint)}
 }
 @container mq (max-width:610px){
  #mq26 .q-entry{padding:13px 0 16px;gap:10px}
- #mq26 .q-choice button{font-size:13px;min-height:44px}
- #mq26 .q-number{gap:6px;padding:8px 11px;font-size:13px}
- #mq26 .q-inputs{gap:7px}
- #mq26 .q-editor{padding:17px var(--pad) 20px}
+ #mq26 .q-choice button{font-size:13px}
  #mq26 .q-editor .q-marks{gap:6px}
- #mq26 .q-editor .q-mark{font-size:13px;min-height:48px}
- #mq26 .q-rest-switch button{padding-inline:9px;min-height:42px}
- #mq26 .q-number .q-ic{width:17px}
+ #mq26 .q-editor .q-mark{font-size:13px}
  #mq26 .q-mark .q-ic{width:16px;height:16px}
  #mq26 .q-totop{min-height:44px}
  #mq26 .q-title .q-badge{width:28px;height:28px}
@@ -689,26 +682,51 @@ html.q-picking{overflow:hidden}
 }
 @container mq (max-width:369px){
  #mq26 .q-title .q-badge{display:none}
- #mq26 .q-inputs{gap:5px}
- #mq26 .q-number{padding:8px;gap:3px;font-size:12px}
- #mq26 .q-number strong{font-size:16px}
- #mq26 .q-choice button,#mq26 .q-rest-switch button{font-size:12px}
+ #mq26 .q-choice button{font-size:12px}
  #mq26 .q-mark .q-ic{width:14px;height:14px}
  #mq26 .q-editor .q-mark,#mq26 .q-mark{font-size:12px;gap:4px}
- #mq26 .q-rest-switch button{padding:0 7px}
  #mq26 .q-title h2{font-size:1.35rem}
  #mq26 .q-sticky{font-size:11.5px}
 }
 @container mq (max-width:310px){
- #mq26 .q-mark .q-ic,#mq26 .q-inputs>.q-ic{display:none}
+ #mq26 .q-mark .q-ic{display:none}
  #mq26 .q-mark,#mq26 .q-editor .q-mark{font-size:11px}
 }
-#mq26 .q-pick-tools label:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
-#mq26 .q-pick-tools label input:focus-visible,#mq26 .q-find input:focus-visible{outline:none}
+#mq26 .q-find input:focus-visible{outline:none}
 #mq26 .q-find:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
-#mq26 #q-choices{height:clamp(140px,var(--pick-list-size),min(350px,48vh));height:clamp(140px,var(--pick-list-size),min(350px,48dvh))}
-#mq26 .q-last .q-ic{width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){#mq26 .q-mark{transition:none}}
+/* Сортировка списка сур */
+#mq26 .q-sticky{min-height:50px;gap:12px}
+#mq26 .q-tally{margin-right:auto;white-space:nowrap;flex-shrink:0}
+#mq26 .q-totop{display:none}
+#mq26 .q-fixed .q-totop{display:inline-flex}
+#mq26 .q-order{display:flex;align-items:center;gap:2px;flex-shrink:0;position:relative;isolation:isolate}
+#mq26 .q-order:before,#mq26 .q-order button:before{content:'';position:absolute;inset:4px 0;border-radius:12px;background:var(--pale);z-index:-1}
+#mq26 .q-order button{min-height:44px;padding-inline:14px;position:relative;isolation:isolate;font-size:12px;font-weight:650;white-space:nowrap}
+#mq26 .q-order button:before{inset:7px 3px;border-radius:9px;background:transparent}
+#mq26 .q-order button[aria-pressed=true]{color:var(--green);font-weight:800}
+#mq26 .q-order button[aria-pressed=true]:before{background:var(--paper);box-shadow:0 1px 5px #04281f1a}
+#mq26 .q-order button:hover{color:var(--green)}
+@container mq (max-width:480px){
+ #mq26 .q-sticky{gap:6px}
+ #mq26 .q-totop{min-width:40px}
+ #mq26 .q-totop span{display:none}
+ #mq26 .q-order button{padding-inline:11px}
+}
+@container mq (max-width:395px){
+ #mq26 .q-fixed .q-tally svg{display:none}
+ #mq26 .q-sticky{gap:3px}
+ #mq26 .q-order button{padding-inline:10px}
+}
+@container mq (max-width:355px){
+ #mq26 .q-order button{padding-inline:8px;font-size:11.5px}
+ #mq26 .q-tally svg{display:none}
+ #mq26 .q-totop{min-width:35px}
+}
+@container mq (max-width:317px){
+ #mq26 .q-fixed .q-tally .q-count-label{display:none}
+ #mq26 .q-tally{gap:2px}
+}
 </style>
 <script>
 (()=>{
@@ -720,7 +738,7 @@ const glyph={
  sun:'<circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
  moon:'<path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/>',
  pending:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.1 3.2"/><path d="M12 7v5l3 2"/>',
- left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',
  book:'<path d="M12 6Q7 3 2 4.5v14Q7 17 12 20q5-3 10-1.5v-14Q17 3 12 6Zm0 0v14M6 9l2 .4M6 12.5l2 .4"/>',
  bookmark:'<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5z"/>',
  pen:'<path d="M5 20l-1 1 5-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0L4 15l-1 6 2-1Zm9-15 5 5M3 16l5 5M13 21h8"/>',
@@ -728,10 +746,8 @@ const glyph={
  tick:'<path d="m5 12 4 4 10-10"/>',double:'<path d="m1 12 5 5L17 6m-6 9 2 2L23 7"/>',
  find:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
  undo:'<path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-2"/>',
- last:'<path d="M5 5l7 7-7 7M18 5v14"/>',
  down:'<path d="m6 9 6 6 6-6"/>',
  up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
- close:'<path d="m6 6 12 12M18 6 6 18"/>',
  layers:'<path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>'
 }
 const icon=k=>`<svg class="q-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${glyph[k]}</svg>`
@@ -757,7 +773,9 @@ function progress(c){
  const [read,studying,known]=c?whole(c):stats(0,N-1)
  const total=c?c.n:N,remaining=total-known,pct=100*known/total
  const formatted=pct>0&&pct<.1?'&lt; 0,1':pct>99.9&&pct<100?'&gt; 99,9':pct.toLocaleString('ru-RU',{maximumFractionDigits:1})
- const figures=[['book','Прочитал',read],['bookmark','Учу',studying],['pending','Осталось',remaining]]
+ const figures=c?
+  [['seal','Осталось выучить',remaining],['book','Осталось прочитать',total-read]]:
+  [['book','Прочитал',read],['bookmark','Учу',studying],['pending','Осталось',remaining]]
  return `<div class="q-stats ${c?'q-detail-counts':''}"><div class="q-progress"><span>Выучил <strong>${fmt(known)}</strong> <small>из ${fmt(total)} ${plural(total)}</small></span><b>${formatted} %</b></div><div class="q-track" role="progressbar" aria-label="Выучено аятов" aria-valuenow="${known}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${pct}%"></i></div><div class="q-counts">${figures.map(([ic,label,n])=>`<span>${icon(ic)}${label} <strong>${fmt(n)}</strong></span>`).join('')}</div></div>`
 }
 function banner(){
@@ -772,18 +790,19 @@ function banner(){
  const c=chapter
  head.innerHTML=`<div class="q-top">${btn('home',icon('left')+'Все суры','q-back')}<div class="q-tools">${dataControl}${switcher}</div></div><div class="q-backrow"><h2>${c.ru}</h2><span class="q-detail-ar" lang="ar" dir="rtl">${c.ar}</span></div>${progress(c)}`
 }
-function marks(c,low,high,t){
+function marks(c,low,high,t,enabled=true){
  const n=high-low+1,where=!chapter||mode==='all'?'Вся сура '+c.ru:low===high?'Аят '+low:'Аяты '+low+'–'+high
  return `<div class="q-marks" role="group" aria-label="${where}">${labels.map((name,i)=>{
   const active=i===1?t[1]>0&&t[1]===n-t[2]:t[i]===n,mixed=t[i]>0&&!active
   const ico=(active||mixed?['tick','bookmark','double']:['book','pen','seal'])[i]
-  return btn('mark:'+c.id+':'+i,icon(ico)+name,'q-mark q-'+kinds[i],`aria-label="${name} · ${where} · ${t[i]} из ${n}" aria-pressed="${mixed?'mixed':active}" style="--amount:${t[i]/n}"`)
+  return btn('mark:'+c.id+':'+i,icon(ico)+name,'q-mark q-'+kinds[i],`${enabled?'':'disabled '}aria-label="${name} · ${where} · ${t[i]} из ${n}" aria-pressed="${mixed?'mixed':active}" style="--amount:${t[i]/n}"`)
  }).join('')}</div>`
 }
 const normalize=q=>q.toLowerCase().replace(/ё/g,'е').replace(/[\s’'ъь-]/g,'').replace(/йа/g,'я').replace(/йу/g,'ю').replace(/ля/g,'ла').replace(/ийа/g,'ия')
+let descending=false
 let batch=12,shown=batch, matchesNow=[], returnY=0,returnId=0,returnOffset=0
-let mode='single',lastSingle=1,rangeStart=1,rangeEnd=1,remaining=4,toastTimer
-const pickDialog=$('#q-picker'),toast=$('#q-toast')
+let mode='single',cursor=1,rangeStage=0,toastTimer
+const toast=$('#q-toast')
 const isApp=!!$('#q-cloud')
 function drawUndo(){
  clearTimeout(toastTimer)
@@ -799,7 +818,7 @@ function chapterRow({c,t}){
 }
 function drawCount(){
  const total=matchesNow.length,loaded=Math.min(shown,total)
- $('#q-total').textContent=`Показано ${loaded} из ${total}`
+ $('#q-nums').textContent=`${loaded} из ${total}`
  $('#q-more').hidden=loaded>=total
 }
 function extendList(){
@@ -828,6 +847,10 @@ function list(){
  const matches=({c,t},i)=>i===0||(i===2?t[1]>0:i===4?t[2]<c.n:t[i-1]===c.n)
  const norm=normalize(query).replace('багара','бакара')
  matchesNow=all.filter(o=>matches(o,filter)&&(!norm||String(o.c.id)===norm||[o.c.ru,o.c.ar,o.c.en].some(v=>normalize(v).includes(norm))))
+ if(descending)matchesNow.reverse()
+ for(const option of root.querySelectorAll('.q-order button')){
+  option.setAttribute('aria-pressed',String(option.dataset.do===(descending?'order:desc':'order:asc')))
+ }
  $('.q-tabs').innerHTML=['Все',...labels,'Осталось'].map((l,i)=>btn('filter:'+i,l+' <span>'+all.filter(o=>matches(o,i)).length+'</span>','','aria-pressed="'+(i===filter)+'"')).join('')
  $('.q-list').innerHTML=matchesNow.slice(0,shown).map(chapterRow).join('')||'<div class="q-empty">'+(norm?'Сура не найдена':'Пока нет сур с этой отметкой')+'</div>'
  drawCount()
@@ -835,41 +858,56 @@ function list(){
 }
 function listView(){
  if(!$('.q-list')){
-  body.innerHTML=`<div class="q-nav"><div class="q-tabs" role="group" aria-label="Отметки по сурам"></div><label class="q-find">${icon('find')}<input type="search" aria-label="Номер или название суры" placeholder="Поиск суры" maxlength="40"></label></div><div class="q-sticky"><div class="q-tally">${icon('layers')}<span id="q-total" aria-live="polite"></span></div>${btn('top','Наверх'+icon('up'),'q-totop')}</div><div class="q-list"></div><div id="q-more">${btn('more','Показать ещё'+icon('down'))}</div>`
+  body.innerHTML=`<div class="q-nav"><div class="q-tabs" role="group" aria-label="Отметки по сурам"></div><label class="q-find">${icon('find')}<input type="search" aria-label="Номер или название суры" placeholder="Поиск суры" maxlength="40"></label></div><div class="q-sticky"><div class="q-tally">${icon('layers')}<span id="q-total" aria-live="polite" aria-atomic="true"><span class="q-count-label">Показано </span><span id="q-nums"></span></span></div>${btn('top','<span>Наверх</span>'+icon('up'),'q-totop','aria-label="Наверх"')}<div class="q-order" role="group" aria-label="Порядок сур">${btn('order:asc','С начала')}${btn('order:desc','С конца')}</div></div><div class="q-list"></div><div id="q-more">${btn('more','Показать ещё'+icon('down'))}</div>`
  }
  $('.q-find input').value=query
  list()
 }
-function groups(c,mask){
- const gaps=[]
- for(let i=1;i<=c.n;){
-  if(track.a[c.start+i-1]&mask){i++;continue}
-  const a=i
-  while(i<=c.n&&!(track.a[c.start+i-1]&mask))i++
-  const b=i-1
-  const text=a===b?String(a):a+'–'+b
-  gaps.push(btn(`choose:${a}:${b}`,text,'q-interval',`aria-label="Выбрать ${a===b?'аят':'аяты'} ${text}" aria-pressed="${from===a&&to===b}"`))
- }
- return gaps
+function readyToMark(){return mode!=='range'||rangeStage===2}
+function statusText(mask){
+ return labels.filter((_,i)=>mask&bits[i]).join(' · ')||'Без отметок'
 }
-function gapsView(c){
- const read=remaining===1,rest=c.n-whole(c)[read?0:2]
- const tabs=`<div class="q-rest-switch" role="group" aria-label="Что осталось">${btn('rest:4','Выучить','','aria-pressed="'+!read+'"')}${btn('rest:1','Прочитать','','aria-pressed="'+read+'"')}</div>`
- const gaps=groups(c,remaining)
- const more=gaps.length>7?`<details><summary>Ещё диапазоны (${gaps.length-7})</summary><div class="q-intervals">${gaps.slice(7).join('')}</div></details>`:''
- const title=read?'Осталось прочитать':'Осталось выучить'
- return `<section class="q-ranges" aria-label="${title}"><div class="q-range-top"><h3>Осталось</h3>${tabs}</div>${rest?`<div class="q-remaining"><div class="q-intervals">${gaps.slice(0,7).join('')}</div><small>${count(rest)}</small></div>${more}`:`<p class="q-complete">${icon('seal')}Сура ${read?'прочитана':'выучена'} целиком</p>`}</section>`
+function cell(c,n){
+ const mask=track.a[c.start+n-1]
+ const kind=mask&4?'learn':mask&2?'study':mask&1?'read':'blank'
+ const dots=bits.map((bit,i)=>mask&bit?`<i class="q-dot q-${kinds[i]}"></i>`:'').join('')
+ const selected=(mode!=='range'||rangeStage>0)&&n>=from&&n<=to
+ const edge=selected&&(n===from||n===to)
+ return btn('pick:'+n,`<span>${n}</span><span class="q-dots" aria-hidden="true">${dots}</span>`,'q-cell q-'+kind+(edge?' q-edge':''),`aria-label="Аят ${n} · ${statusText(mask)}" aria-pressed="${selected}" tabindex="${n===cursor?0:-1}"`)
 }
-function numberField(field,label,value){
- return btn('number:'+field,`<span>${label}</span><strong>${value}</strong>${icon('down')}`,'q-number',`aria-haspopup="dialog" aria-controls="q-picker" aria-label="${label} ${value}"`)
+function caption(c){
+ if(mode==='range'&&rangeStage===0)return '<strong>Выбери первый аят</strong>'
+ if(mode==='range'&&rangeStage===1)return `<strong>Аят ${from}</strong><span>Выбери второй аят</span>`
+ if(mode==='single')return `<strong>Аят ${from}</strong><span>${statusText(track.a[c.start+from-1])}</span>`
+ return `<strong>Аяты ${from}–${to}</strong><span>${count(to-from+1)}</span>`
 }
 function editor(){
- const c=chapter,t=stats(c.start+from-1,c.start+to-1)
+ const c=chapter,t=readyToMark()?stats(c.start+from-1,c.start+to-1):[0,0,0]
  const modes=[['single','Один аят'],['range','Диапазон'],['all','Вся сура']]
  const choices=modes.map(([id,text])=>btn('mode:'+id,text,'',`aria-pressed="${mode===id}"`)).join('')
- const selected=mode==='all'?`<div class="q-whole">${icon('layers')}<strong>Все аяты</strong><span>1–${c.n}</span></div>`:mode==='range'?numberField('from','С аята',from)+icon('arrow')+numberField('to','По аят',to):numberField('from','Аят',from)
- body.innerHTML=`<section class="q-editor"><div class="q-choice" role="group" aria-label="Что отметить">${choices}</div><div class="q-inputs">${selected}</div><div class="q-caption"><span>Отметки</span><small>${count(to-from+1)}</small></div>${marks(c,from,to,t)}</section>${gapsView(c)}`
+ const controls=marks(c,from,to,t,readyToMark())
+ const totals=whole(c)
+ let blank=0
+ for(let i=c.start;i<c.start+c.n;i++)if(!track.a[i])blank++
+ const legend=[...labels,'Без отметок'].map((name,i)=>`<span class="q-${kinds[i]||'blank'}"><i class="q-dot"></i>${name} <strong>${totals[i]??blank}</strong></span>`).join('')
+ const cells=Array.from({length:c.n},(_,i)=>cell(c,i+1)).join('')
+ body.innerHTML=`<section class="q-editor"><div class="q-choice" role="group" aria-label="Что отметить">${choices}</div><div class="q-caption" aria-live="polite">${caption(c)}</div>${controls}</section><div class="q-legend">${legend}</div><div class="q-grid" role="group" aria-label="Аяты · ${c.ru}">${cells}</div>`
 }
+body.addEventListener('keydown',e=>{
+ const current=e.target.closest('.q-cell')
+ if(!current||e.altKey||e.ctrlKey||e.metaKey)return
+ const columns=getComputedStyle(current.parentElement).gridTemplateColumns.split(' ').length
+ const n=Number(current.dataset.do.split(':')[1])
+ const shift={ArrowLeft:n-1,ArrowRight:n+1,ArrowUp:n-columns,ArrowDown:n+columns,Home:1,End:chapter.n}
+ if(!Number.isInteger(shift[e.key]))return
+ e.preventDefault()
+ cursor=Math.min(chapter.n,Math.max(1,shift[e.key]))
+ current.tabIndex=-1
+ const next=$('[data-do="pick:'+cursor+'"]')
+ next.tabIndex=0
+ next.focus()
+ next.scrollIntoView({block:'nearest'})
+})
 function render(){
  banner()
  if(chapter)editor()
@@ -882,20 +920,26 @@ function preselect(c){
  let idx=state.findIndex(m=>m&2)
  if(idx===-1)idx=state.findIndex(m=>!(m&4))
  if(idx===-1)idx=state.findIndex(m=>!(m&1))
- from=to=lastSingle=rangeStart=Math.max(0,idx)+1
- rangeEnd=rangeStart
- mode='single';remaining=4
+ cursor=Math.max(0,idx)+1
+ selectMode('single')
 }
 function selectMode(next){
- if(mode==='single')lastSingle=from
- if(mode==='range'){rangeStart=from;rangeEnd=to}
- if(next==='single')from=to=mode==='range'?rangeStart:lastSingle
- if(next==='range'){
-  from=mode==='single'?lastSingle:rangeStart
-  to=Math.max(from,rangeEnd)
- }
- if(next==='all'){from=1;to=chapter.n}
  mode=next
+ rangeStage=0
+ from=to=cursor
+ if(next==='all'){from=1;to=chapter.n}
+}
+function selectCell(n){
+ cursor=n
+ if(mode!=='range'){selectMode('single');return}
+ if(rangeStage!==1){
+  from=to=n
+  rangeStage=1
+ }else{
+  to=Math.max(from,n)
+  from=Math.min(from,n)
+  rangeStage=2
+ }
 }
 function mark(c,k){
  const a=c.start+(chapter?from-1:0),b=c.start+(chapter?to:c.n)-1
@@ -912,67 +956,6 @@ function mark(c,k){
  }
  $('.q-sr').textContent=undo.label
 }
-let picker=null
-function drawOptions(){
- const {min,max,current}=picker
- const input=$('#q-number-search'),raw=input.value.trim()
- const chosen=raw?Number(raw):current
- const valid=!raw||/^\d{1,3}$/.test(raw)&&chosen>=min&&chosen<=max
- $('#q-choices').innerHTML=!valid?`<p>Введи номер от ${min} до ${max}</p>`:Array.from({length:raw?1:max-min+1},(_,i)=>{
-  const n=raw?chosen:min+i
-  return btn('pick:'+n,`<span>Аят ${n}</span>${n===current?icon('tick'):''}`,'q-option',`aria-pressed="${n===current}"`)
- }).join('')
-}
-function showNumbers(field){
- const current=field==='to'?to:from,min=field==='to'?from:1,max=chapter.n
- picker={field,min,max,current}
- pickDialog.style.setProperty('--pick-list-size',(max-min+1)*47+12+'px')
- const label=mode==='single'?'Выбери аят':field==='to'?'Конец диапазона':'Начало диапазона'
- pickDialog.innerHTML=`<div class="q-pick-top"><div><h3 id="q-pick-title">${label}</h3><span>${chapter.ru} · ${min}–${max}</span></div>${btn('dismiss',icon('close'),'q-dismiss','aria-label="Закрыть"')}</div><div class="q-pick-tools"><label>${icon('find')}<input id="q-number-search" placeholder="Номер аята" aria-label="Ввести номер аята" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="3"></label>${btn('pick:'+max,icon('last')+max,'q-last',`aria-label="Выбрать последний аят, ${max}"`)}</div><div id="q-choices" role="group" aria-label="Номер аята"></div>`
- drawOptions()
- pickDialog.showModal()
- document.documentElement.classList.add('q-picking')
- const row=$('#q-choices [aria-pressed=true]'),box=$('#q-choices')
- box.scrollTop=row.offsetTop-(box.clientHeight-row.offsetHeight)/2
- if(!window.matchMedia?.('(pointer:coarse)').matches)$('#q-number-search').focus({preventScroll:true})
-}
-function dismissPicker(n){
- if(!picker)return
- const {field,min,max}=picker
- if(n!=null&&(!Number.isInteger(n)||n<min||n>max))return
- picker=null
- if(pickDialog.open)pickDialog.close()
- document.documentElement.classList.remove('q-picking')
- if(n!=null){
-  if(field==='to')to=n
-  else {from=n;to=mode==='single'?from:Math.max(from,to)}
-  editor();save()
- }
- $('[data-do="number:'+field+'"]')?.focus({preventScroll:true})
-}
-pickDialog.addEventListener('cancel',e=>{e.preventDefault();dismissPicker()})
-pickDialog.addEventListener('click',e=>{
- if(e.target!==pickDialog)return
- const r=pickDialog.getBoundingClientRect()
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissPicker()
-})
-pickDialog.addEventListener('keydown',e=>{
- if(!picker)return
- const field=$('#q-number-search'),items=Array.from(pickDialog.querySelectorAll('.q-option'))
- if(e.key==='Enter'&&e.target===field){
-  e.preventDefault()
-  if(field.value.trim()&&items.length===1)items[0].click()
-  return
- }
- const idx=items.indexOf(e.target)
- if(!items.length||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return
- if(e.target===field&&['Home','End'].includes(e.key))return
- e.preventDefault()
- let i=idx<0?Math.max(0,items.findIndex(el=>el.getAttribute('aria-pressed')==='true')):idx+(e.key==='ArrowDown'?1:-1)
- if(e.key==='Home')i=0
- if(e.key==='End')i=items.length-1
- items[Math.max(0,Math.min(i,items.length-1))].focus()
-})
 function scrollToY(y){window.scrollTo({top:Math.max(0,y),behavior:'instant'})}
 root.addEventListener('click',e=>{
  const trigger=e.target.closest('button'),key=trigger?.dataset.do
@@ -985,11 +968,19 @@ root.addEventListener('click',e=>{
   banner();save();focus();return
  }
  if(act==='data'){dataDialog();return}
+ if(act==='order'){
+  if(descending===(num==='desc'))return
+  const pinned=$('.q-sticky').getBoundingClientRect().top<=1
+  descending=num==='desc'
+  shown=batch
+  list()
+  if(pinned)scrollToY(window.scrollY+$('.q-list').getBoundingClientRect().top-$('.q-sticky').offsetHeight)
+  saveOrder()
+  focus()
+  return
+ }
  if(act==='more'){extendList();return}
  if(act==='top'){scrollToY(0);if(e.detail===0) $('.q-find input')?.focus({preventScroll:true});return}
- if(act==='number'){showNumbers(num);return}
- if(act==='dismiss'){dismissPicker();return}
- if(act==='pick'){dismissPicker(v);return}
  if(act==='filter'){
   filter=v;shown=batch;undo=null;drawUndo();list();focus();return
  }
@@ -1008,12 +999,12 @@ root.addEventListener('click',e=>{
   if(e.detail===0)back?.focus({preventScroll:true})
   return
  }
- if(act==='choose'){
-  from=v;to=Number(arg)
-  mode=from===1&&to===chapter.n?'all':from===to?'single':'range'
+ if(act==='mode'||act==='pick'){
+  if(act==='mode')selectMode(num)
+  else selectCell(v)
+  editor();save();focus();return
  }
- if(act==='mode')selectMode(num)
- if(act==='rest'){remaining=v;editor();focus();return}
+ if(act==='mark'&&chapter&&!readyToMark())return
  if(act==='mark')mark(chapters[v-1],Number(arg))
  if(act==='undo'&&undo){track.a=undo.a;undo=null;$('.q-sr').textContent='Последнее изменение отменено'}
  const changed=act==='mark'||act==='undo'
@@ -1023,12 +1014,10 @@ root.addEventListener('click',e=>{
  }
  const pos=window.scrollY
  render();save(changed)
- if(act==='choose'&&$('.q-editor').getBoundingClientRect().top<0) $('.q-editor').scrollIntoView({block:'start'})
- else if(Math.abs(window.scrollY-pos)>1)scrollToY(pos)
+ if(Math.abs(window.scrollY-pos)>1)scrollToY(pos)
  focus()
 })
 root.addEventListener('input',e=>{
- if(e.target.id==='q-number-search'){drawOptions();return}
  if(e.target.type==='search'){
   query=e.target.value;shown=batch;undo=null;drawUndo();list()
  }
@@ -1060,6 +1049,16 @@ let ready=false, busy=false, refreshRequest=false, clock=0, previous=null, pendi
 let pendingFlush=false, closeGuard=false, lastCheck=0, autoRetry=null, retryCount=0
 let sources=new Map()
 const dirty=new Set()
+const orderKey='mq_order_v1'
+function valueForKey(key){
+ return key===orderKey?(descending?'desc':'asc'):serialize(sources.get(key))
+}
+function saveOrder(){
+ dirty.add(orderKey)
+ guard(true)
+ feedback('Сохраняю…','busy')
+ run()
+}
 function warn(text,allowRetry=true){
  note.hidden=!text
  $('#q-save-info').textContent=text
@@ -1164,13 +1163,18 @@ function save(change=false){
 async function refresh(){
  const all=await cloud('getKeys')
  if(!Array.isArray(all))throw Error('network')
+ // Apply the shared preference on launch, never while the user is scrolling.
+ if(!ready&&all.includes(orderKey)){
+  const settings=await cloud('getItems',[orderKey])
+  descending=settings?.[orderKey]==='desc'
+ }
  const keys=all.filter(k=>keyPattern.test(k)).sort(),next=new Map()
  for(let n=0;n<keys.length;n+=6){
   const batch=keys.slice(n,n+6),values=await cloud('getItems',batch)
   for(const key of batch)next.set(key,deserialize(key,values?.[key]))
  }
  // A mark could have been made while the bridge was reading.
- if(dirty.size||editorDialog.open||pickDialog.open){refreshRequest=true;return}
+ if(dirty.size||editorDialog.open){refreshRequest=true;return}
  sources=next
  const a=materialize()
  if(changedState(a,previous)){
@@ -1195,12 +1199,12 @@ async function run(refreshNow=false){
  busy=true
  clearTimeout(autoRetry)
  try{
-  while(dirty.size||refreshRequest&&!editorDialog.open&&!pickDialog.open){
+  while(dirty.size||refreshRequest&&!editorDialog.open){
    if(dirty.size){
     const key=dirty.values().next().value
-    const raw=serialize(sources.get(key))
+    const raw=valueForKey(key)
     await cloud('setItem',key,raw)
-    if(serialize(sources.get(key))===raw)dirty.delete(key)
+    if(valueForKey(key)===raw)dirty.delete(key)
     continue
    }
    refreshRequest=false
@@ -1236,8 +1240,7 @@ function start(){
   tg.ready();tg.expand()
   tg.setHeaderColor('#0b3836')
   tg.BackButton.onClick(()=>{
-   if(pickDialog.open)dismissPicker()
-   else if(editorDialog.open)editorDialog.close()
+   if(editorDialog.open)editorDialog.close()
    else if(chapter)$('[data-do="home"]').click()
   })
   tg.onEvent('activated',recheck)
@@ -1249,7 +1252,6 @@ function start(){
  window.addEventListener('pageshow',recheck)
  retry.addEventListener('click',()=>run(true))
  status.addEventListener('click',()=>{if(!busy){feedback('Обновляю…','busy');run(true)}})
- pickDialog.addEventListener('close',()=>{if(refreshRequest)run()})
  editorDialog.addEventListener('close',()=>{syncChrome();if(refreshRequest)run()})
  setInterval(()=>{if(tg.isActive!==false&&Date.now()-lastCheck>=30000&&!dirty.size)recheck()},31000)
  run(true)
