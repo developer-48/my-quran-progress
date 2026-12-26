@@ -76,7 +76,9 @@
   </div>
   <div id="q-import-error" role="alert"></div>
 </dialog>
-<div class="q-sr" role="status" aria-live="polite"></div>
+<dialog id="q-picker" aria-labelledby="q-pick-title"></dialog>
+    <div id="q-toast" hidden class="q-toast"></div>
+    <div class="q-sr" role="status" aria-live="polite"></div>
   </div>
   <!--
 Metadata © 2008-2009 Tanzil.info CC BY https://tanzil.net/docs/Quran_Metadata
@@ -320,19 +322,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #mq26 .q-head{position:relative;overflow:hidden;background:linear-gradient(112deg,#0b3836 0%,#104e47 56%,#165e50 100%);color:#fffdf6}
 #mq26 .q-ornament{position:absolute;pointer-events:none;width:355px;max-width:none;right:-60px;top:-35px;color:#edce8f;opacity:.22;mask-image:linear-gradient(100deg,transparent 4%,#000 85%)}
 #mq26 .q-banner{position:relative;padding:21px var(--pad) 22px}
-#mq26 .q-top,#mq26 .q-title,#mq26 .q-nav,#mq26 .q-pager,#mq26 .q-foot,#mq26 .q-backrow,#mq26 .q-versebar,#mq26 .q-mapbar,#mq26 .q-undo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#mq26 .q-top,#mq26 .q-title,#mq26 .q-nav,#mq26 .q-foot,#mq26 .q-backrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #mq26 .q-title{gap:12px}
 #mq26 .q-title h2,#mq26 .q-backrow h2{color:inherit;margin:0;font:500 30px/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.7px}
 #mq26 .q-badge{color:#edd3a0;width:37px;height:37px}
-#mq26 .q-mode{display:flex;background:#092d2acc;padding:3px;border-radius:20px;gap:2px;box-shadow:0 0 0 1px #ffffff20}
-#mq26 .q-mode button{font-size:12px;line-height:1.2;font-weight:600;min-height:29px;color:#d0e5df;padding:0 12px;border-radius:18px}
-#mq26 .q-mode button[aria-pressed=true]{background:#fffaf0;color:#163d34}
 #mq26 .q-tools{display:flex;align-items:center;gap:12px}
 #mq26 .q-theme{width:37px;height:37px;border:1px solid #fff3cd66;color:#fff4d8;background:#103d39a1;border-radius:50%;flex:none}
 #mq26 .q-theme:hover{background:#206559}
 #mq26 .q-theme .q-ic{width:19px;height:19px}
 #mq26 .q-title h2{white-space:nowrap}
-#mq26 .q-mode button{white-space:nowrap}
 #mq26 .q-stats{margin-top:20px}
 #mq26 .q-progress{display:flex;align-items:baseline;justify-content:space-between;font-size:15px;gap:12px}
 #mq26 .q-progress strong{color:#fffdf6;font-size:17px;font-weight:700}
@@ -382,37 +380,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #mq26 .q-mark[aria-pressed=mixed]::before{content:'';position:absolute;height:3px;background:var(--tone);left:5px;bottom:1px;width:calc((100% - 10px)*var(--amount));min-width:6px;border-radius:4px}
 @media(hover:hover){
  #mq26 .q-mark:hover{border-color:var(--tone);color:var(--tone)}
- #mq26 .q-pages button:not(:disabled):hover,#mq26 .q-pagebtn:not(:disabled):hover,#mq26 .q-cell:hover{background:var(--pale)}
 }
-#mq26 .q-pager{border-top:1px solid var(--rule);padding:9px var(--pad);color:var(--soft);font-size:12px}
-#mq26 .q-pages{display:flex;align-items:center;gap:7px}
-#mq26 .q-pages select,#mq26 .q-go select,#mq26 .q-span select{font-size:13px;color:var(--ink);min-height:35px;background:var(--paper);font-weight:600;border-radius:8px;padding:0 5px}
-#mq26 .q-pagebtn{width:36px;height:36px;color:var(--green);border:1px solid var(--rule)}
 #mq26 .q-foot{background:var(--wash);border-top:1px solid var(--rule);color:var(--soft);font-size:11px;padding:11px var(--pad);gap:6px;flex-wrap:wrap}
 #mq26 .q-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 #mq26 .q-empty{text-align:center;padding:40px 10px;color:var(--soft)}
-#mq26 .q-undo{padding:7px var(--pad);font-size:12px;background:var(--wash);border-bottom:1px solid var(--rule);color:var(--soft)}
-#mq26 .q-undo button{font-weight:700;color:var(--green);min-height:32px}
 #mq26 .q-back{color:#f3e0b7;font-weight:600;font-size:13px;min-height:33px}
-#mq26 .q-id{color:#d5e8e2;font-size:12px}
 #mq26 .q-backrow{margin-top:8px}
 #mq26 .q-detail-ar{color:#f3d9a1;font-size:30px;line-height:1.45}
 #mq26 .q-editor{padding:16px var(--pad) 18px}
-#mq26 .q-go,#mq26 .q-span{display:flex;align-items:center;gap:9px}
-#mq26 .q-go select,#mq26 .q-span select{font-size:14px;background:var(--wash);border:1px solid var(--rule);padding:0 9px}
-#mq26 .q-multi{min-height:36px;color:var(--green);font-size:13px;font-weight:700;padding:0 10px;background:var(--pale)}
-#mq26 .q-multi[aria-pressed=true]{background:var(--mint)}
 #mq26 .q-editor .q-marks{width:100%;gap:10px}
 #mq26 .q-editor .q-mark{min-height:44px;font-size:14px}
-#mq26 .q-map{border-top:1px solid var(--rule);padding:15px var(--pad) 20px}
-#mq26 .q-mapbar{font-size:14px;font-weight:700;margin-bottom:10px}
-#mq26 .q-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-#mq26 .q-cell{position:relative;min-height:40px;font-size:13px;background:var(--wash);font-weight:700;border-radius:9px}
-#mq26 .q-cell.q-study,#mq26 .q-cell.q-learn,#mq26 .q-cell.q-read{color:var(--tone);background:var(--tint)}
-#mq26 .q-cell[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--green)}
-#mq26 .q-cell .q-dots{display:flex;gap:3px;position:absolute;bottom:5px}
-#mq26 .q-dots i{width:4px;height:4px;border-radius:50%;background:var(--tone)}
-#mq26 .q-summary{font-size:13px;margin:12px 0 0;font-weight:600;color:var(--soft)}
 #mq26 .q-editor .q-marks{margin-top:15px}
 #mq26 .q-ranges{padding:14px var(--pad) 16px;border-top:1px solid var(--rule)}
 #mq26 .q-ranges h3{margin:0;font:inherit;font-weight:700}
@@ -426,9 +403,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #mq26 .q-tabs{gap:clamp(10px,1.9cqw,20px)}
 #mq26 .q-find{max-width:185px;flex-shrink:1}
 #mq26 .q-editor .q-mark[aria-pressed=mixed]::before{height:4px}
-#mq26 .q-kinds{display:flex;flex-wrap:wrap;align-items:center;gap:7px 17px;font-size:12px;color:var(--soft);margin-top:14px}
-#mq26 .q-kinds span{display:inline-flex;align-items:center;gap:6px}
-#mq26 .q-kinds i{width:8px;height:8px;border-radius:50%;background:var(--tone)}
 @container mq (max-width:760px){
  #mq26 .q-app{--pad:18px}
  #mq26 .q-entry{gap:10px}
@@ -452,7 +426,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #mq26 .q-title h2,#mq26 .q-backrow h2{font-size:25px}
  #mq26 .q-badge{width:29px;height:29px}
  #mq26 .q-top{gap:6px}
- #mq26 .q-mode button{padding:0 9px;font-size:11px;min-height:32px}
  #mq26 .q-nav{flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:13px}
  #mq26 .q-find{width:100%;max-width:none;margin-bottom:2px;height:40px}
  #mq26 .q-stats{margin-top:16px}
@@ -472,36 +445,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #mq26 .q-name-ar{font-size:22px}
  #mq26 .q-marks,#mq26 .q-editor .q-marks{width:100%;gap:6px}
  #mq26 .q-mark,#mq26 .q-editor .q-mark{font-size:12px;min-height:41px}
- #mq26 .q-versebar{gap:6px;flex-wrap:wrap}
  #mq26 .q-tools{gap:7px}
- #mq26 .q-grid{grid-template-columns:repeat(5,1fr)}
- #mq26 .q-go,#mq26 .q-span{gap:5px}
- #mq26 .q-go select,#mq26 .q-span select{padding:0 4px;font-size:14px}
- #mq26 .q-multi{font-size:12px;padding:0 8px}
- #mq26 .q-pages{gap:5px}
- #mq26 .q-pager{gap:5px}
 }
 @container mq (max-width:369px){
  #mq26 .q-app{--pad:11px}
  #mq26 .q-title h2{font-size:22px}
  #mq26 .q-title .q-badge{width:24px;height:24px}
- #mq26 .q-mode button{padding:0 6px}
  #mq26 .q-tabs button{font-size:11px;gap:3px}
  #mq26 .q-counts{font-size:11px}
  #mq26 .q-tabs span{padding:1px 3px}
  #mq26 .q-mark,#mq26 .q-editor .q-mark{font-size:11px;gap:3px}
- #mq26 .q-pagebtn{width:32px}
- #mq26 .q-kinds{font-size:11px;gap:10px}
  #mq26 .q-foot{font-size:10px}
- #mq26 .q-multi .q-ic{display:none}
 }
 @container mq (max-width:403px){
  #mq26 .q-title .q-badge{display:none}
  #mq26 .q-title h2{font-size:22px}
- #mq26 .q-mode button{padding:0 6px}
 }
 @container mq (max-width:344px){
- #mq26 .q-full-mode{display:none}
  #mq26 .q-title h2{font-size:20px}
  #mq26 .q-tabs{gap:2px}
  #mq26 .q-tabs button{font-size:10.5px}
@@ -512,9 +472,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(pointer:coarse){
  #mq26 .q-theme{width:44px;height:44px}
  #mq26 .q-interval{min-height:44px;min-width:44px}
- #mq26 .q-mark,#mq26 .q-pagebtn,#mq26 .q-cell,#mq26 .q-multi,#mq26 .q-mode button,#mq26 .q-back,#mq26 .q-undo button,#mq26 .q-find,#mq26 select{min-height:44px}
- #mq26 .q-pagebtn{width:44px}
- #mq26 .q-go select,#mq26 .q-span select,#mq26 .q-pages select,#mq26 .q-find input{font-size:16px}
+ #mq26 .q-mark,#mq26 .q-back,#mq26 .q-find,#mq26 select{min-height:44px}
+#mq26 .q-find input{font-size:16px}
 }
 html{color-scheme:light dark;background:light-dark(#eff3ee,#101b19);font-family:Manrope,sans-serif}
 body{margin:0;min-width:280px}
@@ -524,13 +483,13 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
 #mq26 .q-app{box-shadow:0 12px 55px #061e1710}
 #mq26 .q-banner{padding-top:24px;padding-bottom:24px}
 #mq26 .q-back,#mq26 .q-find input,#mq26 .q-name{font-size:1rem}
-#mq26 .q-sub,#mq26 .q-range-top small,#mq26 .q-undo,#mq26 .q-kinds,#mq26 .q-summary,#mq26 .q-pager{font-size:.875rem}
+#mq26 .q-sub,#mq26 .q-range-top small{font-size:.875rem}
 #mq26 .q-link-data{padding:0 14px;min-height:40px;border-radius:22px;border:1px solid #d5f1e54d;background:#0b37358c;color:#fff4d8;font-size:.875rem;font-weight:600}
 #mq26 .q-theme{height:40px;width:40px}
 #mq26 .q-link-data:hover{background:#206559}
 #mq26 .q-entry{min-height:81px}
 #mq26 .q-marks{width:362px}
-#mq26 .q-mark,#mq26 .q-cell,#mq26 .q-interval,#mq26 .q-multi{min-height:44px;font-size:.875rem}
+#mq26 .q-mark,#mq26 .q-interval{min-height:44px;font-size:.875rem}
 #mq26 .q-foot{font-size:.8125rem;padding-top:14px;padding-bottom:14px}
 #mq26 .q-data-note{font-size:.875rem;line-height:1.55;padding:12px var(--pad);background:var(--sand);color:var(--gold)}
 #mq26 .q-tabs button{font-size:.875rem}
@@ -538,8 +497,6 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
 #mq26 .q-title h2,#mq26 .q-backrow h2{font-size:2rem}
 #mq26 .q-nav{padding-top:8px}
 #mq26 .q-find{height:44px;max-width:218px;width:200px}
-#mq26 .q-pagebtn{width:44px;height:44px}
-#mq26 .q-pages select,#mq26 .q-go select,#mq26 .q-span select{min-height:44px;font-size:1rem}
 #mq26 .q-counts{font-size:.875rem}
 #mq26 .q-progress{font-size:1rem}
 #mq26 .q-progress strong{font-size:1.2rem}
@@ -580,7 +537,7 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
  #mq26 .q-stats{margin-top:15px}
  #mq26 .q-mark,#mq26 .q-editor .q-mark{min-height:44px;font-size:.875rem}
  #mq26 .q-marks,#mq26 .q-editor .q-marks{width:100%}
- #mq26 .q-back,#mq26 .q-sub,#mq26 .q-kinds{font-size:.8125rem}
+ #mq26 .q-back,#mq26 .q-sub{font-size:.8125rem}
  #mq26 .q-foot{font-size:.75rem}
  #mq26 .q-theme{width:44px;height:44px}
  #mq26 .q-link-data{min-height:44px}
@@ -592,8 +549,6 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
  #mq26 .q-mark .q-ic{width:14px;height:14px}
  #mq26 .q-title h2{font-size:1.45rem}
  #mq26 .q-progress{font-size:.9375rem}
- #mq26 .q-multi{font-size:.8125rem}
- #mq26 .q-multi .q-ic{display:none}
 }
 @container mq (max-width:336px){
  #mq26 .q-tabs button{font-size:.6875rem}
@@ -603,8 +558,6 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
  #mq26 .q-progress{font-size:.875rem}
  #mq26 .q-progress small{font-size:.75rem}
  #mq26 .q-progress strong{font-size:1rem}
- #mq26 .q-pages{gap:2px}
- #mq26 .q-pages select{font-size:.875rem}
 }
 @media(max-width:620px){
  main{padding:0}
@@ -633,6 +586,129 @@ main{max-width:970px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(10px,4vw,4
  #mq26 .q-foot{padding-bottom:max(16px,env(safe-area-inset-bottom),var(--tg-content-safe-area-inset-bottom,0px))}
 }
 @container mq (max-width:340px){#mq26 .q-cloudrow>span{font-size:11px}}
+/* List and progress */
+#mq26 .q-app{overflow:visible}
+#mq26 .q-head{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#mq26 .q-foot{border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}
+#mq26 .q-sticky{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:0 var(--pad);background:var(--wash);box-shadow:0 1px var(--rule);font-size:12px;font-weight:600;color:var(--soft)}
+#mq26 .q-sticky.q-fixed{box-shadow:0 1px var(--rule),0 6px 16px #082b2510}
+#mq26 .q-tally{display:flex;gap:7px;align-items:center}
+#mq26 .q-tally svg{color:var(--green)}
+#mq26 .q-totop{color:var(--green);font-weight:750;min-height:42px;visibility:hidden}
+#mq26 .q-fixed .q-totop{visibility:visible}
+#mq26 .q-totop svg,#mq26 .q-tally svg{height:16px;width:16px}
+#mq26 #q-more{display:flex;justify-content:center;padding:15px 0;border-top:1px solid var(--rule)}
+#mq26 #q-more button{font-weight:700;color:var(--green);font-size:.875rem;min-height:44px;background:var(--pale);padding:0 24px;border-radius:22px}
+#mq26 .q-open{scroll-margin:52px 0 14px}
+#mq26 .q-info{padding-block:3px}
+#mq26 .q-sub{font-size:.8rem;margin-top:4px}
+#mq26 .q-mark{border-radius:12px;transition:background .16s ease,color .16s ease,border-color .16s ease}
+#mq26 .q-mark .q-ic{color:var(--tone);width:17px;height:17px;flex-shrink:0;display:block}
+#mq26 .q-mark[aria-pressed=false]{background:color-mix(in srgb,var(--tint) 26%,var(--paper));border-color:color-mix(in srgb,var(--tone) 14%,var(--paper));color:var(--ink)}
+#mq26 .q-mark[aria-pressed=true]{border-color:color-mix(in srgb,var(--tone) 30%,transparent)}
+#mq26 .q-mark[aria-pressed=mixed]{background:color-mix(in srgb,var(--tint) 55%,var(--paper))}
+#mq26 .q-open:hover .q-name{text-decoration:none}
+#mq26 .q-open>.q-ic{color:var(--green);opacity:.74}
+#mq26 .q-medal{width:43px;height:43px}
+#mq26 .q-medal svg{fill:var(--pale);stroke:light-dark(#92b6a7,#568879)}
+#mq26 .q-find{border-radius:14px}
+#mq26 .q-find:focus-within{border-color:var(--green)}
+#mq26 .q-track{height:7px}
+#mq26 .q-track i{background:linear-gradient(90deg,#7fddbb,#dbedba)}
+#mq26 .q-stats .q-progress strong{color:#fff3d4}
+#mq26 .q-title .q-badge{display:block;width:35px;height:35px}
+#mq26 .q-toast{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:7;color:#fff9ed;background:#103e36;border:1px solid #ffffff36;box-shadow:0 8px 26px #0f332428;width:min(460px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 13px 5px 18px;font-size:13px;font-weight:550;border-radius:17px}
+#mq26 .q-toast button{min-height:44px;font-weight:750;color:#ffe1a3;flex:none}
+#mq26 .q-toast span{overflow-wrap:anywhere}
+#mq26 .q-toast svg{width:16px}
+/* Selection */
+#mq26 .q-editor{padding:21px var(--pad) 24px}
+#mq26 .q-choice,#mq26 .q-rest-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:15px;background:var(--pale);padding:4px}
+#mq26 .q-choice button,#mq26 .q-rest-switch button{min-height:42px;border-radius:12px;color:var(--soft);font-size:14px;font-weight:650;line-height:1.2}
+#mq26 .q-choice button[aria-pressed=true]{color:light-dark(#fff,#12392f);background:var(--green);box-shadow:0 2px 6px #002c2517}
+#mq26 .q-inputs{display:flex;align-items:center;gap:12px;margin:17px 0 0}
+#mq26 .q-inputs>.q-ic{color:var(--soft);width:18px;flex:none}
+#mq26 .q-number,#mq26 .q-whole{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px;flex:1;background:var(--wash);border:1px solid var(--rule);border-radius:14px;padding:10px 16px;color:var(--soft);font-size:14px;font-weight:600}
+#mq26 .q-number strong,#mq26 .q-whole span{margin-left:auto;color:var(--ink);font-weight:750;font-size:17px}
+#mq26 .q-number .q-ic{border-radius:50%;color:var(--green);width:20px;flex-shrink:0}
+#mq26 .q-whole strong,#mq26 .q-whole svg{color:var(--green)}
+#mq26 .q-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.925rem;font-weight:750;margin-top:22px}
+#mq26 .q-caption small,#mq26 .q-remaining small{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap}
+#mq26 .q-editor .q-marks{margin-top:10px}
+#mq26 .q-editor .q-mark{min-height:52px}
+#mq26 .q-ranges{padding:17px var(--pad) 22px}
+#mq26 .q-rest-switch{grid-template-columns:repeat(2,1fr);padding:3px;gap:2px;border-radius:13px}
+#mq26 .q-rest-switch button{min-height:38px;font-size:13px;padding:0 12px;border-radius:11px}
+#mq26 .q-rest-switch button[aria-pressed=true]{color:var(--green);background:var(--paper);box-shadow:0 1px 5px #0e312011}
+#mq26 .q-range-top{align-items:center;gap:10px}
+#mq26 .q-range-top h3{font-size:.925rem;font-weight:750}
+#mq26 .q-remaining{margin-top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mq26 .q-intervals{gap:7px;margin:0}
+#mq26 .q-interval{padding-inline:16px;background:var(--mint);border-radius:12px}
+#mq26 .q-ranges summary{min-height:44px;line-height:44px;font-size:14px}
+#mq26 .q-complete{display:flex;align-items:center;gap:8px;color:var(--green);font-size:15px;font-weight:700;margin:16px 0 0}
+/* Custom number selector */
+html.q-picking{overflow:hidden}
+#mq26 #q-picker{padding:0;width:min(380px,calc(100% - 28px));border-radius:22px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #051e2144;max-height:90vh;max-height:90dvh;overflow:hidden}
+#mq26 #q-picker[open]{display:flex;flex-direction:column}
+#mq26 #q-picker::backdrop{background:#031d1bbb;backdrop-filter:blur(3px)}
+#mq26 .q-pick-top,#mq26 .q-pick-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 14px}
+#mq26 .q-pick-top h3{font-size:18px;font-weight:750;margin:0}
+#mq26 .q-pick-top span{font-size:13px;color:var(--soft)}
+#mq26 .q-dismiss{border-radius:50%;height:44px;width:44px;background:var(--pale);color:var(--green)}
+#mq26 .q-pick-tools{padding-top:0;border-bottom:1px solid var(--rule)}
+#mq26 .q-pick-tools label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--wash);border:1px solid var(--rule);border-radius:13px;color:var(--soft)}
+#mq26 .q-pick-tools label:focus-within{border-color:var(--green)}
+#mq26 .q-pick-tools input{height:44px;width:100%;font-size:16px;color:var(--ink)}
+#mq26 .q-pick-tools .q-last{border-radius:12px;min-height:46px;color:var(--green);background:var(--mint);font-size:14px;font-weight:700;padding:0 13px;flex-shrink:0}
+#mq26 #q-choices{position:relative;padding:6px;max-height:min(350px,48vh);max-height:min(350px,48dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--green) transparent;scrollbar-width:thin}
+#mq26 #q-choices p{padding:10px;color:var(--soft);font-size:14px}
+#mq26 .q-option{width:100%;min-height:47px;font-size:15px;font-weight:600;justify-content:space-between;padding:0 15px}
+#mq26 .q-option[aria-pressed=true]{background:var(--mint);color:var(--green);font-weight:750}
+@media(hover:hover){
+ #mq26 .q-mark:hover{border-color:var(--tone);color:var(--tone);background:var(--tint)}
+ #mq26 .q-number:hover{border-color:var(--green)}
+ #mq26 .q-option:hover{background:var(--pale)}
+}
+@container mq (max-width:610px){
+ #mq26 .q-entry{padding:13px 0 16px;gap:10px}
+ #mq26 .q-choice button{font-size:13px;min-height:44px}
+ #mq26 .q-number{gap:6px;padding:8px 11px;font-size:13px}
+ #mq26 .q-inputs{gap:7px}
+ #mq26 .q-editor{padding:17px var(--pad) 20px}
+ #mq26 .q-editor .q-marks{gap:6px}
+ #mq26 .q-editor .q-mark{font-size:13px;min-height:48px}
+ #mq26 .q-rest-switch button{padding-inline:9px;min-height:42px}
+ #mq26 .q-number .q-ic{width:17px}
+ #mq26 .q-mark .q-ic{width:16px;height:16px}
+ #mq26 .q-totop{min-height:44px}
+ #mq26 .q-title .q-badge{width:28px;height:28px}
+ #mq26 .q-tools{gap:7px}
+ #mq26 .q-title{gap:7px}
+ #mq26 .q-title h2{font-size:1.48rem}
+}
+@container mq (max-width:369px){
+ #mq26 .q-title .q-badge{display:none}
+ #mq26 .q-inputs{gap:5px}
+ #mq26 .q-number{padding:8px;gap:3px;font-size:12px}
+ #mq26 .q-number strong{font-size:16px}
+ #mq26 .q-choice button,#mq26 .q-rest-switch button{font-size:12px}
+ #mq26 .q-mark .q-ic{width:14px;height:14px}
+ #mq26 .q-editor .q-mark,#mq26 .q-mark{font-size:12px;gap:4px}
+ #mq26 .q-rest-switch button{padding:0 7px}
+ #mq26 .q-title h2{font-size:1.35rem}
+ #mq26 .q-sticky{font-size:11.5px}
+}
+@container mq (max-width:310px){
+ #mq26 .q-mark .q-ic,#mq26 .q-inputs>.q-ic{display:none}
+ #mq26 .q-mark,#mq26 .q-editor .q-mark{font-size:11px}
+}
+#mq26 .q-pick-tools label:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
+#mq26 .q-pick-tools label input:focus-visible,#mq26 .q-find input:focus-visible{outline:none}
+#mq26 .q-find:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
+#mq26 #q-choices{height:clamp(140px,var(--pick-list-size),min(350px,48vh));height:clamp(140px,var(--pick-list-size),min(350px,48dvh))}
+#mq26 .q-last .q-ic{width:15px;height:15px}
+@media (prefers-reduced-motion:reduce){#mq26 .q-mark{transition:none}}
 </style>
 <script>
 (()=>{
@@ -640,19 +716,23 @@ const root=document.getElementById("mq26")
 const $=q=>root.querySelector(q), head=$(".q-banner"), body=$(".q-content")
 const chapters=[["Аль-Фатиха", "الفاتحة", 0, 7, "Al-Faatiha"], ["Аль-Бакара", "البقرة", 7, 286, "Al-Baqara"], ["Али Имран", "آل عمران", 293, 200, "Aal-i-Imraan"], ["Ан-Ниса", "النساء", 493, 176, "An-Nisaa"], ["Аль-Маида", "المائدة", 669, 120, "Al-Maaida"], ["Аль-Анам", "الأنعام", 789, 165, "Al-An'aam"], ["Аль-Араф", "الأعراف", 954, 206, "Al-A'raaf"], ["Аль-Анфаль", "الأنفال", 1160, 75, "Al-Anfaal"], ["Ат-Тауба", "التوبة", 1235, 129, "At-Tawba"], ["Юнус", "يونس", 1364, 109, "Yunus"], ["Худ", "هود", 1473, 123, "Hud"], ["Юсуф", "يوسف", 1596, 111, "Yusuf"], ["Ар-Раад", "الرعد", 1707, 43, "Ar-Ra'd"], ["Ибрахим", "ابراهيم", 1750, 52, "Ibrahim"], ["Аль-Хиджр", "الحجر", 1802, 99, "Al-Hijr"], ["Ан-Нахль", "النحل", 1901, 128, "An-Nahl"], ["Аль-Исра", "الإسراء", 2029, 111, "Al-Israa"], ["Аль-Кахф", "الكهف", 2140, 110, "Al-Kahf"], ["Марьям", "مريم", 2250, 98, "Maryam"], ["Та Ха", "طه", 2348, 135, "Taa-Haa"], ["Аль-Анбия", "الأنبياء", 2483, 112, "Al-Anbiyaa"], ["Аль-Хадж", "الحج", 2595, 78, "Al-Hajj"], ["Аль-Муминун", "المؤمنون", 2673, 118, "Al-Muminoon"], ["Ан-Нур", "النور", 2791, 64, "An-Noor"], ["Аль-Фуркан", "الفرقان", 2855, 77, "Al-Furqaan"], ["Аш-Шуара", "الشعراء", 2932, 227, "Ash-Shu'araa"], ["Ан-Намль", "النمل", 3159, 93, "An-Naml"], ["Аль-Касас", "القصص", 3252, 88, "Al-Qasas"], ["Аль-Анкабут", "العنكبوت", 3340, 69, "Al-Ankaboot"], ["Ар-Рум", "الروم", 3409, 60, "Ar-Room"], ["Лукман", "لقمان", 3469, 34, "Luqman"], ["Ас-Саджда", "السجدة", 3503, 30, "As-Sajda"], ["Аль-Ахзаб", "الأحزاب", 3533, 73, "Al-Ahzaab"], ["Саба", "سبإ", 3606, 54, "Saba"], ["Фатыр", "فاطر", 3660, 45, "Faatir"], ["Я Син", "يس", 3705, 83, "Yaseen"], ["Ас-Саффат", "الصافات", 3788, 182, "As-Saaffaat"], ["Сад", "ص", 3970, 88, "Saad"], ["Аз-Зумар", "الزمر", 4058, 75, "Az-Zumar"], ["Гафир", "غافر", 4133, 85, "Al-Ghaafir"], ["Фуссылат", "فصلت", 4218, 54, "Fussilat"], ["Аш-Шура", "الشورى", 4272, 53, "Ash-Shura"], ["Аз-Зухруф", "الزخرف", 4325, 89, "Az-Zukhruf"], ["Ад-Духан", "الدخان", 4414, 59, "Ad-Dukhaan"], ["Аль-Джасия", "الجاثية", 4473, 37, "Al-Jaathiya"], ["Аль-Ахкаф", "الأحقاف", 4510, 35, "Al-Ahqaf"], ["Мухаммад", "محمد", 4545, 38, "Muhammad"], ["Аль-Фатх", "الفتح", 4583, 29, "Al-Fath"], ["Аль-Худжурат", "الحجرات", 4612, 18, "Al-Hujuraat"], ["Каф", "ق", 4630, 45, "Qaaf"], ["Аз-Зарият", "الذاريات", 4675, 60, "Adh-Dhaariyat"], ["Ат-Тур", "الطور", 4735, 49, "At-Tur"], ["Ан-Наджм", "النجم", 4784, 62, "An-Najm"], ["Аль-Камар", "القمر", 4846, 55, "Al-Qamar"], ["Ар-Рахман", "الرحمن", 4901, 78, "Ar-Rahmaan"], ["Аль-Вакиа", "الواقعة", 4979, 96, "Al-Waaqia"], ["Аль-Хадид", "الحديد", 5075, 29, "Al-Hadid"], ["Аль-Муджадила", "المجادلة", 5104, 22, "Al-Mujaadila"], ["Аль-Хашр", "الحشر", 5126, 24, "Al-Hashr"], ["Аль-Мумтахана", "الممتحنة", 5150, 13, "Al-Mumtahana"], ["Ас-Сафф", "الصف", 5163, 14, "As-Saff"], ["Аль-Джумуа", "الجمعة", 5177, 11, "Al-Jumu'a"], ["Аль-Мунафикун", "المنافقون", 5188, 11, "Al-Munaafiqoon"], ["Ат-Тагабун", "التغابن", 5199, 18, "At-Taghaabun"], ["Ат-Талак", "الطلاق", 5217, 12, "At-Talaaq"], ["Ат-Тахрим", "التحريم", 5229, 12, "At-Tahrim"], ["Аль-Мульк", "الملك", 5241, 30, "Al-Mulk"], ["Аль-Калам", "القلم", 5271, 52, "Al-Qalam"], ["Аль-Хакка", "الحاقة", 5323, 52, "Al-Haaqqa"], ["Аль-Мааридж", "المعارج", 5375, 44, "Al-Ma'aarij"], ["Нух", "نوح", 5419, 28, "Nooh"], ["Аль-Джинн", "الجن", 5447, 28, "Al-Jinn"], ["Аль-Муззаммиль", "المزمل", 5475, 20, "Al-Muzzammil"], ["Аль-Муддассир", "المدثر", 5495, 56, "Al-Muddaththir"], ["Аль-Кияма", "القيامة", 5551, 40, "Al-Qiyaama"], ["Аль-Инсан", "الانسان", 5591, 31, "Al-Insaan"], ["Аль-Мурсалят", "المرسلات", 5622, 50, "Al-Mursalaat"], ["Ан-Наба", "النبإ", 5672, 40, "An-Naba"], ["Ан-Назиат", "النازعات", 5712, 46, "An-Naazi'aat"], ["Абаса", "عبس", 5758, 42, "Abasa"], ["Ат-Таквир", "التكوير", 5800, 29, "At-Takwir"], ["Аль-Инфитар", "الإنفطار", 5829, 19, "Al-Infitaar"], ["Аль-Мутаффифин", "المطففين", 5848, 36, "Al-Mutaffifin"], ["Аль-Иншикак", "الإنشقاق", 5884, 25, "Al-Inshiqaaq"], ["Аль-Бурудж", "البروج", 5909, 22, "Al-Burooj"], ["Ат-Тарик", "الطارق", 5931, 17, "At-Taariq"], ["Аль-Аля", "الأعلى", 5948, 19, "Al-A'laa"], ["Аль-Гашия", "الغاشية", 5967, 26, "Al-Ghaashiya"], ["Аль-Фаджр", "الفجر", 5993, 30, "Al-Fajr"], ["Аль-Баляд", "البلد", 6023, 20, "Al-Balad"], ["Аш-Шамс", "الشمس", 6043, 15, "Ash-Shams"], ["Аль-Ляйль", "الليل", 6058, 21, "Al-Lail"], ["Ад-Духа", "الضحى", 6079, 11, "Ad-Dhuhaa"], ["Аш-Шарх", "الشرح", 6090, 8, "Ash-Sharh"], ["Ат-Тин", "التين", 6098, 8, "At-Tin"], ["Аль-Аляк", "العلق", 6106, 19, "Al-Alaq"], ["Аль-Кадр", "القدر", 6125, 5, "Al-Qadr"], ["Аль-Баййина", "البينة", 6130, 8, "Al-Bayyina"], ["Аз-Зальзаля", "الزلزلة", 6138, 8, "Az-Zalzala"], ["Аль-Адият", "العاديات", 6146, 11, "Al-Aadiyaat"], ["Аль-Кариа", "القارعة", 6157, 11, "Al-Qaari'a"], ["Ат-Такасур", "التكاثر", 6168, 8, "At-Takaathur"], ["Аль-Аср", "العصر", 6176, 3, "Al-Asr"], ["Аль-Хумаза", "الهمزة", 6179, 9, "Al-Humaza"], ["Аль-Филь", "الفيل", 6188, 5, "Al-Fil"], ["Курайш", "قريش", 6193, 4, "Quraish"], ["Аль-Маун", "الماعون", 6197, 7, "Al-Maa'un"], ["Аль-Каусар", "الكوثر", 6204, 3, "Al-Kawthar"], ["Аль-Кафирун", "الكافرون", 6207, 6, "Al-Kaafiroon"], ["Ан-Наср", "النصر", 6213, 3, "An-Nasr"], ["Аль-Масад", "المسد", 6216, 5, "Al-Masad"], ["Аль-Ихляс", "الإخلاص", 6221, 4, "Al-Ikhlaas"], ["Аль-Фаляк", "الفلق", 6225, 5, "Al-Falaq"], ["Ан-Нас", "الناس", 6230, 6, "An-Naas"]].map(([ru,ar,start,n,en],i)=>({ru,ar,start,n,en,id:i+1}))
 const glyph={
- storage:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+ storage:'<ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 2 4 3.5 8.5 3.5s8.5-1.5 8.5-3.5v-13M3.5 12c0 2 4 3.5 8.5 3.5s8.5-1.5 8.5-3.5"/>',
  sun:'<circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
  moon:'<path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/>',
  pending:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.1 3.2"/><path d="M12 7v5l3 2"/>',
  left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
- book:'<path d="M12 6C8 3 5 4 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3 0-6-1-10 2v14"/>',
+ book:'<path d="M12 6Q7 3 2 4.5v14Q7 17 12 20q5-3 10-1.5v-14Q17 3 12 6Zm0 0v14M6 9l2 .4M6 12.5l2 .4"/>',
  bookmark:'<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5z"/>',
- pen:'<path d="m14 5 5 5M4 20l5-1L21 7 17 3 5 15z"/>',
- seal:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ pen:'<path d="M5 20l-1 1 5-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0L4 15l-1 6 2-1Zm9-15 5 5M3 16l5 5M13 21h8"/>',
+ seal:'<path d="m12 2 3.2 2.2 3.9.7.7 3.9L22 12l-2.2 3.2-.7 3.9-3.9.7L12 22l-3.2-2.2-3.9-.7-.7-3.9L2 12l2.2-3.2.7-3.9 3.9-.7L12 2Z"/><path d="m8 12 2.8 2.8L16 9"/>',
  tick:'<path d="m5 12 4 4 10-10"/>',double:'<path d="m1 12 5 5L17 6m-6 9 2 2L23 7"/>',
- find:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+ find:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
  undo:'<path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-2"/>',
- group:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+ last:'<path d="M5 5l7 7-7 7M18 5v14"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ up:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ layers:'<path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>'
 }
 const icon=k=>`<svg class="q-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${glyph[k]}</svg>`
 const medallion=`<svg aria-hidden="true" viewBox="0 0 44 44"><path d="m22 1 6.15 6.15h8.7v8.7L43 22l-6.15 6.15v8.7h-8.7L22 43l-6.15-6.15h-8.7v-8.7L1 22l6.15-6.15v-8.7h8.7Z" stroke-width="1.2" stroke-linejoin="round"/></svg>`
@@ -660,10 +740,9 @@ const logo=`<svg aria-hidden="true" class="q-badge" viewBox="0 0 44 44" fill="no
 const kinds=['read','study','learn'],bits=[1,2,4],labels=['Прочитал','Учу','Выучил']
 const plural=n=>n%100>=11&&n%100<=14?'аятов':n%10===1?'аят':n%10>=2&&n%10<=4?'аята':'аятов'
 const count=(n)=>n+' '+plural(n)
-const N=6236,perPage=5,perBlock=20
+const N=6236
 const clamp=(n,lo,hi)=>Number.isInteger(n)?Math.min(hi,Math.max(lo,n)):lo
-const chapterAt=index=>chapters.find(c=>index>=c.start&&index<c.start+c.n)
-let track,filter,page,query,chapter,from,to,block,multi,undo
+let track,filter,query,chapter,from,to,undo
 const preferred=['dark','light'].includes(getComputedStyle(root).colorScheme)?getComputedStyle(root).colorScheme:window.matchMedia?.('(prefers-color-scheme: dark)')?.matches?'dark':'light'
 let theme=preferred
 const stats=(a,b)=>{
@@ -673,9 +752,6 @@ const stats=(a,b)=>{
 }
 const whole=c=>stats(c.start,c.start+c.n-1)
 const btn=(action,caption,cls='',attrs='')=>`<button type="button" class="${cls}" data-do="${action}" ${attrs}>${caption}</button>`
-const arrow=(action,dir,label,disabled=false)=>btn(action,icon(dir),'q-pagebtn',`aria-label="${label}" ${disabled?'disabled':''}`)
-const options=(lo,hi,v,formatter=String)=>Array.from({length:hi-lo+1},(_,i)=>`<option value="${lo+i}" ${lo+i===v?'selected':''}>${formatter(lo+i)}</option>`).join('')
-const select=(name,label,opts)=>`<select aria-label="${label}" data-select="${name}">${opts}</select>`
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')
 function progress(c){
  const [read,studying,known]=c?whole(c):stats(0,N-1)
@@ -697,80 +773,135 @@ function banner(){
  head.innerHTML=`<div class="q-top">${btn('home',icon('left')+'Все суры','q-back')}<div class="q-tools">${dataControl}${switcher}</div></div><div class="q-backrow"><h2>${c.ru}</h2><span class="q-detail-ar" lang="ar" dir="rtl">${c.ar}</span></div>${progress(c)}`
 }
 function marks(c,low,high,t){
- const n=high-low+1,where=chapter?(multi?'Аяты '+low+'–'+high:'Аят '+low):'Вся сура '+c.ru
+ const n=high-low+1,where=!chapter||mode==='all'?'Вся сура '+c.ru:low===high?'Аят '+low:'Аяты '+low+'–'+high
  return `<div class="q-marks" role="group" aria-label="${where}">${labels.map((name,i)=>{
   const active=i===1?t[1]>0&&t[1]===n-t[2]:t[i]===n,mixed=t[i]>0&&!active
   const ico=(active||mixed?['tick','bookmark','double']:['book','pen','seal'])[i]
   return btn('mark:'+c.id+':'+i,icon(ico)+name,'q-mark q-'+kinds[i],`aria-label="${name} · ${where} · ${t[i]} из ${n}" aria-pressed="${mixed?'mixed':active}" style="--amount:${t[i]/n}"`)
  }).join('')}</div>`
 }
-function undoBar(){
- return undo?`<div class="q-undo"><span>${undo.label}</span>${btn('undo',icon('undo')+'Отменить')}</div>`:''
-}
 const normalize=q=>q.toLowerCase().replace(/ё/g,'е').replace(/[\s’'ъь-]/g,'').replace(/йа/g,'я').replace(/йу/g,'ю').replace(/ля/g,'ла').replace(/ийа/g,'ия')
+let batch=12,shown=batch, matchesNow=[], returnY=0,returnId=0,returnOffset=0
+let mode='single',lastSingle=1,rangeStart=1,rangeEnd=1,remaining=4,toastTimer
+const pickDialog=$('#q-picker'),toast=$('#q-toast')
+const isApp=!!$('#q-cloud')
+function drawUndo(){
+ clearTimeout(toastTimer)
+ toast.hidden=!undo
+ if(!undo)return
+ toast.innerHTML=`<span>${undo.label}</span>${btn('undo',icon('undo')+'Отменить')}`
+ toastTimer=setTimeout(()=>{if(!toast.contains(document.activeElement))toast.hidden=true},6500)
+}
+function chapterRow({c,t}){
+ const sub=filter===4?'Осталось '+count(c.n-t[2]):t[2]===c.n?count(c.n)+' наизусть':t[2]||t[1]?`Выучил ${t[2]} из ${c.n}${t[1]?' · учу '+t[1]:''}`:t[0]&&t[0]<c.n?`Прочитал ${t[0]} из ${c.n}`:count(c.n)
+ const name=`<span class="q-medal">${medallion}<b>${c.id}</b></span><span class="q-info"><span class="q-name">${c.ru}</span><span class="q-sub">${sub}</span></span><span class="q-name-ar" dir="rtl" lang="ar">${c.ar}</span>${icon('right')}`
+ return `<div class="q-entry ${t[2]===c.n?'q-done':''}" data-row="${c.id}">${btn('open:'+c.id,name,'q-open',`aria-label="Отметки по аятам · ${c.ru}"`)}${marks(c,1,c.n,t)}</div>`
+}
+function drawCount(){
+ const total=matchesNow.length,loaded=Math.min(shown,total)
+ $('#q-total').textContent=`Показано ${loaded} из ${total}`
+ $('#q-more').hidden=loaded>=total
+}
+function extendList(){
+ if(chapter||shown>=matchesNow.length)return
+ const start=shown
+ shown+=batch
+ $('.q-list').insertAdjacentHTML('beforeend',matchesNow.slice(start,shown).map(chapterRow).join(''))
+ drawCount()
+}
+let scrollQueued=false
+function scrollCheck(){
+ if(scrollQueued||chapter)return
+ scrollQueued=true
+ requestAnimationFrame(()=>{
+  scrollQueued=false
+  if(chapter||!$('#q-more'))return
+  const top=$('.q-sticky')
+  top.classList.toggle('q-fixed',top.getBoundingClientRect().top<=1)
+  if(!$('#q-more').hidden&&$('#q-more').getBoundingClientRect().top<innerHeight+180)extendList()
+ })
+}
+window.addEventListener('scroll',scrollCheck,{passive:true})
+window.addEventListener('resize',scrollCheck)
 function list(){
  const all=chapters.map(c=>({c,t:whole(c)}))
  const matches=({c,t},i)=>i===0||(i===2?t[1]>0:i===4?t[2]<c.n:t[i-1]===c.n)
  const norm=normalize(query).replace('багара','бакара')
- const rows=all.filter(o=>{
-  const c=o.c
-  return matches(o,filter)&&(!norm||String(c.id)===norm||[c.ru,c.ar,c.en].some(v=>normalize(v).includes(norm)))
- })
- const pages=Math.max(1,Math.ceil(rows.length/perPage));page=Math.min(page,pages-1)
+ matchesNow=all.filter(o=>matches(o,filter)&&(!norm||String(o.c.id)===norm||[o.c.ru,o.c.ar,o.c.en].some(v=>normalize(v).includes(norm))))
  $('.q-tabs').innerHTML=['Все',...labels,'Осталось'].map((l,i)=>btn('filter:'+i,l+' <span>'+all.filter(o=>matches(o,i)).length+'</span>','','aria-pressed="'+(i===filter)+'"')).join('')
- const part=rows.slice(page*perPage,(page+1)*perPage)
- $('.q-results').innerHTML=undoBar()+`<div class="q-list">${part.map(({c,t})=>{
-  const sub=filter===4?'Осталось '+count(c.n-t[2]):t[2]===c.n?count(c.n)+' наизусть':t[2]||t[1]?`Выучил ${t[2]} из ${c.n}${t[1]?' · учу '+t[1]:''}`:t[0]&&t[0]<c.n?`Прочитал ${t[0]} из ${c.n}`:count(c.n)
-  const name=`<span class="q-medal">${medallion}<b>${c.id}</b></span><span class="q-info"><span class="q-name">${c.ru}</span><span class="q-sub">${sub}</span></span><span class="q-name-ar" dir="rtl" lang="ar">${c.ar}</span>${icon('right')}`
-  return `<div class="q-entry ${t[2]===c.n?'q-done':''}">${btn('open:'+c.id,name,'q-open',`aria-label="Отметки по аятам · ${c.ru}"`)}${marks(c,1,c.n,t)}</div>`
- }).join('')||'<div class="q-empty">'+(norm?'Сура не найдена':'Пока нет сур с этой отметкой')+'</div>'}</div>`+(pages>1?`<div class="q-pager"><span>${page*perPage+1}–${page*perPage+part.length} из ${rows.length}</span><div class="q-pages">${arrow('page:-1','left','Предыдущие суры',page===0)}${select('page','Страница списка сур',options(0,pages-1,page,n=>'Стр. '+(n+1)+' / '+pages))}${arrow('page:1','right','Следующие суры',page===pages-1)}</div></div>`:'')
+ $('.q-list').innerHTML=matchesNow.slice(0,shown).map(chapterRow).join('')||'<div class="q-empty">'+(norm?'Сура не найдена':'Пока нет сур с этой отметкой')+'</div>'
+ drawCount()
+ scrollCheck()
 }
-function unlearned(c){
- const intervals=[]
- let lo=0
- for(let j=1;j<=c.n+1;j++){
-  if(j<=c.n&&!(track.a[c.start+j-1]&4)){
-   if(!lo)lo=j
-  }else if(lo){
-   const hi=j-1,phrase=lo===hi?String(lo):lo+'–'+hi
-   intervals.push(btn('choose:'+lo+':'+hi,phrase,'q-interval',`aria-label="Выбрать ${lo===hi?'аят':'аяты'} ${phrase}" aria-pressed="${lo===from&&hi===to}"`))
-   lo=0
-  }
+function listView(){
+ if(!$('.q-list')){
+  body.innerHTML=`<div class="q-nav"><div class="q-tabs" role="group" aria-label="Отметки по сурам"></div><label class="q-find">${icon('find')}<input type="search" aria-label="Номер или название суры" placeholder="Поиск суры" maxlength="40"></label></div><div class="q-sticky"><div class="q-tally">${icon('layers')}<span id="q-total" aria-live="polite"></span></div>${btn('top','Наверх'+icon('up'),'q-totop')}</div><div class="q-list"></div><div id="q-more">${btn('more','Показать ещё'+icon('down'))}</div>`
  }
- if(!intervals.length)return '<div class="q-ranges"><h3>Сура выучена целиком</h3></div>'
- const more=intervals.length>7?`<details><summary>Показать остальные</summary><div class="q-intervals">${intervals.slice(7).join('')}</div></details>`:''
- return `<div class="q-ranges"><div class="q-range-top"><h3>Осталось выучить</h3><small>${count(c.n-whole(c)[2])}</small></div><div class="q-intervals">${intervals.slice(0,7).join('')}</div>${more}</div>`
+ $('.q-find input').value=query
+ list()
+}
+function groups(c,mask){
+ const gaps=[]
+ for(let i=1;i<=c.n;){
+  if(track.a[c.start+i-1]&mask){i++;continue}
+  const a=i
+  while(i<=c.n&&!(track.a[c.start+i-1]&mask))i++
+  const b=i-1
+  const text=a===b?String(a):a+'–'+b
+  gaps.push(btn(`choose:${a}:${b}`,text,'q-interval',`aria-label="Выбрать ${a===b?'аят':'аяты'} ${text}" aria-pressed="${from===a&&to===b}"`))
+ }
+ return gaps
+}
+function gapsView(c){
+ const read=remaining===1,rest=c.n-whole(c)[read?0:2]
+ const tabs=`<div class="q-rest-switch" role="group" aria-label="Что осталось">${btn('rest:4','Выучить','','aria-pressed="'+!read+'"')}${btn('rest:1','Прочитать','','aria-pressed="'+read+'"')}</div>`
+ const gaps=groups(c,remaining)
+ const more=gaps.length>7?`<details><summary>Ещё диапазоны (${gaps.length-7})</summary><div class="q-intervals">${gaps.slice(7).join('')}</div></details>`:''
+ const title=read?'Осталось прочитать':'Осталось выучить'
+ return `<section class="q-ranges" aria-label="${title}"><div class="q-range-top"><h3>Осталось</h3>${tabs}</div>${rest?`<div class="q-remaining"><div class="q-intervals">${gaps.slice(0,7).join('')}</div><small>${count(rest)}</small></div>${more}`:`<p class="q-complete">${icon('seal')}Сура ${read?'прочитана':'выучена'} целиком</p>`}</section>`
+}
+function numberField(field,label,value){
+ return btn('number:'+field,`<span>${label}</span><strong>${value}</strong>${icon('down')}`,'q-number',`aria-haspopup="dialog" aria-controls="q-picker" aria-label="${label} ${value}"`)
 }
 function editor(){
  const c=chapter,t=stats(c.start+from-1,c.start+to-1)
- const last=Math.ceil(c.n/perBlock)-1
- const controls=multi?`<div class="q-span">С ${select('from','С аята',options(1,c.n,from))} по ${select('to','По аят',options(from,c.n,to))}</div>`:`<div class="q-go">${arrow('shift:-1','left','Предыдущий аят',from===1&&c.id===1)}${select('from','Выбрать аят',options(1,c.n,from,i=>'Аят '+i))}${arrow('shift:1','right','Следующий аят',from===c.n&&c.id===114)}</div>`
- const passage=multi?`<div class="q-summary">${from===to?'Аят '+from:'Аяты '+from+'–'+to+' · '+count(to-from+1)}</div>`:''
- const cells=[]
- for(let j=block*perBlock+1;j<=Math.min((block+1)*perBlock,c.n);j++){
-  const m=track.a[c.start+j-1],on=bits.map((b,k)=>m&b?k:-1).filter(k=>k>=0)
-  const text='Аят '+j+on.map(k=>', '+labels[k]).join('')
-  cells.push(btn('pick:'+j,j+'<span class="q-dots">'+on.map(k=>`<i class="q-${kinds[k]}"></i>`).join('')+'</span>','q-cell '+(on.length?'q-'+kinds[on.at(-1)]:''),`aria-label="${text}" aria-pressed="${j>=from&&j<=to}"`))
- }
- body.innerHTML=`<div class="q-editor"><div class="q-versebar">${controls}${btn('multi',icon(multi?'left':'group')+(multi?'Один аят':'Диапазон'),'q-multi','aria-pressed="'+multi+'"')}</div>${passage}${marks(c,from,to,t)}</div>${undoBar()}<div class="q-map"><div class="q-mapbar"><span>Аяты</span>${last?`<div class="q-pages">${arrow('block:-1','left','Предыдущая группа аятов',!block)}${select('block','Группа аятов',options(0,last,block,i=>(1+i*perBlock)+'–'+Math.min((i+1)*perBlock,c.n)))}${arrow('block:1','right','Следующая группа аятов',block===last)}</div>`:'<span>'+count(c.n)+'</span>'}</div><div class="q-grid">${cells.join('')}</div><div class="q-kinds">${labels.map((l,i)=>`<span><i class="q-${kinds[i]}"></i>${l}</span>`).join('')}</div></div>`
- body.insertAdjacentHTML('beforeend',unlearned(c))
+ const modes=[['single','Один аят'],['range','Диапазон'],['all','Вся сура']]
+ const choices=modes.map(([id,text])=>btn('mode:'+id,text,'',`aria-pressed="${mode===id}"`)).join('')
+ const selected=mode==='all'?`<div class="q-whole">${icon('layers')}<strong>Все аяты</strong><span>1–${c.n}</span></div>`:mode==='range'?numberField('from','С аята',from)+icon('arrow')+numberField('to','По аят',to):numberField('from','Аят',from)
+ body.innerHTML=`<section class="q-editor"><div class="q-choice" role="group" aria-label="Что отметить">${choices}</div><div class="q-inputs">${selected}</div><div class="q-caption"><span>Отметки</span><small>${count(to-from+1)}</small></div>${marks(c,from,to,t)}</section>${gapsView(c)}`
 }
 function render(){
  banner()
  if(chapter)editor()
- else{
-  body.innerHTML=`<div class="q-nav"><div class="q-tabs" role="group" aria-label="Отметки по сурам"></div><label class="q-find">${icon('find')}<input type="search" aria-label="Номер или название суры" placeholder="Поиск суры" maxlength="40"></label></div><div class="q-results"></div>`
-  $('.q-find input').value=query;list()
- }
+ else listView()
+ drawUndo()
 }
-function jump(index){
- chapter=chapterAt(index);multi=false;from=to=index-chapter.start+1;block=Math.floor((from-1)/perBlock);undo=null
+function preselect(c){
+ chapter=c;undo=null
+ const state=track.a.subarray(c.start,c.start+c.n)
+ let idx=state.findIndex(m=>m&2)
+ if(idx===-1)idx=state.findIndex(m=>!(m&4))
+ if(idx===-1)idx=state.findIndex(m=>!(m&1))
+ from=to=lastSingle=rangeStart=Math.max(0,idx)+1
+ rangeEnd=rangeStart
+ mode='single';remaining=4
+}
+function selectMode(next){
+ if(mode==='single')lastSingle=from
+ if(mode==='range'){rangeStart=from;rangeEnd=to}
+ if(next==='single')from=to=mode==='range'?rangeStart:lastSingle
+ if(next==='range'){
+  from=mode==='single'?lastSingle:rangeStart
+  to=Math.max(from,rangeEnd)
+ }
+ if(next==='all'){from=1;to=chapter.n}
+ mode=next
 }
 function mark(c,k){
  const a=c.start+(chapter?from-1:0),b=c.start+(chapter?to:c.n)-1
  const bit=bits[k],selected=stats(a,b),len=b-a+1
  const unmark=k===1?selected[1]>0&&selected[1]===len-selected[2]:selected[k]===len
- const area=chapter?(from===to?'аят '+from:'аяты '+from+'–'+to):'вся сура'
+ const area=chapter&&mode!=='all'?(from===to?'аят '+from:'аяты '+from+'–'+to):'вся сура'
  undo={a:track.a.slice(),label:c.ru+' · '+area+' · '+(unmark?'Снято «'+labels[k]+'»':labels[k])}
  const keepKnown=k===1&&selected[2]!==len
  for(let j=a;j<=b;j++){
@@ -781,55 +912,126 @@ function mark(c,k){
  }
  $('.q-sr').textContent=undo.label
 }
-root.addEventListener('click',e=>{
- const key=e.target.closest('button')?.dataset.do
- if(!key)return
- const [act,num,arg]=key.split(':'),v=Number(num)
- if(!ready)return
- if(act==='theme'){
-  theme=theme==='dark'?'light':'dark'
-  banner();save()
-  if(e.detail===0)$('.q-theme').focus({preventScroll:true})
+let picker=null
+function drawOptions(){
+ const {min,max,current}=picker
+ const input=$('#q-number-search'),raw=input.value.trim()
+ const chosen=raw?Number(raw):current
+ const valid=!raw||/^\d{1,3}$/.test(raw)&&chosen>=min&&chosen<=max
+ $('#q-choices').innerHTML=!valid?`<p>Введи номер от ${min} до ${max}</p>`:Array.from({length:raw?1:max-min+1},(_,i)=>{
+  const n=raw?chosen:min+i
+  return btn('pick:'+n,`<span>Аят ${n}</span>${n===current?icon('tick'):''}`,'q-option',`aria-pressed="${n===current}"`)
+ }).join('')
+}
+function showNumbers(field){
+ const current=field==='to'?to:from,min=field==='to'?from:1,max=chapter.n
+ picker={field,min,max,current}
+ pickDialog.style.setProperty('--pick-list-size',(max-min+1)*47+12+'px')
+ const label=mode==='single'?'Выбери аят':field==='to'?'Конец диапазона':'Начало диапазона'
+ pickDialog.innerHTML=`<div class="q-pick-top"><div><h3 id="q-pick-title">${label}</h3><span>${chapter.ru} · ${min}–${max}</span></div>${btn('dismiss',icon('close'),'q-dismiss','aria-label="Закрыть"')}</div><div class="q-pick-tools"><label>${icon('find')}<input id="q-number-search" placeholder="Номер аята" aria-label="Ввести номер аята" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="3"></label>${btn('pick:'+max,icon('last')+max,'q-last',`aria-label="Выбрать последний аят, ${max}"`)}</div><div id="q-choices" role="group" aria-label="Номер аята"></div>`
+ drawOptions()
+ pickDialog.showModal()
+ document.documentElement.classList.add('q-picking')
+ const row=$('#q-choices [aria-pressed=true]'),box=$('#q-choices')
+ box.scrollTop=row.offsetTop-(box.clientHeight-row.offsetHeight)/2
+ if(!window.matchMedia?.('(pointer:coarse)').matches)$('#q-number-search').focus({preventScroll:true})
+}
+function dismissPicker(n){
+ if(!picker)return
+ const {field,min,max}=picker
+ if(n!=null&&(!Number.isInteger(n)||n<min||n>max))return
+ picker=null
+ if(pickDialog.open)pickDialog.close()
+ document.documentElement.classList.remove('q-picking')
+ if(n!=null){
+  if(field==='to')to=n
+  else {from=n;to=mode==='single'?from:Math.max(from,to)}
+  editor();save()
+ }
+ $('[data-do="number:'+field+'"]')?.focus({preventScroll:true})
+}
+pickDialog.addEventListener('cancel',e=>{e.preventDefault();dismissPicker()})
+pickDialog.addEventListener('click',e=>{
+ if(e.target!==pickDialog)return
+ const r=pickDialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissPicker()
+})
+pickDialog.addEventListener('keydown',e=>{
+ if(!picker)return
+ const field=$('#q-number-search'),items=Array.from(pickDialog.querySelectorAll('.q-option'))
+ if(e.key==='Enter'&&e.target===field){
+  e.preventDefault()
+  if(field.value.trim()&&items.length===1)items[0].click()
   return
  }
+ const idx=items.indexOf(e.target)
+ if(!items.length||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return
+ if(e.target===field&&['Home','End'].includes(e.key))return
+ e.preventDefault()
+ let i=idx<0?Math.max(0,items.findIndex(el=>el.getAttribute('aria-pressed')==='true')):idx+(e.key==='ArrowDown'?1:-1)
+ if(e.key==='Home')i=0
+ if(e.key==='End')i=items.length-1
+ items[Math.max(0,Math.min(i,items.length-1))].focus()
+})
+function scrollToY(y){window.scrollTo({top:Math.max(0,y),behavior:'instant'})}
+root.addEventListener('click',e=>{
+ const trigger=e.target.closest('button'),key=trigger?.dataset.do
+ if(!key)return
+ const [act,num,arg]=key.split(':'),v=Number(num)
+ if(isApp&&!ready)return
+ const focus=()=>{if(e.detail===0)root.querySelector('[data-do="'+key+'"]')?.focus({preventScroll:true})}
+ if(act==='theme'){
+  theme=theme==='dark'?'light':'dark'
+  banner();save();focus();return
+ }
  if(act==='data'){dataDialog();return}
- if(act==='filter'){filter=v;page=0;undo=null}
- if(act==='page'){page+=v;undo=null}
+ if(act==='more'){extendList();return}
+ if(act==='top'){scrollToY(0);if(e.detail===0) $('.q-find input')?.focus({preventScroll:true});return}
+ if(act==='number'){showNumbers(num);return}
+ if(act==='dismiss'){dismissPicker();return}
+ if(act==='pick'){dismissPicker(v);return}
+ if(act==='filter'){
+  filter=v;shown=batch;undo=null;drawUndo();list();focus();return
+ }
  if(act==='open'){
-  const c=chapters[v-1],section=track.a.subarray(c.start,c.start+c.n)
-  let p=section.findIndex(m=>m&2)
-  if(p<0)p=section.findIndex(m=>!(m&4))
-  jump(c.start+Math.max(0,p))
+  returnY=window.scrollY;returnId=v
+  returnOffset=trigger.getBoundingClientRect().top
+  preselect(chapters[v-1])
+  render();save();scrollToY(0)
+  if(e.detail===0)$('.q-back').focus({preventScroll:true})
+  return
  }
- if(act==='home'){chapter=null;undo=null}
- if(act==='choose'){from=v;to=Number(arg);multi=to>from;block=Math.floor((from-1)/perBlock)}
- if(act==='shift')jump(chapter.start+from-1+v)
- if(act==='multi'){multi=!multi;to=from;block=Math.floor((from-1)/perBlock)}
- if(act==='pick'){
-  if(multi&&from===to){to=Math.max(from,v);from=Math.min(from,v)}
-  else from=to=v
+ if(act==='home'){
+  chapter=null;undo=null;render();save()
+  const back=$('[data-do="open:'+returnId+'"]')
+  scrollToY(back?window.scrollY+back.getBoundingClientRect().top-returnOffset:returnY)
+  if(e.detail===0)back?.focus({preventScroll:true})
+  return
  }
- if(act==='block')block+=v
+ if(act==='choose'){
+  from=v;to=Number(arg)
+  mode=from===1&&to===chapter.n?'all':from===to?'single':'range'
+ }
+ if(act==='mode')selectMode(num)
+ if(act==='rest'){remaining=v;editor();focus();return}
  if(act==='mark')mark(chapters[v-1],Number(arg))
  if(act==='undo'&&undo){track.a=undo.a;undo=null;$('.q-sr').textContent='Последнее изменение отменено'}
  const changed=act==='mark'||act==='undo'
- if(changed){restorePrevious=null;try{tg.HapticFeedback.selectionChanged()}catch{}}
+ if(changed){
+  restorePrevious=null
+  if(isApp)try{tg.HapticFeedback.selectionChanged()}catch{}
+ }
+ const pos=window.scrollY
  render();save(changed)
- if(['open','home','choose','shift'].includes(act))root.scrollIntoView({block:'start'})
- if(e.detail===0)root.querySelector('[data-do="'+key+'"]')?.focus({preventScroll:true})
+ if(act==='choose'&&$('.q-editor').getBoundingClientRect().top<0) $('.q-editor').scrollIntoView({block:'start'})
+ else if(Math.abs(window.scrollY-pos)>1)scrollToY(pos)
+ focus()
 })
 root.addEventListener('input',e=>{
- if(e.target.type==='search'){query=e.target.value;page=0;undo=null;list()}
-})
-root.addEventListener('change',e=>{
- const key=e.target.dataset.select,v=Number(e.target.value)
- if(!key){save();return}
- if(key==='page'){page=v;undo=null}
- if(key==='block')block=v
- if(key==='from'){from=v;to=multi?Math.max(v,to):v;block=Math.floor((from-1)/perBlock)}
- if(key==='to'){to=v;block=Math.floor((to-1)/perBlock)}
- render();save()
- root.querySelector('[data-select="'+key+'"]')?.focus({preventScroll:true})
+ if(e.target.id==='q-number-search'){drawOptions();return}
+ if(e.target.type==='search'){
+  query=e.target.value;shown=batch;undo=null;drawUndo();list()
+ }
 })
 // One writer per installation. Each record holds up to 256 ayahs.
 // Read status and memorization have independent logical clocks. A second
@@ -968,7 +1170,7 @@ async function refresh(){
   for(const key of batch)next.set(key,deserialize(key,values?.[key]))
  }
  // A mark could have been made while the bridge was reading.
- if(dirty.size||editorDialog.open){refreshRequest=true;return}
+ if(dirty.size||editorDialog.open||pickDialog.open){refreshRequest=true;return}
  sources=next
  const a=materialize()
  if(changedState(a,previous)){
@@ -993,7 +1195,7 @@ async function run(refreshNow=false){
  busy=true
  clearTimeout(autoRetry)
  try{
-  while(dirty.size||refreshRequest&&!editorDialog.open){
+  while(dirty.size||refreshRequest&&!editorDialog.open&&!pickDialog.open){
    if(dirty.size){
     const key=dirty.values().next().value
     const raw=serialize(sources.get(key))
@@ -1021,7 +1223,7 @@ function recheck(){
 function start(){
  const choice=pref(localTheme)
  theme=['dark','light'].includes(choice)?choice:tg?.colorScheme||preferred
- filter=page=block=0;query='';chapter=undo=null;multi=false;from=to=1
+ filter=0;query='';chapter=undo=null;from=to=1
  track={a:new Uint8Array(N)}
  document.documentElement.style.colorScheme=root.style.colorScheme=theme
  $('.q-banner').hidden=true
@@ -1034,7 +1236,8 @@ function start(){
   tg.ready();tg.expand()
   tg.setHeaderColor('#0b3836')
   tg.BackButton.onClick(()=>{
-   if(editorDialog.open)editorDialog.close()
+   if(pickDialog.open)dismissPicker()
+   else if(editorDialog.open)editorDialog.close()
    else if(chapter)$('[data-do="home"]').click()
   })
   tg.onEvent('activated',recheck)
@@ -1046,6 +1249,7 @@ function start(){
  window.addEventListener('pageshow',recheck)
  retry.addEventListener('click',()=>run(true))
  status.addEventListener('click',()=>{if(!busy){feedback('Обновляю…','busy');run(true)}})
+ pickDialog.addEventListener('close',()=>{if(refreshRequest)run()})
  editorDialog.addEventListener('close',()=>{syncChrome();if(refreshRequest)run()})
  setInterval(()=>{if(tg.isActive!==false&&Date.now()-lastCheck>=30000&&!dirty.size)recheck()},31000)
  run(true)
@@ -1131,7 +1335,7 @@ $('#q-cancel-copy').addEventListener('click',()=>{clearCopy();$('#q-import').foc
 $('#q-apply').addEventListener('click',()=>{
  if(!pending)return
  restorePrevious=track.a.slice()
- track.a=pending;pending=null;undo=null;filter=0;page=0;query='';chapter=null;multi=false;from=to=1;block=0
+ track.a=pending;pending=null;undo=null;filter=0;shown=batch;query='';chapter=null;mode='single';from=to=1;scrollToY(0)
  editorDialog.close();save(true);render()
 
 })
