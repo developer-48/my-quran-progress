@@ -1810,13 +1810,21 @@ const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!style.
 let lastAction='',returnTo=3,focusKey='',displayChange=false,busyClose=false
 const captions={layout:['Вид приложения','tune'],goals:['Мои цели','target'],loop:['Повторение','loop'],quiz:['Самопроверка','quiz'],reminders:['Напоминания','bell'],storage:['Мои данные','storage'],theme:['Тёмная тема','moon'],motion:['Анимация','flash']}
 function animate(el,frames,duration=200,extra={}){
- if(!el||reduce()||typeof el.animate!=='function')return
- try{return el.animate(frames,{duration,easing:'cubic-bezier(.17,.79,.22,1)',...extra})}catch{}
+ if(!el||document.hidden||tg?.isActive===false||reduce()||typeof el.animate!=='function')return
+ try{
+  const motion=el.animate(frames,{duration,easing:'cubic-bezier(.17,.79,.22,1)',...extra})
+  const timer=setTimeout(()=>{
+   if(motion.pending||motion.playState==='running')try{motion.finish()}catch{}
+  },duration+(extra.delay||0)+220)
+  const clear=()=>clearTimeout(timer)
+  motion.finished.then(clear,clear)
+  return motion
+ }catch{}
 }
 function enterScreen(){
  const nodes=page.querySelectorAll('.tileline>*,.hubgroup,.pagehead,.bars>section,.hero:not(.spotlight),.chapter-title,.challenge,.flush')
  if(!nodes.length)animate(page,[{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'none'}],260)
- nodes.forEach((el,i)=>animate(el,[{opacity:0,transform:'translateY(11px) scale(.989)'},{opacity:1,transform:'none'}],365,{delay:Math.min(i*31,165),fill:'backwards'}))
+ nodes.forEach((el,i)=>animate(el,[{opacity:.56,transform:'translateY(11px) scale(.989)'},{opacity:1,transform:'none'}],365,{delay:Math.min(i*31,165),fill:'backwards'}))
  page.querySelectorAll('.arc').forEach(el=>animate(el,[{strokeDasharray:'0 100'},{strokeDasharray:el.getAttribute('stroke-dasharray')}],780,{delay:80,fill:'backwards'}))
  page.querySelectorAll('.column i,.rail i').forEach((el,i)=>animate(el,[{transform:el.parentNode.classList.contains('rail')?'scaleX(0)':'scaleY(0)'},{transform:'none'}],480,{delay:i*28,fill:'backwards'}))
 }
@@ -2820,7 +2828,9 @@ function render(){
   animate(newTab,[{transform:'translateX('+shift+'px)'},{transform:'translateX(0)'}],300,{pseudoElement:'::before'})
  }
  page.innerHTML=state.tab===2?settingsHub():pageId?chapter():task?challenge():pageTop()+(state.tab===3?todayPage():state.tab===1?statistics():suras())
- if(refresh&&!busyClose)enterScreen()
+ // A background Telegram window can suspend its WebKit animation timeline.
+ // Always draw the first screen immediately, even before the window has focus.
+ if(oldScreen&&refresh&&!busyClose)enterScreen()
  if(settingsGroup)drawPanel()
  if(!busyClose&&!refresh&&!settingsGroup)touchFeedback()
  if($('.feed')){
