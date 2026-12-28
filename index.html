@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="application-version" content="2026.12.28.2">
+  <meta name="application-version" content="2026.12.29.1">
   <meta name="theme-color" content="#104e47">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -500,7 +500,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .tracks{display:flex;gap:7px 16px;flex-wrap:wrap}
  & .mode{display:flex;width:100%;padding:4px}
  & .mode button{flex:1;min-height:38px;font-size:13px;padding:0 6px}
- & .squares{display:grid;grid-template-columns:repeat(auto-fill,minmax(45px,1fr));gap:8px;max-height:358px;overflow-y:auto;padding:5px;scrollbar-width:thin}
+ & .squares{display:grid;grid-template-columns:repeat(auto-fill,minmax(45px,1fr));gap:8px;padding:5px}
  & .sq{aspect-ratio:1;display:flex;position:relative;flex-direction:column;gap:3px;border-radius:11px;background:var(--z,var(--pale));color:var(--t,var(--ink2));font-size:15px;border:1px solid transparent}
  & .sq[aria-pressed=true]{border-color:var(--txt)}
  & .sq.edge{box-shadow:0 0 0 1px var(--page),0 0 0 3px var(--txt)}
@@ -545,8 +545,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .cloudtext .q-ic{height:16px;width:16px}
  & details summary{display:flex;align-items:center;gap:8px;list-style:none;color:var(--deep);font-size:13px;font-weight:720;padding:6px 0}
  & summary::-webkit-details-marker{display:none}
- & details summary svg:last-child{margin-left:auto}
- & details[open] summary svg:last-child{transform:rotate(180deg)}
  & .backup{font-size:13px;padding-top:8px}
  @container mq (max-width:800px){
    & nav{gap:3px}
@@ -759,7 +757,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .app .mosaic .sq{aspect-ratio:1.12;font-size:13px}
  & .app .mosaic+.tracks .flag:last-child{--t:var(--ink2)}
  & .app input[type=range]{appearance:auto;width:100%;accent-color:var(--sea);min-height:32px}
- & #mq-estimate .apart{flex-wrap:wrap}
  & .challenge .focusbox{display:grid;justify-items:center;gap:9px;text-align:center;padding:22px 4px 32px}
  & .focusbox .badge{width:56px;height:56px;font-size:16px}
  & .focusbox .arabic{font-size:34px;line-height:1.4;margin-top:8px}
@@ -889,8 +886,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .entry.key-quick,& .entry.key-notify{--tile:var(--sunny)}
  & .artisan{width:51px;height:51px;display:grid;place-items:center;border-radius:17px;color:var(--sea);--a1:var(--mint);--a2:color-mix(in srgb,var(--a1) 60%,var(--sea));background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 80%,var(--page)),var(--a1));box-shadow:inset 0 1px 0 #ffffff12}
  & .artisan svg{width:37px;height:37px;filter:drop-shadow(0 2px 2px #0f332112)}
- & .artisan.quiz{color:var(--blue);--a1:var(--ice);--a2:color-mix(in srgb,var(--ice) 65%,var(--blue))}
- & .artisan.quick,& .artisan.notify{color:var(--amber);--a1:var(--sunny);--a2:color-mix(in srgb,var(--sunny) 65%,var(--amber))}
+ & .key-quiz .artisan{color:var(--blue);--a1:var(--ice);--a2:color-mix(in srgb,var(--ice) 65%,var(--blue))}
+ & :is(.key-quick,.key-notify) .artisan{color:var(--amber);--a1:var(--sunny);--a2:color-mix(in srgb,var(--sunny) 65%,var(--amber))}
  & .entry .jump{position:absolute;top:17px;right:17px}
  & .jump{color:var(--ink2);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--pale) 80%,transparent)}
  & .jump .q-ic{width:15px;height:15px}
@@ -997,9 +994,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .app .skin{transition:color .25s,background-color .25s}
  @media (hover:hover){
   & .app .entry:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 13px 22px -13px #001c2030;filter:none;border-color:color-mix(in srgb,var(--sea) 45%,var(--edge))}
-  & .app :is(.entry,.hubrow):hover .jump,& .app .glow:hover .q-ic{transform:translateX(3px);color:var(--deep)}
-  & .app .glow:hover .q-ic{color:#103f36}
-  & .app .entry:hover .artisan,& .app .hubrow:hover .hubg{transform:scale(1.05) rotate(-4deg)}
+  & .app :is(.entry,.hubrow):hover .jump{color:var(--deep)}
+  & .app .glow:hover .q-ic{transform:translateX(3px);color:#103f36}
+  & .app .entry:hover .artisan,& .app .hubrow:hover .hubg{transform:scale(1.05)}
   & .app .marks button:hover .q-ic,& .app .item:hover .badge{transform:scale(1.08)}
   & .app .hubrow:hover{background-color:transparent;filter:none}
   & .app .hubrow:hover .hubcaption b{color:var(--sea)}
@@ -1147,7 +1144,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   & *,& *:before,& *:after{animation:none!important;transition:none!important}
  }
 }
-#qmRingStudy .app .artisan.resume{padding:0;margin:0}
 #qmRingStudy .app .sortrow>.switch{margin-left:auto}
 #qmRingStudy .app .sortname{min-height:44px;display:flex;align-items:center;text-align:left;justify-content:flex-start}
 #qmRingStudy .app .sortname:hover{background-color:transparent;color:var(--sea)}
@@ -1627,7 +1623,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  }
  @container mq (max-width:380px){
   & .app .qz-type{font-size:12px;gap:5px}
-  & .app .qz-type[aria-pressed=true] .q-ic:first-child{display:none}
+  & .app .qz-type{padding-inline:8px}
+  & .app .qz-type>.q-ic+.q-ic{width:14px;height:14px}
   & .app .qz-toggle{font-size:13px}
   & .app .qz-limit{gap:6px;font-size:13px}
   & .app .qz-challenge .apart h3{font-size:13px}
@@ -1643,6 +1640,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .app #qa-dialog[data-name="quiz"] .sheetbody{min-width:0}
  & .app .pg-goals .pencil{margin:0}
  @container mq (max-width:355px){
+  & .app .qz-type{gap:4px;padding-inline:6px}
   & .app #qa-dialog[data-name="quiz"] .qz-start{gap:5px;font-size:13px;padding:0 6px}
   & .app .qz-toggle{font-size:12px}
  }
@@ -1894,31 +1892,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .app .layout-options .sortrow:not(.lifted,.moving):hover{background:var(--pale)}
  & .app .layout-options>.sortrow{margin-block:-3px}
  & .app .layout-options .sortname{font-size:13px}
- & .app .reader-panels{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:15px;align-items:stretch}
- & .reader-panels>*{min-width:0}
- & .app .hero.reader-hero{gap:9px;min-height:254px;padding:clamp(22px,3cqw,36px);color:var(--htext)}
- & .app .reader-hero .eyebrow{font-size:14px}
- & .app .read-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:650;letter-spacing:-.4px;line-height:1.2}
- & .read-big strong{font-size:clamp(45px,6.2cqw,64px);letter-spacing:-2px;line-height:1.08;font-weight:780}
- & .reader-goal{padding:5px 10px 5px 5px;margin-left:-5px;color:var(--htext);text-align:left;border-radius:15px;gap:9px;max-width:80%;background:color-mix(in srgb,var(--hero) 13%,transparent)}
- & .reader-goal:hover{background:color-mix(in srgb,var(--mint) 30%,transparent)}
- & .reader-goal small{display:block;color:var(--hmuted);font-size:11px;margin-top:3px}
- & .read-ring{display:grid;place-items:center;position:relative;width:43px;height:43px;flex:none;color:var(--cream)}
- & .read-ring>svg:first-child{width:100%;height:100%;position:absolute;inset:0;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}
- & .read-ring circle:first-child{opacity:.22}
- & .app .reader-hero .glow{margin-top:4px}
- & .app .reader-controls .pg-form{height:100%;gap:10px;justify-content:center;grid-column:auto;padding:20px;min-width:0}
- & .reader-controls .pg-form>.apart{flex-wrap:wrap}
- & .app .reader-controls .pg-step{margin:0;gap:16px;flex:none}
- & .app .reader-controls .pg-circle{width:45px;height:45px}
- & .app .reader-controls .pg-field{display:flex;flex-direction:row;width:auto;gap:4px}
- & .app .reader-controls .pg-field label{width:54px}
- & .app .reader-controls .pg-field input{font-size:32px;height:46px;letter-spacing:-1px}
- & .app .reader-controls .pg-field input[data-length="3"]{font-size:26px}
- & .app .reader-controls .pg-field input[data-length="4"]{font-size:21px}
- & .app .reader-controls #pg-preview{min-height:43px}
- & .app .reader-controls .pg-form .pg-primary{min-height:46px}
- & .app .reader-controls .rm-prompt{text-align:center;align-items:center}
  & .insights{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px var(--s) 18px}
  & .insights h3{font-size:17px;font-weight:760;letter-spacing:-.45px}
  & .ins-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
@@ -1948,48 +1921,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .app .entry .ftcopy small{overflow-wrap:anywhere;white-space:normal}
  & .app .hubrow{min-width:0}
  & .app .run .weekline{width:100%}
- & .app .reader-hero .sky{max-height:300px}
  @container mq (max-width:860px){
   & .ins-grid{gap:8px}
   & .insight{padding:12px 10px;gap:7px}
   & .ins-symbol{width:29px;height:29px}
   & .insight strong{font-size:20px}
-  & .app .reader-controls .pg-form{padding:15px}
  }
  @container mq (max-width:730px){
   & .ins-grid:not(.count-1){grid-template-columns:repeat(2,minmax(0,1fr))}
   & .ins-grid:not(.count-1) .insight:last-child:nth-child(odd){grid-column:1/-1}
   & .insight{padding:12px;gap:10px}
-  & .app .reader-panels{grid-template-columns:minmax(0,1fr);gap:12px}
-  & .app .hero.reader-hero{min-height:204px;padding:18px 22px;gap:7px}
-  & .app .hero.reader-hero .sky.mq-landscape{width:88%;max-width:440px}
-  & .app .reader-controls .pg-form{gap:9px}
-  & .app .reader-hero .glow{min-height:42px}
-  & .read-ring{width:36px;height:36px}
-  & .reader-goal{font-size:13px}
-  & .app .reader-hero .read-big{font-size:16px}
   & .app .current-mode{max-width:42cqw}
  }
  @container mq (max-width:480px){
-  & .app .reader-hero .eyebrow{font-size:13px}
-  & .app .hero.reader-hero{padding:16px 18px}
   & .app .mode-presets button{font-size:12px}
   & .insights{padding:10px 12px 13px;gap:8px}
   & .insight{padding:11px 9px;gap:7px}
   & .insight small{font-size:11.5px}
   & .insight strong{font-size:19px}
   & .insight em{font-size:11px}
-  & .app .reader-controls .pg-step{gap:10px}
-  & .app .reader-controls .pg-field label{width:50px}
-  & .app .reader-controls .pg-field input{font-size:28px}
  }
  @container mq (max-width:362px){
   & .ins-symbol{width:24px;height:24px;border-radius:8px}
   & .ins-symbol svg{width:16px;height:16px}
   & .insight{padding:10px 6px;gap:5px}
-  & .app .reader-controls .pg-form{padding:12px}
   & .app .mode-presets button{font-size:11px}
-  & .app .reader-goal{font-size:12px}
   & .app .current-mode{max-width:45cqw}
   & .app .hero .metrics button{padding-inline:6px}
  }
@@ -2001,12 +1957,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  & .edition-check .pick-mode small{font-size:11px}
  & .pick-mode small{display:block;color:var(--ink2);margin-top:3px}
  & .edit-success{background:var(--mint);color:var(--deep);padding:10px 12px;border-radius:13px}
- & .app .hero.reader-hero .sky.mq-landscape{mask-image:linear-gradient(to right,transparent 11%,#0002 30%,#000 57%)}
  @container mq (max-width:440px){
-  & .app .hero.reader-hero .sky.mq-landscape{width:80%;bottom:0;mask-image:linear-gradient(to right,transparent 6%,#0004 27%,#000 49%)}
-  & .app .reader-hero .glow{padding-inline:13px;font-size:12px}
-  & .app .reader-goal{padding-left:0;margin-left:0;gap:7px}
-  & .app .reader-hero .read-big{font-size:17px}
  }
 }
 :root{color-scheme:light dark;background:#f6f7f3;background:light-dark(#f6f7f3,#0d1817);-webkit-text-size-adjust:100%}
@@ -2022,7 +1973,6 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
  & .app .feed{max-height:none;overflow:visible}
  & .app .paper.flush{overflow:clip}
  & .app .summary-line{position:sticky;bottom:calc(0px - var(--g));z-index:2;background:var(--page);border-top:1px solid var(--edge);min-height:38px}
- & .app .squares{max-height:clamp(170px,42dvh,470px)}
  & .app #qa-shade{position:absolute;inset:0;min-height:0;max-height:100%}
  & .app #qa-dialog{max-height:100%;display:flex;flex-direction:column;overflow:hidden}
  & .app .sheetbody{overflow-y:auto;min-height:0;grid-auto-rows:max-content;overscroll-behavior:contain;scrollbar-width:thin;padding-inline:3px;margin-inline:-3px}
@@ -2097,6 +2047,827 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
    & .app .live #mq-page{padding-bottom:10px}
  }
 }
+/* One reading surface, a short activity list and a persistent navigation bar. */
+#qmRingStudy{
+ --rw-wash:color-mix(in srgb,var(--sea) 6%,var(--page));
+ --rw-border:color-mix(in srgb,var(--edge) 80%,transparent);
+ --rw-stroke:light-dark(#188368,#79d5ac);
+ --rw-shine:light-dark(#ebf7ee,#173f35);
+ --rw-hover:color-mix(in srgb,var(--sea) 8%,var(--page));
+ --rw-shade:light-dark(0 3px 14px -9px #0e3c2b25,0 6px 19px -12px #02090675);
+ --rw-focus:light-dark(#fffefa,#11261d);
+ & .app{--g:clamp(14px,2.4cqw,26px);--gap:clamp(12px,1.65cqw,18px);--rw-pad:clamp(15px,2cqw,21px)}
+ & .app .paper{box-shadow:var(--rw-shade);border-color:var(--rw-border)}
+ & .app .shell header{min-height:65px;flex-wrap:nowrap;padding:7px var(--g);gap:10px;justify-content:space-between}
+ & .app .shell nav{margin:auto;min-width:0;gap:3px;flex:0 1 auto;padding:0;align-items:center}
+ & .app .shell nav button{gap:7px;padding:8px clamp(8px,1.4cqw,15px);height:auto;min-height:42px}
+ & .app .shell nav button[aria-current]:before{background:var(--rw-shine)}
+ & .app .shell nav button[aria-current] svg{color:var(--sea)}
+ & .app .shell .brand{margin:0;gap:8px}
+ & .app .shell .workarea{padding:clamp(13px,1.9cqw,21px) var(--g) var(--g)}
+ & .app .live #mq-page{gap:var(--gap);align-items:start}
+ & .app .pagehead{margin:0;min-height:41px}
+ & .app .pagehead h2{font-size:clamp(23px,3cqw,28px);font-weight:770;letter-spacing:-.98px}
+ & .app .rw-heading .rw-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ & .app .rw-heading .rw-title small{display:block;margin:0;font-size:13px;font-weight:570;letter-spacing:-.15px}
+ & .rw-tools{display:flex;gap:7px;align-items:center}
+ & .app .rw-scheme{display:none}
+ & .app .pagehead .custom-open{background:var(--page);border-radius:24px;color:var(--deep);font-size:13px;min-height:40px;padding:7px 14px;box-shadow:none;max-width:min(36cqw,230px)}
+ & .app .pagehead .current-mode span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ & .app .rw-board,.rw-prime,.rw-queue{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;gap:var(--gap)}
+ & .app .rw-double{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}
+ & .app .rw-board:not(.rw-double){max-width:680px;width:100%;margin:auto}
+ & .app .rw-board .rw-reading{padding:0;overflow:clip;border:0;box-shadow:0 0 0 1px var(--rw-border),var(--rw-shade);min-width:0}
+ & .app .rw-prime .hero.spotlight{position:relative;min-height:224px;padding:23px 26px;gap:4px;box-shadow:none}
+ & .app .rw-reading .hero.rw-scene{border:0;border-radius:var(--rad) var(--rad) 0 0;gap:12px;min-height:211px;padding:22px 24px;align-items:flex-start}
+ & .app .rw-prime .hero .sky{opacity:1;right:0;width:79%;height:100%;mask-image:linear-gradient(to right,transparent 0%,#0007 23%,black 51%)}
+ & .app .rw-brow{font-size:14px;color:var(--htext);font-weight:690;display:flex;gap:8px;align-items:center;letter-spacing:-.12px}
+ & .rw-brow .q-ic{color:var(--lime);width:19px;height:19px}
+ & .app .hero .rw-read-value{flex-direction:column;align-items:stretch;gap:8px;padding:3px 7px;margin:-3px -7px;min-width:45%;max-width:76%;border-radius:14px;text-align:left;color:var(--htext)}
+ & .rw-amount{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;row-gap:0}
+ & .rw-amount strong{font-size:clamp(42px,5.3cqw,55px);font-weight:740;line-height:1.04;letter-spacing:-2.2px}
+ & .rw-amount span{font-size:15px;letter-spacing:-.2px;font-weight:620;color:var(--hmuted)}
+ & .rw-rail{display:block;width:100%;max-width:215px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--htext) 19%,transparent);overflow:hidden}
+ & .rw-rail i{border-radius:inherit;display:block;height:100%;transform-origin:left center;background:linear-gradient(90deg,var(--lime),var(--cream))}
+ & .rw-balance{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.2;color:var(--cream);font-weight:680}
+ & .rw-balance .q-ic{width:15px;height:15px}
+ & .app .hero .rw-link{min-height:38px;gap:4px;border-radius:20px;letter-spacing:-.15px;color:var(--htext);font-size:12.5px;padding:8px 11px 8px 14px;background:color-mix(in srgb,var(--htext) 14%,transparent);backdrop-filter:blur(5px)}
+ & .rw-link .q-ic{width:14px;height:14px}
+ & .app .rw-controls{background:var(--page);border-radius:0 0 var(--rad) var(--rad)}
+ & .rw-controls .paper{box-shadow:none;border:0}
+ & .app .rw-controls .pg-form.rw-form{display:grid;grid-template-columns:minmax(132px,.8fr) minmax(0,1.3fr);gap:10px 12px;align-items:stretch;padding:16px var(--rw-pad) var(--rw-pad);border-radius:0}
+ & .rw-controls .pg-form.rw-form>:not(.pg-step,.pg-primary){grid-column:1/-1}
+ & .app .rw-controls .pg-form.rw-form>.apart{gap:6px;flex-wrap:wrap;justify-content:space-between}
+ & .app .rw-controls :is(.datechip,.pg-from){border:0;box-shadow:none;border-radius:12px;background:var(--pale);color:var(--txt);min-height:39px;font-size:13px;font-weight:650;gap:8px;padding:7px 12px}
+ & .app .rw-controls :is(.datechip,.pg-from) .q-ic:first-child{width:17px;height:17px;color:var(--sea)}
+ & .app .rw-controls :is(.datechip,.pg-from) .q-ic:last-child{width:14px;color:var(--ink2)}
+ & .app .rw-controls .datechip.dated{background:var(--sunny);color:var(--amber)}
+ & .app .rw-controls .pg-form.rw-form #pg-preview{min-height:46px;gap:6px;border-radius:0;background:none;padding:0 0 9px;border-bottom:1px solid var(--rw-border);margin-bottom:3px;flex-wrap:nowrap}
+ & .app .rw-controls #pg-preview .pg-book{display:none}
+ & .app .rw-controls #pg-preview .fe-sum{overflow-wrap:anywhere;min-width:0;padding:0 2px}
+ & .app .rw-controls #pg-preview .fe-sum b{font-size:13px}
+ & .app .rw-controls #pg-preview .fe-sum small{font-size:12px;font-weight:590;margin:1px 0}
+ & .app .rw-controls #pg-preview .fe-sum small:first-of-type{color:var(--ink2);font-size:13px;letter-spacing:-.15px}
+ & .app .rw-controls #pg-preview.single .fe-sum b{display:none}
+ & .app .rw-controls #pg-preview .fe-open{min-height:38px;min-width:40px;padding:6px 10px;gap:6px;max-width:none;box-shadow:none;background:none;color:var(--sea)}
+ & .app .rw-controls .pg-form.rw-form .pg-step {align-items:center;justify-content:space-between;gap:1px;margin:0;background:var(--pale);border-radius:15px;padding:2px;box-shadow:none;width:auto;min-width:0;flex:none}
+ & .app .rw-controls .pg-form.rw-form .pg-circle{flex:0 1 43px;background:transparent;box-shadow:none;min-width:36px;width:43px;height:44px;border-radius:13px}
+ & .app .rw-controls .rw-form .pg-circle .q-ic{width:19px;height:19px}
+ & .app .rw-controls .pg-form.rw-form .pg-field{flex:1;min-width:46px;width:auto}
+ & .app .rw-controls .pg-form.rw-form .pg-field label:after{display:none}
+ & .app .rw-controls .pg-form.rw-form .pg-field input{height:44px;font-size:19px;letter-spacing:-.6px;border-radius:11px}
+ & .app .rw-controls .pg-form.rw-form .pg-field input[data-length="4"]{font-size:16px}
+ & .app .rw-controls .pg-form.rw-form #pg-unit{display:none}
+ & .app .rw-controls .pg-form.rw-form .pg-primary{padding:10px 9px;margin:0;font-size:14px;letter-spacing:-.22px;font-weight:740;gap:8px;border-radius:15px;min-width:0;line-height:1.25;min-height:48px}
+ & .app .rw-controls .pg-primary .q-ic{width:19px;height:19px}
+ & .app .rw-controls .pg-form.rw-form #pg-remove{margin:0}
+ & .rw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:27px}
+ & .rw-head h3{font-size:15px;font-weight:760;letter-spacing:-.38px}
+ & .app .rw-small{border-radius:11px;min-width:36px;height:36px;padding:6px;color:var(--sea);margin:-4px 0;flex:none}
+ & .rw-small .q-ic{width:17px;height:17px}
+ & .app .rw-queue .rw-group{padding:5px}
+ & .app .rw-group .entry{width:100%;border:0;border-radius:max(10px,calc(var(--rad) - 5px));background:transparent;box-shadow:none;min-height:69px;flex-direction:row;justify-content:flex-start;align-items:center;gap:13px;padding:10px 13px}
+ & .app .rw-group .entry:not(:disabled):hover{background:var(--rw-hover);box-shadow:none;transform:none;filter:none}
+ & .app .rw-group .entry+.entry:before{content:'';position:absolute;inset:0 14px auto 68px;height:1px;background:var(--rw-border)}
+ & .app .rw-group .entry:hover:before,& .app .rw-group .entry:hover+.entry:before{opacity:0}
+ & .app .rw-queue .entry .artisan{border-radius:14px;width:42px;height:42px;flex:none}
+ & .rw-group .artisan>svg{width:32px;height:32px}
+ & .rw-group .artisan>.q-ic{width:22px;height:22px}
+ & .app .rw-group .ftcopy{gap:3px}
+ & .app .rw-group .ftcopy strong{font-size:15px;letter-spacing:-.35px}
+ & .app .rw-group .ftcopy small{font-size:12.5px;line-height:1.33}
+ & .app .rw-group .entry .jump{position:static;margin-left:auto}
+ & .rw-queue .jump>.q-ic{width:17px;height:17px}
+ & .rw-jade{--rw-color:var(--rw-stroke);--rw-tint:var(--mint)}
+ & .rw-azure{--rw-color:var(--blue);--rw-tint:var(--ice)}
+ & .rw-gold{--rw-color:var(--amber);--rw-tint:var(--sunny)}
+ & .rw-wheel{color:var(--rw-color);position:relative;display:grid;place-items:center;flex:none;width:47px;height:47px}
+ & .rw-wheel>svg:first-child{position:absolute;inset:0;height:100%;width:100%;fill:none;stroke-width:4.2}
+ & .rw-wheel>svg:first-child circle:first-child{stroke:currentColor;opacity:.17}
+ & .rw-wheel .arc{stroke:currentColor;stroke-linecap:round}
+ & .rw-wheel .q-ic{width:19px;height:19px}
+ & .app .rw-goals,& .app .rw-run{padding:13px var(--rw-pad) 11px}
+ & .rw-dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px -6px 0}
+ & .rw-dials[data-total="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ & .rw-dials[data-total="1"],& .rw-dials[data-total="0"]{grid-template-columns:1fr}
+ & .app .rw-day-goal{justify-content:flex-start;text-align:left;gap:11px;border-radius:13px;padding:6px}
+ & .rw-kpi{display:grid;gap:3px;min-width:0}
+ & .rw-kpi b{font-size:18px;font-weight:770;line-height:1.18}
+ & .rw-kpi em{font-size:12px;color:var(--ink2);font-weight:560;font-style:normal;display:inline-block}
+ & .rw-kpi small{font-size:12.5px;line-height:1.25}
+ & .rw-dials[data-total="3"] .rw-day-goal{gap:6px;flex-wrap:wrap}
+ & .rw-run-label{display:flex;gap:6px;align-items:center;border-radius:12px;color:var(--amber);background:var(--sunny);padding:4px 9px;font-size:12px;font-weight:690}
+ & .rw-run-label .q-ic{width:16px;height:16px}
+ & .rw-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px -6px 0}
+ & .app .rw-bead{display:flex;flex-direction:column;gap:6px;align-items:center;border-radius:13px;font-size:11.5px;color:var(--ink2);line-height:1.3;padding:6px 0;font-weight:580}
+ & .rw-bead i{display:grid;place-items:center;border-radius:50%;height:32px;width:32px;font-style:normal;font-weight:640;background:var(--pale)}
+ & .rw-bead.filled i{color:var(--sea);background:var(--mint)}
+ & .rw-bead.filled .q-ic{width:17px;height:17px}
+ & .app .rw-bead.current{color:var(--deep);font-weight:780}
+ & .rw-bead.current i{box-shadow:0 0 0 2px var(--page),0 0 0 3.5px var(--sea)}
+ & .rw-bead.current.filled i{color:var(--rw-focus);background:var(--sea)}
+ & .app .rw-latest,& .app .rw-page-link{display:flex;justify-content:space-between;text-align:left;gap:9px;width:100%;padding:12px 13px;border-radius:calc(var(--rad) - 6px);color:var(--txt)}
+ & .app .rw-page-link{padding:14px 18px;background:var(--page);border:1px solid var(--rw-border);border-radius:var(--rad);font-size:13px}
+ & .rw-page-link span{margin-right:auto}
+ & .rw-latest>span{display:grid;gap:3px;flex:1}
+ & .rw-latest strong{font-size:22px;font-weight:750;line-height:1.25;letter-spacing:-.7px}
+ & .rw-latest small{font-size:13px;font-weight:580}
+ & .rw-latest .q-ic,& .rw-page-link .q-ic{color:var(--sea)}
+ & .rw-spark{width:36%;max-width:169px;height:48px;color:var(--rw-stroke);flex:none;overflow:visible}
+ & .app .rw-less{justify-content:flex-start;gap:8px;min-height:48px}
+ & .app .rw-less .q-ic:last-child{margin-left:auto}
+ @media (hover:hover){
+  & .app .hero :is(.rw-link,.rw-read-value):hover:not(:disabled){background:color-mix(in srgb,var(--htext) 15%,transparent);color:var(--htext);filter:none}
+  & .app .rw-controls .pg-form.rw-form .pg-circle:hover:not(:disabled){background:var(--mint)}
+  & .app .rw-controls #pg-preview .fe-open:hover:not(:disabled),
+  & .app .shell :is(.rw-small,.rw-latest,.rw-page-link,.rw-bead,.rw-day-goal):hover:not(:disabled){background:var(--rw-hover);filter:none}
+ }
+}
+#qmRingStudy{
+ & .app .rw-run.run{min-height:0;gap:0;align-content:normal;padding:13px var(--rw-pad) 11px}
+ &.day-art .app .rw-reading .hero.rw-scene{background:radial-gradient(ellipse at 68% 32%,#fff5ceaa,transparent 48%),linear-gradient(115deg,#edf9ea 0%,#e0f3db 49%,#aadbc6)}
+ &.day-art .app .hero .rw-link{background:#ffffff91;box-shadow:inset 0 0 0 1px #25735618}
+ &.day-art .app .hero .rw-rail i{background:linear-gradient(90deg,#0e7358,#35a06d)}
+ &.day-art .app .hero .rw-rail{background:#146b4e23}
+ & .app .rw-overview{padding:5px}
+ & .app .rw-overview:has(>.rw-latest) .rw-details {border-top:1px solid var(--rw-border);margin:2px 6px 0}
+ & .rw-details>summary {position:relative;display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 11px;border-radius:12px;list-style:none;font-size:13px;font-weight:650;color:var(--ink2);cursor:var(--mq-cursor,auto)}
+ & .rw-details>summary::-webkit-details-marker{display:none}
+ & .rw-details>summary>.q-ic{color:var(--sea);width:17px}
+ & .rw-details>summary>.q-ic:last-child{margin-left:auto;transition:transform .28s var(--ease)}
+ & .rw-details[open]>summary>.q-ic:last-child{transform:rotate(180deg)}
+ & .rw-details>summary:hover{background:var(--rw-hover);color:var(--txt)}
+ & .rw-details .rw-insights{padding:0 6px 8px;border:0;box-shadow:none}
+ & .rw-details .rw-insights>.apart{display:none}
+ @container mq (min-width:681px){
+  & .app .rw-board.rw-pure.rw-double .rw-prime{display:contents}
+  & .app .rw-board.rw-pure.rw-double .rw-reading{grid-area:1/1/5/2}
+  & .app .rw-board.rw-pure.rw-double>.rw-queue{grid-column:2}
+  & .app .rw-board.rw-pure.rw-double .rw-overview{grid-column:2}
+  & .app .rw-board.rw-pure .rw-overview{padding:9px}
+  & .rw-pure .rw-overview .rw-insights{border:0;box-shadow:none;padding:10px 9px 5px}
+  & .app .rw-pure .rw-reading .hero.rw-scene{min-height:248px;gap:18px}
+ }
+ @container mq (max-width:831px){
+  & .app .shell nav button{gap:6px;padding:8px 9px;font-size:13px;flex-direction:row}
+  & .app .rw-group .entry{padding:9px 10px;gap:11px}
+  & .app .rw-controls .pg-form.rw-form{gap:8px;grid-template-columns:minmax(127px,.8fr) minmax(0,1.3fr)}
+  & .app .rw-controls .pg-form.rw-form .pg-primary{font-size:13px;padding:9px 7px;gap:5px}
+  & .app .rw-controls .pg-form.rw-form .pg-primary .q-ic{display:none}
+  & .app .rw-controls :is(.datechip,.pg-from){font-size:12.5px;gap:6px;padding-inline:10px}
+  & .app .rw-reading .hero.rw-scene{padding:20px 21px;min-height:190px;gap:11px}
+  & .app .rw-wheel{width:43px;height:43px}
+ }
+ @container mq (max-width:680px){
+  & .app .rw-board{grid-template-columns:minmax(0,1fr)}
+  & .app .rw-reading .hero.rw-scene{min-height:182px;gap:10px;padding:18px 21px}
+  & .app .rw-controls .pg-form.rw-form{padding:12px var(--rw-pad) 15px}
+  & .app .rw-controls .pg-form.rw-form #pg-preview{padding-bottom:7px;margin-bottom:3px}
+  & .app .rw-dials[data-total="3"] .rw-day-goal{flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;text-align:center}
+  & .app .rw-head h3{font-size:15px}
+  & .app .rw-group .entry{min-height:66px}
+  & .app .rw-prime .hero.spotlight:not(.rw-scene){min-height:197px;padding:18px 22px}
+  & .app .rw-pure .rw-overview .rw-insights{padding:11px 11px 6px;box-shadow:none;border:0}
+ }
+ @container mq (max-width:724px){
+  & .app{--g:clamp(11px,3.8cqw,17px)}
+  & .app .shell{grid-template-rows:minmax(0,1fr) auto auto;--rw-mobile:flex}
+  & .app .shell .workarea{grid-column:1;grid-row:1;min-width:0;padding:15px var(--g) 19px}
+  & .app .shell header{grid-column:1;grid-row:2;display:block;padding:6px 9px;min-height:0;background:var(--page);border-top:1px solid var(--rw-border);border-bottom:0;box-shadow:0 -4px 21px -10px #0f271c13}
+  & .app .shell #sync-strip{grid-column:1;grid-row:3}
+  & .app .shell #mq-status,& .app .shell #mq-alert{bottom:68px}
+  & .app .shell:has(#sync-strip) :is(#mq-status,#mq-alert){bottom:98px}
+  & .app .shell header>:not(nav){display:none}
+  & .app .shell nav{display:flex;flex-direction:row;align-items:stretch;justify-content:space-evenly;flex-wrap:nowrap;gap:4px;max-width:520px;margin:0 auto}
+  & .app .shell nav button{flex-direction:column;flex:1 1 0;max-width:130px;gap:4px;border-radius:15px;min-height:53px;padding:5px 0;letter-spacing:-.24px;font-weight:640;font-size:11.5px}
+  & .app .shell nav button[aria-current]{color:var(--sea);font-weight:780}
+  & .app .shell nav button .q-ic{width:21px;height:21px}
+  & .app .rw-heading .rw-title{display:grid;gap:3px}
+  & .app .pagehead h2{font-size:24px}
+  & .app .rw-heading .rw-title small{font-size:12px}
+  & .app .pagehead .custom-open{max-width:37cqw;font-size:12px;padding:8px 11px;gap:6px}
+  & .app .rw-scheme{display:var(--rw-mobile,none);min-width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--page);color:var(--deep)}
+  & .app .rw-scheme svg{width:19px;height:19px}
+ }
+ @container mq (max-width:455px){
+  & .app .rw-controls #pg-preview .fe-sum small:first-of-type{font-size:12.5px}
+  & .app .rw-latest{gap:4px;padding:11px}
+  & .app .rw-latest small{font-size:12px}
+  & .app .rw-latest strong{font-size:20px}
+  & .app .rw-controls #pg-preview .fe-open{font-size:12px;padding:5px 7px}
+  & .app .rw-controls .pg-form.rw-form{gap:7px 9px;grid-template-columns:130px minmax(0,1fr)}
+  & .app .rw-prime .hero.rw-scene .sky{width:80%;right:-2%}
+  & .app .rw-group .ftcopy small{font-size:12px}
+  & .app .rw-prime .rw-overview .rw-details>summary{padding:8px 6px}
+  & .app .pagehead.pg-top .custom-open{padding:0;min-width:40px}
+  & .app .rw-spark{width:33%;height:39px}
+ }
+ @container mq (max-width:346px){
+  & .app .rw-tools{gap:5px}
+  & .app .rw-heading .rw-tools .custom-open{padding:0;width:40px}
+  & .app .rw-heading .current-mode span{display:none}
+  & .app .rw-reading .hero.rw-scene{padding:17px 16px;gap:10px}
+  & .app .rw-controls .pg-form.rw-form{grid-template-columns:121px minmax(0,1fr);padding:11px;gap:6px}
+  & .app .rw-controls .pg-form.rw-form .pg-step {padding:1px}
+  & .app .rw-controls .pg-form.rw-form .pg-field{min-width:44px}
+  & .app .rw-controls :is(.datechip,.pg-from){font-size:12px;gap:4px;padding-inline:8px}
+  & .app .rw-controls .datechip .q-ic:first-child{display:none}
+  & .app .rw-controls #pg-preview .fe-open{max-width:92px}
+  & .app .rw-controls .pg-form.rw-form .pg-primary{padding:7px 6px;font-size:12.5px}
+  & .app .rw-group .entry{padding:9px 8px}
+  & .app .rw-bead i{width:28px;height:28px}
+  & .app .rw-day-goal{gap:6px}
+  & .app .rw-day-goal .rw-wheel{width:37px;height:37px}
+  & .app .rw-kpi b{font-size:16px}
+  & .app .rw-kpi small,& .app .rw-kpi em{font-size:11.5px}
+  & .app .shell nav button{font-size:11px}
+ }
+ @media (pointer:coarse){
+  & .app .rw-controls :is(.datechip,.pg-from),& .app .rw-controls #pg-preview .fe-open,& .app .rw-small,& .app .rw-scheme,& .app .rw-tools button,& .app .hero .rw-link,& .app .rw-details summary{min-height:44px}
+  & .app .rw-small,& .app .rw-tools button{min-width:44px}
+ }
+}
+#qmRingStudy{
+ @container mq (min-width:681px){
+  & .app .rw-queue{gap:12px}
+  & .app .rw-queue .rw-group .entry{min-height:63px;padding-block:9px}
+  & .app .rw-queue .rw-group{padding:4px}
+  & .app .rw-queue .rw-group .entry+.entry:before{left:68px}
+  & .app .rw-queue .rw-goals,& .app .rw-queue .rw-run{padding-block:11px}
+  & .app .rw-overview .rw-spark{height:55px;max-width:184px;width:42%}
+ }
+}
+#qmRingStudy{
+ & .app .hero.rw-banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px;min-height:132px}
+ & .app .hero.rw-banner .sky.mq-landscape{opacity:1;height:100%;width:45%;max-width:380px;right:0;top:auto;bottom:0;mask-image:linear-gradient(to right,transparent 1%,#0004 27%,#000 55%)}
+ & .rw-summary{display:grid;gap:11px;position:relative;max-width:100%}
+ & .rw-overall{display:flex;align-items:center;gap:14px}
+ & .rw-overall .rw-wheel{color:var(--lime);width:53px;height:53px}
+ & .rw-overall .rw-wheel .q-ic{width:24px;height:24px}
+ & .rw-overall .rw-wheel circle:first-child{opacity:.23}
+ & .rw-overall-label{color:var(--hmuted);font-size:13px;font-weight:630;letter-spacing:-.08px}
+ & .rw-overall strong{font-size:29px;font-weight:780;line-height:1.28;margin-right:3px;letter-spacing:-.9px}
+ & .rw-overall div>span{font-size:15px;color:var(--hmuted);font-weight:620;letter-spacing:-.23px}
+ & .rw-subtotals{display:flex;gap:7px 21px;align-items:baseline;flex-wrap:wrap;color:var(--hmuted);font-size:13px}
+ & .rw-subtotals span{white-space:nowrap;display:flex;align-items:baseline;gap:6px;font-weight:580}
+ & .rw-subtotals b{font-size:14px;color:var(--htext);font-weight:770}
+ & .app .hero.rw-banner .resume{position:relative;min-height:43px;max-width:100%;padding:9px 14px;gap:7px;background:color-mix(in srgb,var(--hero) 52%,transparent);color:var(--htext);border-radius:16px;width:max-content;font-size:13px;backdrop-filter:blur(16px);text-align:left}
+ & .app .hero.rw-banner .resume b{margin-left:7px;font-size:13px;overflow-wrap:anywhere;letter-spacing:-.25px}
+ & .app .hero.rw-banner .resume .q-ic{width:16px;height:16px}
+ &.day-art .app .hero.rw-banner .resume{background:color-mix(in srgb,var(--page) 80%,transparent);color:var(--deep);box-shadow:inset 0 0 0 1px #0f433916}
+ & .app .flush .summary-line{padding:3px var(--rw-pad);min-height:41px;margin-bottom:0;background:var(--page);border-top-color:var(--rw-border);box-shadow:0 20px var(--page),0 -8px 19px -12px #203f3326;bottom:calc(0px - var(--g))}
+ & .app .flush .summary-line .ghost{padding:6px 10px}
+ & .app .flush .tools{padding:14px var(--rw-pad) 11px;gap:10px}
+ & .app .flush .feed{padding-inline:var(--rw-pad)}
+ & .app .flush .tools .search{border-radius:14px;background:var(--pale)}
+ & .app .tools .filters{gap:4px;justify-content:flex-start}
+ & .app .filters button{padding:6px 12px;min-height:37px;gap:7px;letter-spacing:-.2px;border-radius:12px;justify-content:center;flex-direction:row}
+ & .app .filters button[aria-pressed=true]:after{display:none}
+ & .app .filters button[aria-pressed=true]{background:var(--mint);color:var(--deep);font-weight:730}
+ & .app .filters button[aria-pressed=true] span{background:color-mix(in srgb,var(--page) 72%,transparent)}
+ & .app .filters button span{font-size:11.5px;font-weight:730;border-radius:7px;padding:2px 6px}
+ & .app .srow{gap:20px;align-items:center;padding:9px 0}
+ & .app .srow .marks{width:min(48%,410px)}
+ & .app .srow .item{border-radius:13px;padding:6px 9px;min-height:55px;gap:12px;margin-inline:-9px;max-width:none;min-width:0}
+ & .app .srow .item .desc{font-size:15px;line-height:1.3}
+ & .app .srow .item small{font-size:12px;margin-top:3px}
+ & .app .srow .item .arabic{font-size:23px}
+ & .app .srow .item .q-ic{width:15px}
+ & .app .srow .marks button{min-height:43px}
+ & .app .srow+.srow{border-top-color:var(--rw-border)}
+ & .app .marks button{overflow:hidden}
+ & .app .srow .item:not(:disabled):hover,& .app .filters button:not([aria-pressed=true]):hover{background:var(--rw-hover);filter:none}
+ & .app .srow:has(.marks) .badge{height:39px;width:39px}
+ & .app .srow .badge:has(>span){font-size:12px}
+ @container mq (max-width:680px){
+  & .app .srow{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 0 11px}
+  & .app .srow .marks{width:100%;max-width:none}
+  & .app .srow .item{width:calc(100% + 14px);padding:4px 7px;min-height:44px;margin-inline:-7px}
+  & .app .srow .item .arabic{margin-left:auto}
+  & .app .hero.rw-banner .sky.mq-landscape{opacity:.94;width:53%}
+ }
+ @container mq (max-width:680px){
+  & .app .hero.rw-banner{display:grid;grid-template-columns:minmax(0,1fr);padding:15px 18px;gap:11px}
+  & .app .hero.rw-banner .sky.mq-landscape{width:67%;height:100%;opacity:1;right:0;mask-image:linear-gradient(to right,transparent 0%,#0001 26%,#0007 60%,#000 91%)}
+  & .rw-overall{gap:11px}
+  & .rw-overall .rw-wheel{width:45px;height:45px}
+  & .rw-overall .rw-wheel .q-ic{width:19px;height:19px}
+  & .rw-overall strong{font-size:24px}
+  & .rw-overall div>span{font-size:13.5px}
+  & .rw-overall-label{font-size:12px}
+  & .rw-summary{gap:8px}
+  & .rw-subtotals{font-size:12px;gap:6px 17px}
+  & .rw-subtotals span{gap:4px}
+  & .rw-subtotals b{font-size:12.5px}
+  & .app .hero.rw-banner .resume{min-height:39px;padding:7px 11px;gap:5px;font-size:12px;border-radius:13px}
+  & .app .hero.rw-banner .resume b{margin-left:5px;font-size:12px}
+  & .app .filters button{min-height:40px;padding-inline:7px}
+  & .app .tools .filters{justify-content:space-between}
+  & .app .tools .filters:has(>button:only-child){display:none}
+ }
+ @container mq (max-width:523px){
+  & .app .flush .tools{padding:11px 12px 9px;gap:8px}
+  & .app .flush .feed{padding:0 13px}
+  & .app .tools .filters{gap:2px}
+  & .app .tools .filters button{padding:4px 6px;border-radius:11px;min-height:43px;flex-direction:column;gap:3px;font-size:11.5px;line-height:1.15;flex:1}
+  & .app .tools .filters button span{font-size:11px;font-weight:700}
+  & .app .srow .item .desc{font-size:14px}
+  & .app .srow .item small{font-size:11.5px;margin-top:2px}
+  & .app .srow .item{gap:9px}
+  & .app .srow .item .arabic{font-size:21px}
+  & .app .srow:has(.marks) .badge{width:36px;height:36px}
+  & .app .srow .marks button{min-height:44px}
+  & .app .srow .marks{gap:6px}
+  & .app .summary-line #mq-count{font-size:11.5px}
+  & .app .tools .search input::placeholder{font-size:14px}
+  & .app .hero.rw-banner .sky.mq-landscape{right:-3%;mask-image:linear-gradient(to right,transparent 0%,#0001 26%,#0004 61%,#000 96%)}
+ }
+ @container mq (max-width:345px){
+  & .app .hero.rw-banner{padding:13px 14px;gap:9px}
+  & .rw-subtotals{font-size:11px;gap:7px 11px}
+  & .rw-subtotals b{font-size:11.5px}
+  & .app .hero.rw-banner .resume b{font-size:11.5px;margin-left:4px}
+  & .app .hero.rw-banner .resume{font-size:11.5px;gap:4px;padding-inline:9px}
+  & .app .tools .filters button{padding-inline:2px;letter-spacing:-.26px;font-size:11px;flex:auto}
+  & .app .flush .tools{padding:10px 8px 9px;gap:7px}
+  & .app .flush .feed{padding-inline:10px}
+  & .app .srow .item small{font-size:11.5px}
+  & .app .srow .item .arabic{font-size:19px}
+  & .app .srow .item .q-ic{width:13px}
+  & .app .srow .item{gap:7px}
+  & .app .srow .marks{gap:4px}
+ }
+ @media (pointer:coarse){
+  & .app .srow .marks button,& .app .tools .filters button,& .app .hero.rw-banner .resume,& .app .flush .summary-line button{min-height:44px}
+ }
+}
+#qmRingStudy{
+ & .app .rw-journal .pg-hero{min-height:208px;box-shadow:none;padding:22px;border-radius:var(--rad) var(--rad) 0 0}
+ & .app .rw-journal .pg-hero .sky{width:80%;max-height:100%;mask-image:linear-gradient(to right,transparent 0%,#0005 29%,black 62%)}
+ & .app .rw-journal .pg-goals{padding:12px var(--rw-pad) 17px;gap:8px}
+ & .app .rw-queue :is(.pg-goals,.pg-history) h3{font-size:15px}
+ & .app .rw-journal .rw-controls .rw-form h2{font-size:17px}
+ & .app .rw-journal .pg-history{padding:10px 12px}
+ & .app .rw-journal .pg-history>.apart{padding-left:6px;gap:6px}
+ & .app .rw-journal .pg-history .fr-item button.pg-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:8px 12px;min-height:60px}
+ & .app .rw-journal .pg-history .fr-item .pg-day{grid-area:1/1;width:100%;font-size:12px}
+ & .app .rw-journal .pg-history .fr-item .pg-entry{grid-area:2/1/3/3;width:100%;overflow-wrap:anywhere}
+ & .app .rw-journal .pg-history .fr-item .pg-entry small{line-height:1.28}
+ & .app .rw-journal .pg-history .fr-item .pg-row strong{grid-area:1/2;font-size:12px}
+ & .app .rw-journal .pg-row .pg-entry b{font-size:13px}
+ & .app .rw-controls .pg-form.rm-prompt{justify-content:center;align-items:center;text-align:center;padding:24px;gap:10px}
+ & .app .rw-controls .pg-form.fe-box{padding:16px;gap:10px}
+ & .app .rw-controls .pg-picker{padding:16px;gap:11px}
+ & .app .rw-controls .pg-picker .pg-circle{width:45px;height:45px}
+ & .app .rw-controls .pg-picker #pg-preview{min-height:46px}
+ & .app .rw-controls .pg-picker .pg-field input{font-size:32px;height:44px}
+ & .app .rw-controls .pg-picker .pg-field{max-width:107px}
+ & .app .rw-controls .pg-picker .pg-step{gap:16px}
+ & .app .rw-controls .pg-picker h2{font-size:18px}
+ & .app .rw-controls .pg-picker .pg-primary{min-height:45px;font-size:14px}
+ & .app .rw-controls .pg-picker .pg-primary .q-ic{display:block}
+ & .app .rw-journal .rw-controls .pg-form h2{font-size:17px}
+ & .app .rw-queue .pg-goal .torus{height:47px;width:47px}
+ & .app .rw-queue .pg-goal b{font-size:18px}
+ & .app .rw-controls .pg-form.rw-form .rm-ask{justify-self:center}
+ & .app .rw-controls .pg-form.rw-form .fr-receipt{padding:13px}
+ & .app .rw-controls .pg-form.rw-form .fr-receipt b{overflow-wrap:anywhere}
+ & .app .rw-controls .pg-form.rw-form .pg-step{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink2) 6%,transparent)}
+ & .app .rw-controls .pg-form.rw-form .pg-step:focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sea) 46%,transparent)}
+ @container mq (min-width:681px){
+  & .app .hero.rw-banner{justify-content:flex-start;column-gap:clamp(16px,5.1cqw,66px)}
+  & .app .hero.rw-banner .resume{max-width:calc(72% - 330px);justify-content:flex-start;flex-wrap:wrap}
+  & .app .hero.rw-banner .resume b{margin-left:2px}
+  & .app .hero.rw-banner .resume .q-ic:last-child{margin-left:auto}
+ }
+ @container mq (max-width:680px){
+  & .app .rw-journal .pg-hero{min-height:155px;padding:17px 19px}
+  & .app .rw-journal .pg-hero .sky{width:77%;opacity:1}
+  & .app .rw-journal .pg-goals{padding:11px var(--rw-pad) 16px}
+  & .app .rw-journal .pg-hero .pg-banner{gap:10px}
+  & .app .rw-queue .pg-goal .torus{width:42px;height:42px}
+ }
+ @container mq (max-width:345px){
+  & .app .rw-queue .pg-goal .torus{width:36px;height:36px}
+  & .app .rw-journal .pg-hero .pg-banner{gap:8px}
+  & .app .rw-journal .pg-hero{padding:15px;min-height:147px}
+  & .app .rw-controls .pg-picker{padding:12px}
+  & .app .rw-controls .pg-form.fe-box{padding:12px}
+ }
+}
+/* One scroll owner for both the chapter header and every verse. */
+#qmRingStudy{
+ & .app .shell .workarea:has(.rw-chapter){padding-block:0 var(--g)}
+ & .app .live #mq-page .rw-chapter{margin-top:var(--g);min-width:0;gap:12px;background:var(--page)}
+ & .app .rw-verse-tools{
+  position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:7px;align-items:center;margin:-7px -6px;padding:8px 6px 11px;
+  background:var(--page);border-radius:0 0 14px 14px;
+ }
+ & .app .rw-chapter .rw-verse-tools .mode button{min-height:38px;padding-inline:4px}
+ & .app .rw-verse-tools>.marks{width:100%;min-width:0;grid-column:1/-1}
+ & .app .rw-verse-tools .focusselection>div{min-width:0}
+ & .app .rw-chapter .rw-verse-top{justify-self:center;min-height:44px}
+ & .app .rw-chapter .squares{align-content:start}
+ @container mq (min-width:681px){
+  & .app .rw-verse-tools{grid-template-columns:minmax(252px,.9fr) minmax(0,1.1fr);column-gap:18px}
+  & .app .rw-verse-tools .focusselection{gap:6px}
+ }
+ @media (max-height:560px){
+  & .app .rw-verse-tools{gap:5px;padding-block:6px 9px}
+  @container mq (max-width:680px){
+   & .app .rw-verse-tools{top:calc(-6px - var(--mode-height,46px))}
+  }
+ }
+ @media (max-height:330px){
+  & .app .rw-verse-tools{position:relative;top:auto}
+ }
+ & .app .rw-chapter .chapter-stat{padding:10px 16px;border-radius:15px;background:var(--pale)}
+ & .app .rw-chapter .chapter-stat strong{font-size:19px;color:var(--txt);margin-top:3px}
+ & .app .rw-chapter .chapter-stat>div:first-child strong{color:var(--sea)}
+ & .app .rw-chapter .tracks{padding:1px 5px}
+ & .app .rw-chapter .sq{scroll-margin:calc(var(--chapter-inset,0px) + 8px) 4px 8px;transition:box-shadow .19s var(--ease),background .19s var(--ease),transform .23s var(--ease)}
+ & .app .rw-chapter .sq[aria-pressed=true]:not(.edge){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt) 77%,transparent)}
+ & .app .rw-chapter .sq.edge{box-shadow:0 0 0 1px var(--page),0 0 0 3px var(--sea);border-color:transparent}
+ & .app .rw-chapter .sq:focus-visible{outline-offset:2px}
+ @container mq (max-width:680px){
+  & .app .live #mq-page .rw-chapter{padding:13px;gap:10px}
+  & .app .rw-chapter .chapter-stat{padding:10px 11px;font-size:12px;gap:7px;line-height:1.35}
+  & .app .rw-chapter .chapter-stat strong{font-size:18px}
+  & .app .rw-chapter .tracks{gap:6px 10px}
+  & .app .rw-chapter .chapter-stat>div{flex:1}
+  & .app .rw-chapter .chapter-stat>div:first-child{flex:.78}
+  & .app .rw-chapter .chapter-stat>div:not(:first-child){flex:1.16}
+  & .app .rw-chapter .squares{gap:7px}
+ }
+ @container mq (max-width:365px){
+  & .app .live #mq-page .rw-chapter{gap:9px;padding:11px}
+  & .app .rw-chapter .chapter-stat{font-size:11.5px;gap:6px;padding:9px}
+  & .app .rw-chapter .chapter-stat strong{font-size:17px}
+  & .app .rw-chapter .squares{gap:6px}
+ }
+}
+#qmRingStudy{
+ & .app .rw-chapter .chapter-stat>div{display:flex;flex-direction:column;justify-content:space-between}
+ & .app .rw-chapter .chapter-stat{align-items:stretch}
+ & .app .rw-chapter .chapter-stat strong{white-space:nowrap}
+ & .app .rw-chapter .sq[aria-pressed=true]:not(.edge){border-color:color-mix(in srgb,var(--txt) 62%,transparent);box-shadow:none}
+ @container mq (max-width:377px){
+  & .app .rw-chapter .chapter-stat strong{font-size:16px;letter-spacing:-.4px}
+  & .app .rw-chapter .chapter-stat>div:first-child{min-width:max-content;flex:.9}
+ }
+ @media (prefers-reduced-motion:reduce){
+  & .app .rw-details>summary>.q-ic,& .app .rw-point:before,& .app .rw-vol i,& .app .rw-chapter .sq{transition:none}
+ }
+ &.quiet .app .rw-details>summary>.q-ic,&.quiet .app .rw-point:before,&.quiet .app .rw-vol i,&.quiet .app .rw-chapter .sq{transition:none}
+}
+#qmRingStudy{
+ @container mq (min-width:681px) and (max-width:897px){
+  & .app .hero.rw-banner{column-gap:clamp(15px,3cqw,26px)}
+  & .app .hero.rw-banner .resume{width:min(28%,214px);max-width:100%;display:grid;grid-template-columns:16px minmax(0,1fr) 15px;align-items:center;gap:4px 7px;padding:11px 13px}
+  & .app .hero.rw-banner .resume span{grid-row:1;grid-column:2}
+  & .app .hero.rw-banner .resume b{margin:0;grid-row:2;grid-column:2;font-weight:580;font-size:12px}
+  & .app .hero.rw-banner .resume .q-ic:first-child{grid-row:1;grid-column:1}
+  & .app .hero.rw-banner .resume .q-ic:last-child{grid-row:1/3;grid-column:3}
+  & .app .hero.rw-banner .sky.mq-landscape{width:37%}
+  & .app .filters button{font-size:12.5px;flex-direction:row;gap:5px;padding:6px 11px}
+  & .app .srow{gap:15px}
+  & .app .srow .marks{width:49%;gap:5px}
+  & .app .srow .marks button{font-size:12px;padding-inline:3px;gap:3px}
+  & .app .srow .item{gap:9px}
+  & .app .srow .item .desc{font-size:14px}
+  & .app .srow .item small{font-size:11.5px}
+  & .app .srow .item .arabic{font-size:21px}
+  & .app .rw-heading .rw-title{display:flex;align-items:baseline;gap:10px}
+  & .app .rw-heading .rw-title small{font-size:12.5px}
+  & .app .rw-queue .rw-day-goal{gap:7px}
+  & .app .rw-dials[data-total="3"] .rw-day-goal{flex-direction:column;justify-content:center;text-align:center}
+ }
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  @media (prefers-reduced-motion:no-preference){
+   &:not(.quiet) .rw-details{interpolate-size:allow-keywords}
+   &:not(.quiet) .rw-details::details-content{overflow:clip;block-size:0;transition:block-size 270ms var(--ease),content-visibility 270ms allow-discrete}
+   &:not(.quiet) .rw-details[open]::details-content{block-size:auto}
+  }
+ }
+}
+/* Each date is one button. The line and the bars share the same scale. */
+#qmRingStudy{
+ & .rw-report,& .rw-panel{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--gap);min-width:0}
+ & .rw-report{width:100%;margin:auto;align-items:start}
+ & .rw-report:not(.rw-paired){max-width:680px}
+ & .rw-report.rw-paired{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+ & .app .rw-chart{padding:var(--rw-pad);display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+ & .app .rw-chart.rw-gold{--rw-color:light-dark(#a36a13,#f5c27b)}
+ & .app .rw-chart-head,& .rw-scale{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ & .app .rw-chart-head .metric-title,& .app .rw-switch .metric-title{font-size:17px;font-weight:720}
+ & .app .rw-switch{padding:11px}
+ & .app .rw-report .metrics,& .rw-period{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:4px;background:var(--pale);border-radius:15px;min-width:0;flex:1}
+ & .app .rw-report .metrics button,& .app .rw-period button{border-radius:12px;min-height:36px;font-size:13px;font-weight:650;letter-spacing:-.24px;min-width:0;padding:7px;gap:6px;flex:auto;color:var(--ink2)}
+ & .app .rw-report .metrics button[aria-pressed=true],& .app .rw-period button[aria-pressed=true]{color:var(--deep);font-weight:770;background:var(--page);box-shadow:0 1px 5px -2px #05251a24}
+ & .app .rw-report .metrics button[aria-pressed=true]{color:var(--rw-color)}
+ & .app .rw-report .metrics button .q-ic{width:17px;height:17px}
+ & .app .rw-chart-head .rw-plot-kind{background:var(--pale);height:44px;width:44px;flex:none;border-radius:14px;color:var(--deep)}
+ & .rw-plot-kind .q-ic{height:20px;width:20px}
+ & .app .rw-period{flex:none;padding:3px;gap:1px;border-radius:13px}
+ & .app .rw-period button{min-height:32px;font-size:12px;padding:6px 11px;border-radius:10px;white-space:nowrap}
+ & .rw-scale{gap:8px;flex-wrap:wrap}
+ & .rw-chart-label{display:grid;gap:2px}
+ & .rw-chart-label strong{font-size:clamp(23px,3cqw,29px);font-weight:760;line-height:1.26;letter-spacing:-.85px}
+ & .rw-chart-label small{font-size:13px;font-weight:570}
+ & .rw-when{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-block:-5px -4px}
+ & .rw-when b{font-size:14px;font-weight:710;letter-spacing:-.22px;text-align:center}
+ & .app .rw-time {width:39px;height:38px;border-radius:13px;color:var(--txt);background:var(--pale)}
+ & .app .rw-time .q-ic{width:16px;height:16px}
+ & .app .week.rw-plot{
+  --rw-top:32px;--rw-bottom:59px;--rw-y:clamp(112px,14cqw,144px);
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:calc(var(--rw-top) + var(--rw-bottom) + var(--rw-y));gap:0;position:relative;isolation:isolate;padding:0;margin-inline:-8px
+ }
+ & .rw-plot:before{content:'';position:absolute;inset:var(--rw-top) 2.5% var(--rw-bottom);background:linear-gradient(to bottom,var(--rw-border) 1px,transparent 1px) top left/100% 33.333% repeat-y;box-shadow:inset 0 -1px var(--rw-border);pointer-events:none;z-index:-1}
+ & .rw-curve{position:absolute;inset:var(--rw-top) 0 auto;width:100%;height:var(--rw-y);color:var(--rw-color);overflow:visible;pointer-events:none}
+ & .app .rw-point{position:relative;display:grid;justify-items:center;align-content:stretch;grid-template-rows:minmax(0,1fr) 49px;grid-template-columns:minmax(0,1fr);gap:10px;padding:var(--rw-top) 0 0;background:none;color:var(--ink2);border-radius:14px;min-width:0;touch-action:manipulation}
+ & .rw-point:before{content:'';position:absolute;inset:0 5%;border-radius:14px;z-index:-1;transition:background .22s}
+ & .app .rw-point[aria-pressed=true]:before{background:linear-gradient(180deg,color-mix(in srgb,var(--rw-color) 8%,transparent),color-mix(in srgb,var(--rw-color) 12%,transparent))}
+ & .app .rw-point:not(:disabled):hover{background:none;filter:none}
+ & .rw-x{display:flex;align-items:center;flex-direction:column;justify-content:flex-start;grid-row:2;gap:3px;font-size:11.5px;line-height:1.3}
+ & .rw-x b{font-size:13px;letter-spacing:-.2px;font-weight:720;display:grid;place-items:center;min-height:24px;color:var(--txt);border-radius:9px;min-width:27px}
+ & .app .rw-point.current .rw-x span{color:var(--deep);font-weight:780}
+ & .app .rw-point[aria-pressed=true] .rw-x b{color:var(--rw-focus);background:var(--rw-color)}
+ & .rw-vol{position:relative;width:100%;height:100%;display:block;grid-row:1;color:var(--rw-color)}
+ & .rw-vol b{position:absolute;bottom:calc(var(--rw-h) + 10px);left:50%;transform:translateX(-50%);font-size:13px;font-weight:780;line-height:1.18;color:var(--txt);white-space:nowrap;letter-spacing:-.35px}
+ & .rw-point.rw-zero:not([aria-pressed=true]) .rw-vol b{color:var(--ink2);font-weight:620}
+ & .rw-point[aria-pressed=true] .rw-vol b{color:var(--rw-color)}
+ & .rw-line .rw-vol i{position:absolute;bottom:calc(var(--rw-h) - 4.5px);left:calc(50% - 4.5px);height:9px;width:9px;border-radius:50%;background:var(--rw-color);transition:box-shadow .25s,scale .25s}
+ & .rw-line .rw-point[aria-pressed=true] i{box-shadow:0 0 0 5px color-mix(in srgb,var(--rw-color) 20%,transparent),0 0 18px -3px var(--rw-color);scale:1.22}
+ & .rw-columns .rw-vol i{position:absolute;bottom:0;left:25%;width:50%;border-radius:8px 8px 3px 3px;height:var(--rw-h);background:var(--rw-color);opacity:.5;transform-origin:center bottom;transition:opacity .24s}
+ & .rw-columns .rw-point[aria-pressed=true] .rw-vol i{opacity:1}
+ & .rw-columns .rw-vol b{bottom:calc(var(--rw-h) + 5px)}
+ & .rw-plot-hint{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink2);font-weight:550;font-size:12.5px;margin:6px 0 -3px}
+ & .rw-plot-hint .q-ic{color:var(--rw-color);height:17px;width:17px}
+ & .app .rw-chart .rw-plot.rw-unfilled{--rw-top:10px;--rw-y:21px}
+ & .rw-unfilled.rw-plot:before{background:none}
+ & .rw-unfilled .rw-vol b{display:none}
+ & .rw-unfilled .rw-curve{opacity:.45}
+ & .rw-unfilled .rw-point[aria-pressed=false] .rw-vol i{background:color-mix(in srgb,var(--rw-color) 45%,var(--page))}
+ & .app .rw-calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+ & .rw-weekday{display:block;color:var(--ink2);font-size:11.5px;text-align:center;padding-bottom:3px}
+ & .app .rw-calendar .rw-date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;min-width:0;border-radius:12px;font-size:11px;font-weight:610;background:color-mix(in srgb,var(--rw-color) var(--rw-heat),var(--pale));color:var(--ink2)}
+ & .app .rw-calendar .rw-date b{font-size:13px;font-weight:740;letter-spacing:-.26px;line-height:1.12;color:var(--txt);white-space:nowrap;min-height:15px}
+ & .app .rw-calendar .rw-date:not(:disabled){color:var(--txt)}
+ & .app .rw-calendar .rw-date.current span{font-weight:810;text-decoration:underline;text-underline-offset:2px}
+ & .app .rw-calendar .rw-date[aria-pressed=true],& .app .rw-calendar .rw-date[aria-pressed=true] b{color:var(--rw-focus);background:var(--rw-color)}
+ & .rw-calendar-key{text-align:center;font-size:11.5px}
+ & .rw-selection{display:flex;align-items:center;gap:8px;min-height:31px;justify-content:space-between;font-size:13px;font-weight:610}
+ & .app .rw-reset{color:var(--sea);gap:4px;min-height:34px;padding:3px 7px;border-radius:10px;font-size:12px}
+ & .rw-reset .q-ic{width:16px}
+ & .app .rw-log{min-width:0}
+ & .app .rw-log .paper{display:block;padding:14px var(--rw-pad) 11px}
+ & .rw-day-title{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+ & .rw-day-title>.row{gap:3px}
+ & .rw-day-title h3{font-size:15px;font-weight:740;letter-spacing:-.33px}
+ & .app .rw-log .rw-day-title .add-day{padding:8px 12px;min-height:39px;min-width:0;gap:5px;margin:0;font-size:13px}
+ & .rw-log .rw-measures{display:flex;gap:8px 16px;flex-wrap:wrap}
+ & .rw-amount-badge{display:flex;color:var(--ink2);gap:6px;align-items:center;font-size:13px}
+ & .rw-amount-badge .q-ic{width:16px;color:var(--sea)}
+ & .rw-amount-badge b{color:var(--txt)}
+ & .app .rw-log .line-title{padding:13px 0 5px}
+ & .app .rw-log .item{border-radius:13px;padding:10px;margin:0 -6px;width:calc(100% + 12px);border:0}
+ & .rw-log .item .desc{font-size:14px}
+ & .app .rw-log .pg-row{min-height:57px;gap:12px}
+ & .rw-blank{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:13px;padding:9px 0}
+ & .app .rw-insights{padding:14px var(--rw-pad) 9px;display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+ & .app .rw-insights .rw-head h3{font-size:15px}
+ & .app .rw-insights .ins-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:4px 8px;margin-inline:-7px}
+ & .app .rw-insights .ins-grid.count-1{grid-template-columns:minmax(0,1fr)}
+ & .app .rw-insights .insight{min-height:62px;padding:7px;border-radius:14px;gap:9px;background:transparent;box-shadow:none;grid-column:auto}
+ & .app .rw-insights .m-pages{--metric:var(--amber)}
+ & .app .rw-insights .m-verses{--metric:var(--blue)}
+ & .app .rw-insights .insight[aria-pressed=true]{background:color-mix(in srgb,var(--metric) 9%,var(--page));box-shadow:none}
+ & .app .rw-insights .ins-copy{min-width:0}
+ & .app .rw-insights .ins-symbol{width:32px;height:32px;border-radius:11px}
+ & .app .rw-insights .ins-symbol svg{width:17px;height:17px}
+ & .app .rw-insights .insight strong{font-size:19px;line-height:1.17;margin-top:3px}
+ & .app .rw-insights .insight small{font-size:12px;font-weight:560}
+ & .app .rw-insights .insight em{font-size:11.5px;font-weight:570}
+ & .app .rw-insights .split-copy{border-top:1px solid var(--rw-border);padding:11px 0 4px;gap:6px 18px;font-size:12px}
+ & .app .rw-insights .split-copy svg{width:16px;height:16px}
+ & .app .rw-insights .rw-details {margin:-2px -6px 0}
+ & .app .rw-insights .rw-details summary{padding:6px;min-height:36px;font-weight:580;font-size:12px}
+ & .app .rw-insights .ins-foot{display:block;padding:5px 8px 10px}
+ & .app .rw-report .rw-extra{grid-column:1/-1;padding:6px}
+ & .app .rw-extra>.rw-details>summary{padding:9px 12px;min-height:54px;font-size:14px;color:var(--txt);font-weight:690;border-radius:calc(var(--rad) - 6px)}
+ & .app .rw-extra .rw-details summary small{margin-left:auto;text-align:right}
+ & .app .rw-extra>.rw-details>summary>.q-ic{margin-left:3px}
+ & .app .rw-fold-icon{width:32px;height:32px;flex:none;color:var(--sea);border-radius:11px;display:grid;place-items:center;background:var(--mint)}
+ & .app .rw-fold-icon>svg{width:18px;height:18px;display:block;margin:0}
+ & .app [data-share="record"] .rw-fold-icon{color:var(--amber);background:var(--sunny)}
+ & .app [data-share="forecast"] .rw-fold-icon{color:var(--blue);background:var(--ice)}
+ & .app .rw-extra>.rw-details>.paper{padding:12px;border:0;box-shadow:none;font-size:13px}
+ & .app .rw-extra .rw-details .mosaic{grid-template-columns:repeat(auto-fit,minmax(32px,1fr))}
+ @media (hover:hover){
+  & .app .rw-report .metrics button:not([aria-pressed=true]):hover,& .app .rw-period button:not([aria-pressed=true]):hover{background:var(--rw-hover);color:var(--txt);filter:none}
+  & .app .rw-report .metrics button[aria-pressed=true]:hover{background:var(--page);color:var(--rw-color)}
+  & .app .rw-plot .rw-point:not(:disabled):hover:before{background:color-mix(in srgb,var(--rw-color) 9%,transparent)}
+  & .app .rw-plot .rw-point:not(:disabled):hover .rw-vol i{scale:1.15;opacity:1}
+  & .app .rw-plot.rw-columns .rw-point:not(:disabled):hover .rw-vol i{scale:1.06 1}
+  & .app :is(.rw-time,.rw-plot-kind):not(:disabled):hover{background:var(--mint);color:var(--sea)}
+  & .app .rw-insights .ins-grid button.insight:hover{background:color-mix(in srgb,var(--metric) 13%,var(--page));filter:none}
+ }
+}
+#qmRingStudy {
+ @container mq (max-width:950px){
+  & .app .rw-report .metrics button .q-ic{display:none}
+  & .app .rw-period button{padding-inline:8px;font-size:12px}
+  & .app .rw-chart-label strong{font-size:23px}
+  & .app .rw-chart{padding:16px}
+  & .app .rw-chart-label small{font-size:12px}
+  & .app .rw-insights .insight{gap:7px;min-height:58px}
+  & .app .rw-insights .ins-symbol{width:28px;height:28px}
+  & .app .rw-insights .insight small{font-size:11.5px}
+  & .app .rw-insights .insight strong{font-size:18px}
+ }
+ @container mq (max-width:680px){
+  & .app .rw-report.rw-paired{grid-template-columns:minmax(0,1fr)}
+  & .app .rw-report.rw-paired .rw-panel{display:contents}
+  & .app .rw-report .rw-chart{gap:12px}
+  & .app .rw-report .rw-period button{padding-inline:10px}
+  & .app .rw-report .metrics button .q-ic{display:block}
+  & .app .rw-report .rw-calendar{gap:5px}
+  & .app .rw-insights .insight strong{font-size:19px}
+  & .app .rw-insights .ins-symbol{height:31px;width:31px}
+  & .app .rw-insights .insight small{font-size:12px}
+ }
+ @container mq (max-width:494px){
+  & .app .rw-report .rw-chart{padding:14px;gap:12px}
+  & .app .rw-chart-head{gap:8px}
+  & .app .rw-report .metrics button{font-size:12.5px;letter-spacing:-.3px;gap:4px;padding-inline:5px}
+  & .app .rw-report .metrics button .q-ic{display:none}
+  & .app .rw-period button{font-size:11.5px;min-height:34px}
+  & .app .rw-report .rw-period button{padding-inline:7px}
+  & .app .rw-report .rw-period{padding:2px}
+  & .app .rw-chart-label strong{font-size:21px}
+  & .app .rw-chart-label small{font-size:12px}
+  & .app .rw-chart .rw-scale{gap:6px}
+  & .app .rw-chart .rw-when b{font-size:13px}
+  & .app .rw-chart .rw-weekday{font-size:11px}
+  & .app .rw-report .rw-calendar{gap:4px}
+  & .app .rw-calendar .rw-date{min-height:46px;border-radius:10px}
+  & .app .rw-insights .insight{padding:7px;gap:8px;min-height:61px}
+  & .app .rw-insights .ins-grid{gap:3px 4px}
+  & .app .rw-insights .insight strong{font-size:17px}
+  & .app .rw-insights .ins-symbol{width:29px;height:29px}
+  & .app .rw-insights .insight small{font-size:11.5px}
+  & .app .rw-calendar .rw-date b{font-size:12px}
+  & .app .rw-chart .rw-plot{--rw-y:102px}
+  & .app .rw-x b{font-size:12px}
+  & .app .rw-vol b{font-size:12px}
+  & .app .rw-big .rw-vol b,& .app .rw-calendar .rw-date.rw-big b{font-size:11px}
+  & .app .rw-day-title h3{font-size:14px}
+  & .app .rw-log .rw-day-title .add-day{padding:8px 10px;font-size:12px}
+  & .app .rw-extra>.rw-details>summary{padding:8px 10px;font-size:13.5px}
+  & .app .rw-extra .rw-details summary small{font-size:11.5px}
+ }
+ @container mq (max-width:344px){
+  & .app .rw-chart-label{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  & .app .rw-report .rw-period{flex:1}
+  & .app .rw-scale{gap:8px}
+  & .app .rw-report .metrics{padding:3px;gap:1px}
+  & .app .rw-report .metrics button{font-size:11.8px;padding:6px 3px}
+  & .app .rw-chart-head .rw-plot-kind{width:40px;height:42px}
+  & .app .rw-report .rw-chart{padding:12px}
+  & .app .rw-insights .ins-symbol{display:none}
+  & .app .rw-calendar .rw-date{border-radius:8px}
+  & .app .rw-calendar .rw-date b{letter-spacing:-.6px}
+  & .app .rw-extra>.rw-details>summary{gap:6px;padding:7px;font-size:13px}
+  & .app .rw-fold-icon{width:26px;height:26px;border-radius:9px}
+  & .app .rw-day-title h3{font-size:13px}
+  & .app .rw-day-title{gap:3px}
+  & .app .rw-log .rw-day-title .add-day{padding:7px 9px}
+  & .app .rw-log .pg-row{flex-wrap:wrap}
+ }
+ @media (pointer:coarse){
+  & .app .rw-period button,& .app .rw-report .metrics button,& .app .rw-log .rw-day-title .add-day,& .app .rw-chart .rw-time{min-height:44px}
+  & .app .rw-time{min-width:44px}
+  & .app .rw-plot-kind{min-height:48px}
+ }
+}
+#qmRingStudy{
+ @container mq (min-width:681px) and (max-width:787px){
+  & .app .rw-report.rw-paired{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:12px}
+  & .app .rw-report .rw-chart{padding:14px;gap:12px}
+  & .app .rw-chart-label strong{font-size:20px}
+  & .app .rw-chart-head{gap:7px}
+  & .app .rw-period button{font-size:11.5px;padding:6px 7px}
+  & .app .rw-report .metrics button{font-size:12px;padding:6px 4px}
+  & .app .rw-insights .insight{gap:6px;padding:5px}
+  & .app .rw-insights .ins-symbol{width:24px;height:24px;border-radius:9px}
+  & .app .rw-insights .ins-symbol svg{width:15px;height:15px}
+  & .app .rw-insights .insight strong{font-size:17px}
+  & .app .rw-insights .insight small{font-size:11.5px}
+  & .app .rw-insights .split-copy{gap:8px;font-size:11.5px}
+  & .app .rw-report .rw-dials .rw-wheel{height:39px;width:39px}
+  & .app .rw-report .rw-day-goal{gap:7px}
+  & .app .rw-report .rw-day-goal small{font-size:12px}
+  & .app .rw-report .rw-calendar{gap:4px}
+  & .app .rw-report .rw-extra summary{gap:6px;font-size:13px;padding:9px}
+  & .app .rw-report .rw-extra summary small{font-size:11.5px}
+ }
+}
+/* Always-visible projections and records. Only the 114-cell map expands. */
+#qmRingStudy{
+ & .app .rw-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:stretch;gap:var(--gap);grid-column:1/-1;min-width:0}
+ @supports (grid-template-columns:subgrid){
+  & .app .rw-paired>.rw-highlights{grid-template-columns:subgrid}
+  & .app .rw-paired>.rw-highlights>:only-child{grid-column:1/-1}
+ }
+ & .app .rw-highlights .paper{
+  --inset:clamp(15px,1.9cqw,20px);
+  display:flex;flex-direction:column;position:relative;min-width:0;gap:11px;
+  padding:var(--inset);isolation:isolate;overflow:clip;container:honor / inline-size
+ }
+ & .app .rw-highlights .rw-outlook{
+  --out-light:light-dark(#ffdc89,#ffdf94);--out-flag:light-dark(#d18a2a,#ffe095);--out-far:light-dark(#bedcce,#47646a);
+  --out-mid:light-dark(#93c3b4,#395859);--out-cliff:light-dark(#61a28e,#337665);
+  --out-edge:light-dark(#abdfbe,#78b498);--out-fore:light-dark(#307663,#19483f);
+  --out-ink:light-dark(#246456,#10362f);--out-glow:light-dark(#dceee2,#20413f);
+  background:radial-gradient(ellipse 75% 82% at 98% 0%,var(--out-glow),transparent),var(--page)
+ }
+ & .app .rw-medal-head{display:flex;align-items:center;gap:9px;min-height:32px;font-size:15px;line-height:1.23;font-weight:745;letter-spacing:-.4px}
+ & .rw-landscape{pointer-events:none;position:absolute;top:0;right:0;width:min(54%,225px);height:auto;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#0004 24%,#000 55%),linear-gradient(0deg,transparent,#000 23%);mask-composite:intersect}
+ & .rw-main-plan{display:grid;gap:12px}
+ & .rw-horizon{display:grid;gap:3px;justify-items:start}
+ & .app .rw-eta{font-size:clamp(21px,6.6cqw,29px);font-weight:770;letter-spacing:-.74px;line-height:1.22}
+ & .app .rw-horizon-note{font-size:13px;font-weight:580;color:var(--ink2);line-height:1.4;letter-spacing:-.18px}
+ & .app .rw-speed{display:grid;grid-template-columns:119px minmax(0,1fr);align-items:center;gap:12px;min-height:44px;margin-block:auto -4px;position:relative}
+ & .rw-speed span{color:var(--deep);font-size:13px;font-weight:740;letter-spacing:-.17px}
+ & .app .rw-outlook input#mq-speed{
+  --rw-track:linear-gradient(to right,var(--rw-stroke) var(--rw-level),color-mix(in srgb,var(--ink2) 21%,transparent) var(--rw-level));
+  appearance:none;display:block;width:100%;margin:0;padding:0;min-height:44px;cursor:var(--mq-cursor,auto);border:0;box-shadow:none;background:transparent;touch-action:pan-y;border-radius:8px
+ }
+ & #mq-speed::-webkit-slider-runnable-track{width:100%;height:6px;border-radius:8px;background:var(--rw-track)}
+ & #mq-speed::-moz-range-track{width:100%;height:6px;border-radius:8px;background:var(--rw-track)}
+ & #mq-speed::-webkit-slider-thumb{appearance:none;box-sizing:border-box;margin-top:-6px;background:var(--page);border:4px solid var(--rw-stroke);box-shadow:0 0 0 4px color-mix(in srgb,var(--rw-stroke) 13%,transparent),0 1px 5px #0f292433;width:18px;height:18px;border-radius:50%}
+ & #mq-speed::-moz-range-thumb{box-sizing:border-box;background:var(--page);border:4px solid var(--rw-stroke);box-shadow:0 0 0 4px color-mix(in srgb,var(--rw-stroke) 13%,transparent);width:18px;height:18px;border-radius:50%}
+ & .app .rw-projection-progress{display:flex;align-items:center;gap:12px;min-height:36px;margin-block:auto -2px;font-size:12px;font-weight:650;color:var(--deep)}
+ & .rw-projection-progress>span{display:block;flex:1;background:color-mix(in srgb,var(--ink2) 17%,transparent);height:7px;border-radius:10px;overflow:hidden}
+ & .rw-projection-progress i{display:block;background:var(--rw-stroke);border-radius:inherit;height:100%;transform-origin:left center}
+ & .rw-summary-base{border-top:1px solid var(--rw-border);padding-top:7px;margin-top:auto;margin-bottom:-7px}
+ & .app .rw-plan-link{display:flex;width:calc(100% + 14px);gap:10px;justify-content:flex-start;align-items:center;min-height:48px;color:var(--txt);text-align:left;padding:7px;margin-inline:-7px;border-radius:13px;font-size:13px;line-height:1.35}
+ & .app .rw-plan-link>span:not(.rw-short-plan),& .app .rw-short-plan>span{display:grid;gap:2px;min-width:0}
+ & .app .rw-plan-link .rw-eta-mini{margin-left:auto;text-align:right}
+ & .app .rw-plan-link b{font-size:13px;letter-spacing:-.25px;font-weight:705}
+ & .app .rw-plan-link small{font-size:12px;font-weight:570;line-height:1.35;letter-spacing:-.1px}
+ & .app .rw-plan-link>.q-ic:last-child{width:16px;height:16px;color:var(--sea)}
+ & .app .rw-plan-link>.q-ic:first-child,& .app .rw-short-plan>.q-ic{color:var(--sea);width:18px;height:18px}
+ & .rw-short-plan{display:flex;min-width:0;gap:10px;align-items:center}
+ & .app .rw-target-edit .q-ic:last-child{margin-left:auto}
+ & .app .rw-highlights .rw-honors{background:radial-gradient(ellipse 84% 78% at 5% 0%,color-mix(in srgb,var(--sunny) 38%,transparent),transparent),var(--page)}
+ & .app .rw-honors .rw-head small{font-size:12px;letter-spacing:-.2px;font-weight:565}
+ & .app .rw-honor-list{display:flex;align-items:stretch;gap:4px;flex:1;justify-content:center;margin-inline:-7px}
+ & .rw-honor{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;justify-content:center}
+ & .app .rw-honor b{font-size:clamp(18px,5.3cqw,23px);line-height:1.2;font-weight:780;letter-spacing:-.55px}
+ & .app .rw-honor em{font-size:clamp(13px,3.8cqw,16px);font-style:normal;font-weight:670;letter-spacing:-.27px}
+ & .app .rw-honor small{font-size:clamp(11px,3.65cqw,13px);line-height:1.3;letter-spacing:-.18px;font-weight:570}
+ & .app .rw-medal{display:block;width:clamp(58px,19.5cqw,80px);height:auto;margin-bottom:3px;overflow:visible}
+ & .rw-prize-fire{--med-lit:light-dark(#fff2b0,#ffefae);--med-body:light-dark(#e2a138,#f2b74e);--med-core:light-dark(#95501c,#75421f);--med-shadow:light-dark(#c4752c,#b37328)}
+ & .rw-prize-book{--med-lit:light-dark(#e7faff,#d9f6ff);--med-body:light-dark(#7ca9ec,#8bbcff);--med-core:light-dark(#334f91,#2b477b);--med-shadow:light-dark(#587cbc,#496ab1)}
+ & .rw-prize-star,& .rw-prize-moon{--med-lit:light-dark(#e1ffea,#ceffe1);--med-body:light-dark(#52bb96,#6dd5ac);--med-core:light-dark(#105d51,#185448);--med-shadow:light-dark(#309771,#268466)}
+ & .rw-unearned .rw-medal{filter:grayscale(.95);opacity:.5}
+ & .app .rw-best strong{margin-left:auto;font-size:14px;letter-spacing:-.3px;font-weight:720;white-space:nowrap;color:var(--deep)}
+ & .app .rw-best .q-ic:first-child{color:var(--amber)}
+ @media (hover:hover){
+  & .app button.rw-plan-link:hover{background:var(--rw-hover);filter:none}
+ }
+ @media (prefers-reduced-motion:no-preference){
+  &:not(.quiet) .rw-honor:not(.rw-unearned) .rw-medal{transition:transform .32s var(--ease)}
+  &:not(.quiet) .rw-honor:not(.rw-unearned) .rw-glint,&:not(.quiet) .rw-out-spark{animation:rw-jewel 4.7s ease-in-out infinite}
+  &:not(.quiet) .rw-honor:nth-child(2) .rw-glint{animation-delay:-2.2s}
+  &:not(.quiet) .rw-honor:nth-child(3) .rw-glint{animation-delay:-3.6s}
+  @media (hover:hover){&:not(.quiet) .rw-honor:not(.rw-unearned):hover .rw-medal{transform:translateY(-3px) scale(1.05)}}
+ }
+ @container honor (max-width:320px){
+  & .app .rw-plan-link,& .app .rw-short-plan{gap:7px}
+  & .app .rw-plan-link b{font-size:12.5px}
+  & .app .rw-plan-link small,& .app .rw-honors .rw-head small{font-size:11.5px}
+  & .app .rw-speed{grid-template-columns:112px minmax(0,1fr);gap:10px}
+  & .app .rw-speed span{font-size:12.5px}
+  & .app .rw-horizon-note{font-size:12px}
+  & .app .rw-medal-head{font-size:14px;gap:7px}
+  & .app .rw-landscape{width:49%}
+ }
+ @container honor (max-width:298px){
+  & .app .rw-plan-link>.q-ic:first-child,& .app .rw-short-plan>.q-ic{display:none}
+  & .app .rw-plan-link b{font-size:12px}
+  & .app .rw-best strong{font-size:13px}
+  & .app .rw-honor small{font-size:11px}
+  & .app .rw-horizon-note{font-size:11.5px}
+  & .app .rw-speed span{font-size:12px}
+  & .app .rw-honors .rw-head small{font-size:11px}
+  & .app .rw-medal-head{font-size:13px;gap:6px}
+  & .app .rw-landscape{width:46%;top:3px}
+ }
+}
+@keyframes rw-jewel{0%,63%,100%{opacity:.94}34%{opacity:.24}45%{opacity:1}55%{opacity:.69}}
 </style>
 <script>
 (()=>{
@@ -2155,7 +2926,7 @@ const dow=d=>(at(d).getUTCDay()+6)%7,dt=d=>at(d).getUTCDate()
 const state={tab:0,dark:true,metric:0,period:0,date:today}
 const style={radius:22,art:true,motion:true,weight:2.4,corner:13}
 let plan={goal:[5,90,12,300,4,120],active:false,skip:true,cycle:0,week:[0,2,4],dates:[1,15],times:['08:00','19:30']}
-let draft,changed=false,saved=false,err='',pageId=0,mode=0,lo=1,hi=1,phase=0,filter=0,desc=false,query='',shown=12,undo=null,lastY=0,lastGrid=0,fromStats=false,restoreDay=false
+let draft,changed=false,saved=false,err='',pageId=0,mode=0,lo=1,hi=1,phase=0,filter=0,desc=false,query='',shown=12,undo=null,lastY=0
 let read,study,known,cur,flashTimer
 const kinds=['read','study','known'],labels=['Прочитал','Учу','Выучил'],icons=['book','pen','seal']
 const metricWords=['Выучил','Прочитал','Страницы']
@@ -2181,15 +2952,6 @@ function header(){
  head.innerHTML=`<div class="brand">${logo}Мой Коран</div><nav aria-label="Разделы">${tabs().map(i=>B('tab:'+i,I(['book','chart','settings','home'][i])+(i===0&&book.enabled?'Коран':tabNames[i]),'',state.tab===i?'aria-current="page"':'')).join('')}</nav>${ib('theme',state.dark?'sun':'moon',state.dark?'Светлая тема':'Тёмная тема')}`
 
 }
-function gauge(value,target,title){
- const pct=target?Math.min(100,Math.round(value*100/target)):0
- const ring=`<span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#f1ffe923" stroke-width="4"/><circle cx="24" cy="24" r="20" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-90 24 24)" pathLength="100" stroke-dasharray="${pct} 100" opacity="${pct?1:0}"/></svg>${target?pct+'%':I('target')}</span>`
- return B('adjust:goals',ring+`<div><span>${title}</span><strong>${num(value)}</strong> <b>${target?'из '+num(target):state.metric===2?'стр.':form(value)}</b></div>`,'goal',A(title+' · '+statAmount(value)+(target?' из '+target:'')+' · Изменить цель'))
-}
-function hero(){
- const m=state.metric,h=daily(),g=readerOnly()&&m!==2?[]:plan.goal,all=range(dt(today)).reduce((a,i)=>a+h(today-i),0)
- return `<section class="hero">${sky}<div class="apart">${statMenu()}${ib('adjust:goals','pen','Настроить цели','edit')}</div><div class="goal-line">${gauge(h(today),g[m*2],'Сегодня')+gauge(all,g[m*2+1],'За месяц')}</div></section>`
-}
 function shortRanges(nums){
  let result=[]
  for(let a=0;a<nums.length;){
@@ -2201,9 +2963,9 @@ function shortRanges(nums){
 }
 function detail(){
  if(state.metric===2)return pgStats()
- const d=state.date,todayTitle=d===today?'Сегодня':d===today-1?'Вчера':days[dow(d)]
+ const d=state.date
  const k=daily(0)(d),r=daily(1)(d),readDay=verseDates().get(d)||new Set()
- const counts=[k,r].map((n,i)=>showNumber(metricNames[i])?'<div><div class="row">'+I(i?'book':'seal')+metricWords[i]+'</div><strong>'+n+'</strong></div>':'').join('')
+ const counts=[k,r].map((n,i)=>showNumber(metricNames[i])?'<span class="rw-amount-badge">'+I(i?'book':'seal')+metricWords[i]+' <b>'+num(n)+'</b></span>':'').join('')
  let items=''
  for(const c of chapters){
   const indices=range(c.n).map(n=>n+1)
@@ -2212,31 +2974,7 @@ function detail(){
   const lines=sets.map((list,i)=>list.length?`<small class="flag ${i?'read':'known'}">${metricWords[i]} · ${shortRanges(list)}</small>`:'').join('')
   items+=B('detail:'+c.id+':'+(sets[state.metric][0]||sets[0][0]||sets[1][0]),badge(c)+`<span class="desc">${c.ru}${lines}</span>`+I('right'),'item')
  }
- return `<section class="paper fill"><div class="detailtop"><h2>${todayTitle}, ${dayStamp(d)}</h2>${I('date')}</div><div class="nvalue">${counts}</div>${B('logDay',I('plus')+'Добавить за '+dayStamp(d),'add-day',A('Добавить отметку за '+dayStamp(d)))}${items?'<h3 class="line-title">Суры и номера аятов</h3>'+items:`<div class="empty">${I('book')}<h3>Пока нет отметок</h3><p>${d===today?'Отметь первый аят, и он появится здесь.':'В этот день занятий не отмечено.'}</p></div>`}</section>`
-}
-function chart(){
- const {period:p,date:d}=state,h=daily(),a=p?mStart(d):d-dow(d),b=p?mStart(d,1)-1:a+6
- const dates=range(b-a+1).map(i=>a+i)
- const title=p?month[at(d).getUTCMonth()]+' '+at(d).getUTCFullYear():((at(a).getUTCMonth()===at(b).getUTCMonth()?dt(a):dateLabel(a))+'–'+dateLabel(b))
- const sum=dates.reduce((s,j)=>s+h(j),0),done=dates.filter(j=>h(j)).length,max=Math.max(...dates.map(h),1)
- const buttons=dates.map((j,i)=>{
-  const v=h(j),future=j>today||j<1,attrs=on(j===d)+' '+A(dateLabel(j)+', '+(state.metric===2?'':metricWords[state.metric]+' ')+statAmount(v))+(future?' disabled':'')
-  if(p)return B('date:'+j,dt(j)+`<b>${future?'':v}</b>`,'day'+(v?' active':''),attrs+` style="--amt:${10+Math.round(30*v/max)}%"`)
-  return B('date:'+j,`<span class="column"><b>${future?'':v}</b><i style="height:${v?v*95/max:2}%"></i></span><span class="label">${days[i]}</span><em>${dt(j)}</em>`,'bar',attrs)
- }).join('')
- const cal=p?`<div class="cal">${days.map(n=>'<span class="wd">'+n+'</span>').join('')}${'<span></span>'.repeat(dow(a))}${buttons}</div><small class="cal-key">Под датой — количество ${state.metric===2?'страниц':'аятов'}</small>`:`<div class="week">${buttons}</div>`
- return `<section class="paper fill"><div class="apart"><h2>${['Заучивание','Чтение','Страницы'][state.metric]}</h2>${pi('period',['Неделя','Месяц'],p)}</div><div class="stepmonth">${ib('periodShift:-1','left',p?'Предыдущий месяц':'Предыдущая неделя','iconbutton',a<=1?'disabled':'')}<b>${title}</b>${ib('periodShift:1','right',p?'Следующий месяц':'Следующая неделя','iconbutton',b>=today?'disabled':'')}</div>${cal}<div class="apart summary"><strong>${state.metric===2?'Всего':metricWords[state.metric]} · ${statAmount(sum)}</strong><small>${done} ${form(done,'дня','дней','день')} занятий</small></div></section>`
-}
-function statistics(){
- const hasMetrics=views().length>0
- const top=hasMetrics?(layout.stats.includes('totals')?hero():statMenu()):''
- const blocks=hasMetrics?[layout.dayChart?chart():'',layout.details?detail():''].filter(Boolean):[]
- const body=blocks.length?'<div class="bars '+(blocks.length===2?'two':'')+'">'+blocks.join('')+'</div>':''
- const extra=layout.stats.map(statExtra).join('')
- const undated=[known,read].some(arr=>arr.includes(UNDATED))
- const notice=undated?'<small class="historic">Старые отметки без даты входят в общий прогресс. На графике и в целях учитываются только отметки с датой.</small>':''
- const content=top+scoreBoard()+body+extra
- return content?content+notice:'<div class="paper empty">'+I('chart')+'<h3>Показатели скрыты</h3>'+B('custom','Выбрать показатели','solid')+'</div>'
+ return '<section class="paper fill">'+journalHeader(d,'logDay')+'<div class="rw-measures">'+counts+'</div>'+(items?'<h3 class="line-title">Суры и номера аятов</h3>'+items:'<div class="rw-blank">'+I('book')+'Нет отметок за этот день</div>')+'</section>'
 }
 function marks(c,a,b,ok=true){
  const len=b-a+1,s=ok?total(c.start+a-1,len):[0,0,0]
@@ -2281,13 +3019,26 @@ function results(){
  $('.filters').innerHTML=['Все',...labels,'Осталось'].map((l,i)=>i&&!layout.buttons.includes(i===4?2:i-1)?'':B('filter:'+i,l+`<span>${all.filter(o=>allowed(o,i)).length}</span>`,'',on(filter===i))).join('')
  $('#mq-count').textContent='Показано '+Math.min(shown,list.length)+' из '+list.length
 }
+function suraOverview(){
+ const s=total(0,6236),c=chapters[cur[0]-1]
+ const resume=layout.suras.includes('continue')&&s.some(Boolean)
+ const label=c.ru+' · '+cur[1]
+ const link=resume?B('resume:'+cur[0]+':'+cur[1],I('bookmark')+'<span>Продолжить</span><b>'+label+'</b>'+I('right'),'resume',A('Продолжить · '+c.ru+' · аят '+cur[1])):''
+ if(!layout.suras.includes('summary'))return link
+ const focus=layout.buttons.includes(2)?2:0
+ const pct=(s[focus]*100/6236).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%'
+ const ring=gaugeRing(focus===2?0:1,s[focus],6236,icons[focus])
+ const first='<div class="rw-overall">'+ring+'<div><div class="rw-overall-label">'+(focus===2?'Выучено':'Прочитано')+' · '+pct+'</div><strong>'+num(s[focus])+'</strong> <span>из 6 236 аятов</span></div></div>'
+ const counters=[]
+ if(focus===2&&layout.buttons.includes(0))counters.push(['Прочитал',s[0]])
+ if(layout.buttons.includes(1))counters.push(['Учу',s[1]])
+ counters.push(['Осталось',6236-s[focus]])
+ const extra=counters.map(([k,n])=>'<span>'+k+' <b>'+num(n)+'</b></span>').join('')
+ const body='<div class="rw-subtotals">'+extra+'</div>'
+ return '<section class="hero rw-banner">'+sky+'<div class="rw-summary">'+first+body+'</div>'+link+'</section>'
+}
 function suras(){
- const s=total(0,6236),pct=100*s[2]/6236
- const c=chapters[cur[0]-1]
- const link=s.some(Boolean)?B('resume:'+cur[0]+':'+cur[1],I('bookmark')+'Продолжить'+`<b>${c.ru} · ${cur[1]}</b>`+I('right'),'resume'):''
- const summary=`<div class="hero">${sky}<div class="overview"><div class="apart"><small>Выучил наизусть</small><strong>${pct.toLocaleString('ru-RU',{maximumFractionDigits:2})}%</strong></div><b>${num(s[2])} <span>из 6 236 аятов</span></b><div class="rail"><i style="width:${pct}%"></i></div><div class="apart">${['Прочитал','Учу','Осталось'].map((name,i)=>`<span class="mini">${name} <strong>${num([s[0],s[1],6236-s[2]][i])}</strong></span>`).join('')}</div></div></div>`
- const readHead='<section class="hero pg-hero">'+sky+'<div class="pg-banner"><div class="row">'+I('book')+'Прочитано</div><div class="pg-tally"><strong>'+num(s[0])+'</strong> из 6 236 аятов</div><div class="rail"><i style="width:'+100*s[0]/6236+'%"></i></div></div></section>'
- return layout.suras.map(k=>k==='summary'?(layout.buttons.includes(2)?summary:readHead):k==='continue'?link:'').join('')+`<section class="paper flush"><div class="tools"><div class="apart"><label class="search">${I('find')}<input type="search" aria-label="Номер или название суры" placeholder="Поиск суры" maxlength="50"></label>${pi('order',['С начала','С конца'],+desc)}</div><div class="filters"></div></div><div class="feed"></div><div class="summary-line"><span id="mq-count"></span>${B('top','Наверх'+I('up'),'ghost')}</div></section>`
+ return suraOverview()+`<section class="paper flush"><div class="tools"><div class="apart"><label class="search">${I('find')}<input type="search" aria-label="Номер или название суры" placeholder="Поиск суры" maxlength="50"></label>${pi('order',['С начала','С конца'],+desc)}</div><div class="filters"></div></div><div class="feed"></div><div class="summary-line"><span id="mq-count"></span>${B('top','Наверх'+I('up'),'ghost')}</div></section>`
 }
 const ready=()=>mode!==1||phase===2
 function chapter(){
@@ -2302,7 +3053,17 @@ function chapter(){
   const yes=(ready()||phase===1)&&lo<=n&&hi>=n
   return B('pick:'+n,n+(dot?`<span class="row">${dot}</span>`:''),'sq '+cl+(yes&&(n===hi||n===lo)?' edge':''),on(yes)+' '+A('Аят '+n+' · '+status(i)))
  }).join('')
- return `<div class="paper spaced"><div class="chapter-title">${ib('back','left',origin===3?'На сегодня':origin===1?'К статистике':book.enabled&&book.view?'К страницам':'Все суры')}<h2>${c.ru}</h2><span class="arabic" lang="ar" dir="rtl">${c.ar}</span></div><div class="chapter-stat">${areas.map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('')}</div><div class="line"></div>${pi('mode',['Один аят','Диапазон','Вся сура'],mode,'pills mode')}<div class="apart focusselection"><div><strong>${text[0]}</strong><small>${text[1]}${book.enabled&&ready()&&pgAt(c.start+lo-1)?B('pgJump:'+pgAt(c.start+lo-1),'Стр. '+pgAt(c.start+lo-1)+I('right'),'pg-ayah-link'):''}</small></div>${dateChip()}</div>${marks(c,lo,hi,ready())}<div class="tracks">${[...labels,'Без отметок'].map((name,i)=>`<span class="flag ${kinds[i]||'muted'}" style="${i===3?'--t:var(--ink2)':''}">${name} <b>${s[i]??blank}</b></span>`).join('')}</div><div class="squares">${cells}</div></div>`
+ const back=ib('back','left',origin===3?'На сегодня':origin===1?'К статистике':book.enabled&&book.view?'К страницам':'Все суры')
+ const title='<div class="chapter-title">'+back+'<h2>'+c.ru+'</h2><span class="arabic" lang="ar" dir="rtl">'+c.ar+'</span></div>'
+ const stats='<div class="chapter-stat">'+areas.map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')+'</div>'
+ const legend='<div class="tracks">'+[...labels,'Без отметок'].map((name,i)=>'<span class="flag '+(kinds[i]||'muted')+'"'+(i===3?' style="--t:var(--ink2)"':'')+'>'+name+' <b>'+(s[i]??blank)+'</b></span>').join('')+'</div>'
+ const pg=book.enabled&&ready()&&pgAt(c.start+lo-1)
+ const link=pg?B('pgJump:'+pg,'Стр. '+pg+I('right'),'pg-ayah-link'):''
+ const modes=pi('mode',['Один аят','Диапазон','Вся сура'],mode,'pills mode')
+ const selection='<div class="apart focusselection"><div><strong>'+text[0]+'</strong><small>'+text[1]+link+'</small></div>'+dateChip()+'</div>'
+ const tools='<div class="rw-verse-tools">'+modes+selection+marks(c,lo,hi,ready())+'</div>'
+ const up=c.n>36?B('top',I('up')+'В начало суры','ghost rw-verse-top'):''
+ return '<div class="paper spaced rw-chapter">'+title+stats+legend+tools+'<div class="squares">'+cells+'</div>'+up+'</div>'
 }
 function mark(c,k,decision=null){
  if(pageId&&!ready()||k===1&&markDay!==today)return
@@ -2399,7 +3160,7 @@ function refreshDraft(){
 }
 app.addEventListener('input',e=>{
  const el=e.target
- if(el.id==='mq-speed'){forecast=el.valueAsNumber;persist();$('#mq-estimate').innerHTML=predict();return}
+ if(el.id==='mq-speed'){updateEstimate(el);return}
  if(el.matches('.search input[type=search]')){query=el.value;shown=12;results();return}
  if(el.hasAttribute('data-goal')){
   draft.goal[+el.dataset.goal]=el.value===''?null:el.valueAsNumber
@@ -2451,9 +3212,12 @@ function readLayout(obj){
 }
 const sw=(action,label,val)=>B(action,'','switch','role="switch" '+A(label)+' aria-checked="'+!!val+'"')
 const dayLabel=n=>n+' '+form(n,'дня','дней','день')
-function streaks(){
+function activityDates(){
  const daysOn=new Set(readerOnly()?[]:[...known,...read].filter(d=>d&&d!==UNDATED&&d<=today))
  if(book.enabled)for(const [d] of pgRecords())if(d<=today)daysOn.add(d)
+ return daysOn
+}
+function streaks(daysOn=activityDates()){
  let high=0,count=0
  for(const d of [...daysOn].sort((a,b)=>a-b)){
   count=daysOn.has(d-1)?count+1:1
@@ -2524,28 +3288,6 @@ function rate(grade){
  }
  task.grade=grade;task.next=due
 }
-function predict(){
- const left=6236-total(0,6236)[2],count=Math.ceil(left/forecast)
- return '<div class="apart"><span class="article">Если учить по '+ay(forecast)+' в день</span><strong>'+(left?'≈ '+dayLabel(count):'Готово')+'</strong></div>'
-}
-function statExtra(key){
- if(key==='totals')return ''
- if(key==='forecast'&&!showNumber('known'))return book.enabled?readingForecast():''
- const [title,ic]=fields.stats[key]
- let html=''
- if(key==='forecast'){
-  html='<div id="mq-estimate" aria-live="polite">'+predict()+'</div><input type="range" min="1" max="25" value="'+forecast+'" aria-label="Аятов в день" id="mq-speed"><small>Ориентир до завершения Корана без учёта длины аятов и перерывов.</small>'
- }else if(key==='record'){
-  const s=streaks(),complete=chapters.filter(c=>total(c.start,c.n)[2]===c.n).length
-  html='<div class="apart"><div>Лучшая серия</div><b>'+dayLabel(s[1])+'</b></div>'+(showNumber('known')?'<div class="apart"><div>Выучено сур</div><b>'+complete+' из 114</b></div>':'')
- }else{
-  html='<div class="mosaic">'+chapters.map(c=>{
-   const counts=total(c.start,c.n),color=!showNumber('known')?(counts[0]===c.n?'read':counts[0]?'study':''):counts[2]===c.n?'known':counts[1]||counts[2]?'study':counts[0]?'read':''
-   return B('detail:'+c.id,c.id,'sq '+color,A(c.ru+(showNumber('known')?' · выучил '+counts[2]:' · прочитал '+counts[0])+' из '+c.n))
-  }).join('')+'</div><div class="tracks">'+['Выучил',showNumber('known')?'Учу / часть выучена':'Часть прочитана',showNumber('known')?'Читал':'Прочитал','Нет отметок'].map((t,i)=>!i&&!showNumber('known')?'':'<span class="flag '+['known','study','read',''][i]+'">'+t+'</span>').join('')+'</div>'
- }
- return '<div class="paper spaced"><h2 class="tilehead">'+I(ic)+title+'</h2>'+html+'</div>'
-}
 Object.assign(glyph,{
  grip:'<path stroke-width="3.3" d="M8.8 5h.01m-.01 7h.01m-.01 7h.01M15.2 5h.01m-.01 7h.01m-.01 7h.01"/>',
  forward:'<path d="M4 12h16M14 6l6 6-6 6"/>',
@@ -2555,34 +3297,20 @@ Object.assign(glyph,{
  flame:'<path d="M12 21c-6 0-9-6-6-11 0 2 1 2 2 3-1-4 5-5 3-11 4 2 7 6 6 10l2-3c3 7-1 12-7 12Z"/><path d="M12 21c-4-1-2-5 0-7 0 2 4 5 0 7Z"/>'
 })
 function pageTop(){
- const onHome=state.tab===3
- return '<div class="pagehead apart"><div><h2>'+tabNames[state.tab]+'</h2>'+(onHome?'<small>'+todayHeading()+'</small>':'')+'</div><div class="row heading-actions">'+(state.tab===0?dateChip():'')+B('custom',I('tune')+'<span>'+safeText(modeName())+'</span>','custom-open current-mode',A('Настроить экран'))+'</div></div>'
+ const home=state.tab===3
+ return '<div class="pagehead apart rw-heading"><div class="rw-title"><h2>'+tabNames[state.tab]+'</h2>'+(home?'<small>'+todayHeading()+'</small>':'')+'</div><div class="row heading-actions">'+(state.tab===0?dateChip():'')+rwTools()+'</div></div>'
 }
 function symbolArt(key){
  const icons={
-  resume:'<path fill="currentColor" opacity=".17" d="m3 32 19 8 19-8-19-8Z"/><g stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"><path d="M3 11q10-2 19 4 9-6 19-4v19q-9-1-19 5-10-6-19-5Z" fill="var(--a2)"/><path d="M6 8q9 0 16 6 7-6 16-6v19q-9 0-16 6-7-6-16-6Z" fill="var(--a1)"/><path d="M22 14v19M10 15l7 2m-7 3 7 2m11-6 6-2m-6 7 6-2" stroke-linecap="round"/><path d="M30 7v11l3-3 3 2V6Z" fill="var(--gilt)" stroke="var(--gilt)"/></g>',
+  resume:'<path fill="currentColor" opacity=".17" d="m3 31 19 7 19-7-19-7Z"/><g stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"><path d="M3 11q10-2 19 4 9-6 19-4v19q-9-1-19 5-10-6-19-5Z" fill="var(--a2)"/><path d="M6 8q9 0 16 6 7-6 16-6v19q-9 0-16 6-7-6-16-6Z" fill="var(--a1)"/><path d="M22 14v19M10 15l7 2m-7 3 7 2m11-6 6-2m-6 7 6-2" stroke-linecap="round"/><path d="M30 7v11l3-3 3 2V6Z" fill="var(--gilt)" stroke="var(--gilt)"/></g>',
   quiz:'<g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path fill="var(--a2)" d="m22 2 6 6h8v8l6 6-6 6v8h-8l-6 6-6-6H8v-8l-6-6 6-6V8h8Z"/><path fill="var(--a1)" d="m22 7 4 5h6v6l5 4-5 4v6h-6l-4 5-4-5h-6v-6l-5-4 5-4v-6h6Z"/><path d="M17 19a5 5 0 1 1 8 4q-3 2-3 3m0 4h.1" fill="none" stroke-width="2.7" stroke-linecap="round"/></g>',
   quick:'<g transform="rotate(10 22 22)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path fill="var(--a1)" stroke-width="1.6" d="M11 6h22c0 12-10 13-10 16s10 4 10 16H11c0-12 10-13 10-16S11 18 11 6Z"/><path d="M15 12q7 13 14 0ZM15 34l7-6 7 6Z" fill="currentColor"/><path d="M9 5h26M9 39h26" stroke-width="3"/><path d="M22 22v3" stroke-width="1.6"/></g><path fill="var(--gilt)" d="m6 11 1 4 4 1-4 1-1 4-1-4-4-1 4-1Zm30 10 1.4 4.6L42 27l-4.6 1.4L36 33l-1.4-4.6L30 27l4.6-1.4Z"/>',
-  notify:'<path d="M17 34a5 5 0 0 0 10 0" fill="var(--a2)" stroke="currentColor" stroke-width="1.8"/><path d="M19 9V7a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M8 32q-2 0 1-5c4-5-2-18 13-18s9 13 13 18q3 5 1 5Z" fill="var(--a2)" stroke="currentColor" stroke-width="1.7"/><path d="M16 21q0-6 4-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><path d="m34 3 1.8 5.2L41 10l-5.2 1.8L34 17l-1.8-5.2L27 10l5.2-1.8Z" fill="var(--gilt)"/>'
+  notify:'<path d="M17 34a5 5 0 0 0 10 0" fill="var(--a2)" stroke="currentColor" stroke-width="1.8"/><path d="M19 9V7a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M8 32q-2 0 1-5c4-5-2-18 13-18s9 13 13 18q3 5 1 5Z" fill="var(--a2)" stroke="currentColor" stroke-width="1.7"/><path d="M16 21q0-6 4-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><path d="M32 4l1.25 3.75L37 9l-3.75 1.25L32 14l-1.25-3.75L27 9l3.75-1.25Z" fill="var(--gilt)"/>'
  }
- return '<span class="artisan '+key+'">'+(icons[key]?'<svg aria-hidden="true" viewBox="0 0 44 44">'+icons[key]+'</svg>':I('loop'))+'</span>'
-}
-function dayGoals(){
- const rows=shownGoals().filter(m=>!(m===2&&layout.reader)).map(m=>{
-  const target=plan.goal[m*2],count=daily(m)(today),percent=target?Math.min(100,Math.round(count*100/target)):0
-  if(!target)return ''
-  return '<div class="meter '+(m===2?'pg-meter':m?'read':'known')+'"><div class="torus"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke="var(--z)"/><circle cx="30" cy="30" r="26" transform="rotate(-90 30 30)" stroke="currentColor" class="arc" pathLength="100" stroke-dasharray="'+percent+' 100" opacity="'+(percent?1:0)+'"/></svg>'+I(count>=target?'medal-star':m===2?'layers':m?'book':'seal')+'</div><div class="goaldesc"><span>'+metricWords[m]+'</span><strong>'+num(count)+' <small>из '+num(target)+'</small></strong></div></div>'
- }).join('')
- return '<section class="paper schedule"><div class="apart"><h2>Цели на день</h2>'+ib('adjust:goals','pen','Изменить цели','pencil')+'</div><div class="meters">'+(rows||B('adjust:goals','Задать цели '+I('forward'),'ghost'))+'</div></section>'
-}
-function weekRun(){
- const [now,best]=streaks(),h=readerOnly()?()=>0:daily(0),r=readerOnly()?()=>0:daily(1),p=book.enabled?pgDaily():()=>0
- return '<section class="paper run"><div class="apart"><h3 class="row">'+I('flame')+'Серия занятий</h3><span class="streaktotal">'+dayLabel(now)+'</span></div><div class="weekline">'+range(7).map(i=>'<div class="weekdot '+(i===6?'current':'')+'"><span class="oneday '+(h(today-6+i)||r(today-6+i)||p(today-6+i)?'yes':'')+'">'+(h(today-6+i)||r(today-6+i)||p(today-6+i)?I('calendar-tick'):'·')+'</span><small>'+days[dow(today-6+i)]+'</small></div>').join('')+'</div></section>'
+ return '<span class="artisan">'+(icons[key]?'<svg aria-hidden="true" viewBox="0 0 44 44">'+icons[key]+'</svg>':I('loop'))+'</span>'
 }
 function homePart(key,large){
  const [title,pic]=fields.home[key],c=chapters[cur[0]-1],stats=total(0,6236),started=stats.some(Boolean)
- if(key==='target')return book.enabled&&layout.reader&&!shownGoals().some(m=>m!==2&&plan.goal[m*2])?pgGoals(pgRecords()):dayGoals()
- if(key==='streak')return weekRun()
  let sub='',action='train:'+key,heading='',caption='',cta=''
  if(key==='resume'){
   action=started?'resume:'+cur.join(':'):'pgSuras'
@@ -2609,19 +3337,6 @@ function homePart(key,large){
  }
  return B(action,symbolArt(key)+'<span class="ftcopy"><strong>'+title+'</strong><small>'+sub+'</small></span><span class="jump">'+I('right')+'</span>','paper entry key-'+key)
 }
-function todayPage(){
- const hasReader=book.enabled&&layout.reader
- let keys=layout.home,heroKey=!hasReader&&keys.find(k=>k==='resume'||k==='loop'),big=k=>k===heroKey||k==='target'||k==='streak'
- let rows=hasReader?[readerCard()]:[]
- for(let i=0;i<keys.length;){
-  const n=keys.length-i,third=n>=3&&keys.slice(i,i+3).every(k=>!big(k))&&n!==4
-  const take=third?3:Math.min(2,n)
-  rows.push('<div class="tileline row'+take+'">'+keys.slice(i,i+take).map(k=>homePart(k,k===heroKey)).join('')+'</div>')
-  i+=take
- }
- if(book.enabled&&!hasReader&&keys.includes('resume'))rows.splice(1,0,B('pgJump',I('bookmark')+'<span>Чтение · стр. '+pgNext()+'</span><b>'+pgDaily()(today)+' стр. сегодня</b>'+I('right'),'paper pg-shortcut'))
- return rows.length?'<div class="dayboard">'+rows.join('')+'</div>':'<div class="paper empty">'+I('layers')+'<h3>Нет видимых блоков</h3>'+B('custom','Выбрать блоки','solid')+'</div>'
-}
 const shell=$('.shell'),shade=$('#qa-shade'),dialog=$('#qa-dialog')
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!style.motion
 let lastAction='',returnTo=3,focusKey='',displayChange=false,busyClose=false
@@ -2639,17 +3354,18 @@ function animate(el,frames,duration=200,extra={}){
  }catch{}
 }
 function enterScreen(){
- const nodes=page.querySelectorAll('.tileline>*,.hubgroup,.pagehead,.bars>section,.hero:not(.spotlight),.pg-form,.pg-goals,.pg-history,.chapter-title,.challenge,.flush')
+ const nodes=page.querySelectorAll('.rw-prime>*,.rw-queue>*,.rw-chart,.rw-metrics,.rw-panel>.rw-insights,.rw-log,.rw-outlook,.rw-honors,.rw-extra,.hubgroup,.pagehead,.bars>section,.rw-banner,.chapter-title,.challenge,.flush')
  if(!nodes.length)animate(page,[{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'none'}],260)
  nodes.forEach((el,i)=>animate(el,[{opacity:.56,transform:'translateY(11px) scale(.989)'},{opacity:1,transform:'none'}],365,{delay:Math.min(i*31,165),fill:'backwards'}))
  page.querySelectorAll('.arc').forEach(el=>animate(el,[{strokeDasharray:'0 100'},{strokeDasharray:el.getAttribute('stroke-dasharray')}],780,{delay:80,fill:'backwards'}))
- page.querySelectorAll('.column i,.rail i').forEach((el,i)=>animate(el,[{transform:el.parentNode.classList.contains('rail')?'scaleX(0)':'scaleY(0)'},{transform:'none'}],480,{delay:i*28,fill:'backwards'}))
+ page.querySelectorAll('.rail i,.rw-rail i,.rw-projection-progress i').forEach((el,i)=>animate(el,[{transform:'scaleX(0)'},{transform:'none'}],480,{delay:i*28,fill:'backwards'}))
 }
 function touchFeedback(){
  const action=lastAction.split(':')[0]
  if(!['pick','mark','mode','date','filter','metric','order','period','periodShift','theme','motion','undo'].includes(action))return
  const target=app.querySelector('[data-k="'+lastAction+'"]')
  if(action==='theme'){
+  animate($('.rw-scheme svg'),[{transform:'rotate(-85deg) scale(.66)'},{transform:'none'}],460)
   animate(head.querySelector('[data-k="theme"] svg'),[{transform:'rotate(-85deg) scale(.66)'},{transform:'none'}],460)
   for(const light of page.querySelectorAll(state.dark?'.mq-night':'.mq-sun')){
    animate(light,[{opacity:.15,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],370)
@@ -2757,7 +3473,7 @@ function openPanel(key){
  if(!captions[key])return
  copyPending=null
  quizGuide=key==='quiz'&&!quizHelpSeen?'intro':''
- returnQuiz=key==='quiz'&&task?.type==='quiz'?{task,mode:JSON.stringify(quiz)}:null
+ returnTask=task&&lastAction==='tuneTask'?{task,mode:JSON.stringify(quiz)}:null
  focusKey=lastAction;returnTo=state.tab
  if(key==='history'){inspectEdit=-1;restoredEdit=''}
  if(key==='layout'){section=returnTo===2?3:returnTo;modeEdit=modeError=''}
@@ -2774,9 +3490,10 @@ function finishPanel(){
   if(lastAction==='done'){animate($('#mq-validation'),[{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'none'}],200);return}
   draft=clone(plan);err=''
  }
- if(settingsGroup==='quiz'&&returnQuiz){
-  task=returnQuiz.mode===JSON.stringify(quiz)?returnQuiz.task:chooseQuiz()
-  returnQuiz=null;displayChange=true
+ if(returnTask){
+  task=settingsGroup==='quiz'&&returnTask.mode!==JSON.stringify(quiz)?chooseQuiz():returnTask.task
+  if(!task)panelScroll=taskScroll
+  returnTask=null;displayChange=true
  }
  busyClose=true;endTap()
  const narrow=$('.surface').clientWidth<=610
@@ -2820,7 +3537,7 @@ function configAction(a,k,l){
  const v=+k
  if(a==='custom'){openPanel('layout');return true}
  if(a==='adjust'){openPanel(k);return true}
- if(a==='tuneTask'){openPanel(task.type==='loop'?'loop':'quiz');return true}
+ if(a==='tuneTask'){openPanel(task.type==='quiz'?'quiz':'loop');return true}
  if(a==='motion'){style.motion=!style.motion;render();return true}
  if(!settingsGroup)return false
  if(a==='done'||a==='closePanel'){finishPanel();return true}
@@ -3683,10 +4400,14 @@ function pgToggle(){
 function pgTop(){
  return '<div class="pagehead apart pg-top">'+(layout.chapterList?pi('pgView',['Суры','Страницы'],+book.view):'<h2>Страницы</h2>')+'<div class="row heading-actions">'+dateChip()+B('custom',I('tune')+'<span>Настроить</span>','custom-open',A('Настроить экран'))+'</div></div>'
 }
+function remainingReadingDays(left,target,done){
+ if(!target||!left)return 0
+ return Math.ceil(Math.max(0,left-Math.max(0,target-done))/target)
+}
 function pgHero(cov){
  if(sizeEdit)return '<section class="paper fs-card">'+sizeControl()+'</section>'
  const n=cov.filter(Boolean).length,pct=n*100/lastPage,target=book.goal[0],left=lastPage-n
- const eta=target?Math.ceil(Math.max(0,left-Math.max(0,target-pgDaily()(today)))/target):0
+ const eta=remainingReadingDays(left,target,pgDaily()(today))
  const hint=left===0?B('pgRestart','Начать новый хатм '+I('forward'),'pg-restart'):target?I('trend')+'Прогноз · '+(eta?dayStamp(today+eta):'сегодня'):I('book')+'Осталось '+pgWords(left)
  return '<section class="hero pg-hero">'+sky+'<div class="pg-banner"><div class="row">'+I('book')+'Хатм № '+(1+book.history.length)+'</div><div class="pg-tally"><strong>'+n+'</strong> '+B('fsOpen','из '+lastPage+' стр.','fs-open',A('Изменить общее число страниц · '+lastPage))+'</div><div class="rail" role="progressbar" aria-label="Страниц в этом хатме" aria-valuenow="'+n+'" aria-valuemax="'+lastPage+'"><i style="width:'+pct+'%"></i></div><div class="row pg-eta">'+hint+'</div></div></section>'
 }
@@ -3708,7 +4429,10 @@ function pgForm(cov){
  const a=pgStart||pgNext(cov),limit=lastPage-a+1
  const receipt=restoreNotice()||folioReceipt()
  pgCount=Math.min(limit,pgCount)
- return '<section class="paper pg-form">'+receipt+'<div class="apart">'+(inReader()?dateChip():'<h2>Прочитал</h2>')+B('pgPick',I('bookmark')+'Со стр. '+a+I('down'),'pg-from',A('Начальная страница '+a+' · Изменить'))+'</div>'+pgStep('count',pgCount,limit,'Количество прочитанных страниц')+'<div id="pg-preview" aria-live="polite"></div>'+B('pgSave','','solid pg-primary')+'<div id="pg-remove" hidden></div></section>'
+ const controls='<div class="apart">'+(inReader()?dateChip():'<h2>Прочитал</h2>')+B('pgPick',I('bookmark')+'Со стр. '+a+I('down'),'pg-from',A('Начальная страница '+a+' · Изменить'))+'</div>'
+ const field=pgStep('count',pgCount,limit,'Количество прочитанных страниц')
+ const info='<div id="pg-preview" aria-live="polite"></div>'
+ return '<section class="paper pg-form rw-form">'+receipt+controls+info+field+B('pgSave','','solid pg-primary')+'<div id="pg-remove" hidden></div></section>'
 }
 function pgUpdate(){
  const isPick=!!pgChoice,id=isPick?'start':'count',el=$('#pg-'+id)
@@ -3722,6 +4446,7 @@ function pgUpdate(){
  if(minus){minus.hidden=true;minus.innerHTML=''}
  for(const sign of [-1,1])$('[data-k="pgStep:'+id+':'+sign+'"]').disabled=valid&&(sign===-1?n===1:n===max)
  copy.classList.toggle('pg-invalid',!valid)
+ copy.classList.toggle('single',valid&&!isPick&&n===1)
  if(!valid){
   if(!isPick)$('#pg-unit').textContent='страниц'
   copy.innerHTML='<span role="alert">'+(max===1?'Осталась одна страница. Введи 1.':'Введи целое число от 1 до '+max+'.')+'</span>'
@@ -3788,11 +4513,14 @@ function pgLog(log,forStats=false){
 }
 function pgScreen(){
  const cov=pgCoverage(),log=pgRecords(cov)
- return '<div class="pg-main">'+pgHero(cov)+(removal?removalPrompt():pageEdit?editPanel():pgChoice?pgPicker():pgForm(cov))+pgGoals(log)+'</div>'+pgLog(log)
+ const input=removal?removalPrompt():pageEdit?editPanel():pgChoice?pgPicker():pgForm(cov)
+ const main='<div class="rw-prime"><section class="paper rw-reading">'+pgHero(cov)+'<div class="rw-controls">'+input+'</div></section></div>'
+ const history=pgLog(log)
+ return '<div class="rw-board rw-double rw-journal">'+main+'<div class="rw-queue">'+pgGoals(log)+history+'</div></div>'
 }
 function pgStats(){
  const d=state.date,records=pgRecords().filter(row=>row[0]===d),n=pgDaily(records)(d)
- return '<section class="paper pg-stat"><div class="apart"><h2>'+pgDate(d)+'</h2><strong>'+pgWords(n)+'</strong></div>'+B('pgLogDay',I('plus')+'Добавить за '+dayStamp(d),'add-day')+(n?pgLog(records,true):'<div class="empty">'+I('book')+'<h3>Пока нет записей</h3></div>')+'</section>'
+ return '<section class="paper pg-stat">'+journalHeader(d,'pgLogDay')+(n?pgLog(records,true):'<div class="rw-blank">'+I('book')+'Нет записей за этот день</div>')+'</section>'
 }
 function pgAction(a,k,l){
  if(!['pgSave','feApply','theme','pgAll'].includes(a))pendingBoundary=null
@@ -3876,7 +4604,7 @@ app.addEventListener('keydown',e=>{
 })
 const quizModes=['Один аят','Отрывок','Целая сура','По страницам']
 const quizDefaults=()=>({mode:2,length:5,limit:10,shorten:true})
-let quiz=quizDefaults(),quizLast='',returnQuiz=null
+let quiz=quizDefaults(),quizLast='',returnTask=null
 const quizMode=()=>quiz.mode===3&&!book.enabled?1:quiz.mode
 function quizName(){
  const m=quizMode()
@@ -3885,7 +4613,7 @@ function quizName(){
  return quizModes[m]+' · '+ay(quiz.length)
 }
 function restoreQuiz(v){
- quiz=quizDefaults();quizLast='';returnQuiz=null
+ quiz=quizDefaults();quizLast='';returnTask=null
  if(v&&[0,1,2,3].includes(v.mode)&&[3,4,5,6].includes(v.length)&&pgValid(v.limit,286)&&v.limit>=6&&typeof v.shorten==='boolean')quiz=clone(v)
 }
 function quizPool(){
@@ -3963,7 +4691,8 @@ function quizAction(a,k){
  if(settingsGroup!=='quiz')return false
  if(a==='quizBegin'){
   if(!quizPool().length)return true
-  returnQuiz=null;task=chooseQuiz()
+  if(!returnTask)taskScroll=panelScroll
+  returnTask=null;task=chooseQuiz()
   displayChange=true;finishPanel();return true
  }
  if(a==='quizMode')quiz.mode=+k
@@ -4331,18 +5060,6 @@ function decodeTable(data,width){
  return table
 }
 const inReader=()=>state.tab===3&&layout.reader&&book.enabled&&!pageId&&!task
-function readerCard(){
- const cov=pgCoverage(),start=pgStart||pgNext(cov),count=pgDaily()(today),target=book.goal[0]
- const pct=target?Math.min(100,count*100/target):0,all=cov.every(Boolean)
- const caption=!target?'Без цели':count>=target?'Цель выполнена':'Ещё '+pgWords(target-count)
- const main='<div class="read-big"><strong>'+num(count)+'</strong><span>'+(target?'из '+num(target)+' стр.':form(count,'страницы','страниц','страница'))+'</span></div>'
- const ring='<span class="read-ring"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" /><circle class="arc" cx="23" cy="23" r="20" pathLength="100" stroke-dasharray="'+pct+' 100" transform="rotate(-90 23 23)" opacity="'+(pct?1:0)+'"/></svg>'+I(target&&count>=target?'medal-star':'target')+'</span>'
- const goal=B('adjust:goals',ring+'<span><b>'+caption+'</b><small>Изменить цель</small></span>','reader-goal',A('Изменить цели'))
- const link=all?B('pgRestart','Начать новый хатм '+I('forward'),'glow'):B('pgJump',I('bookmark')+'Страница '+start+I('right'),'glow',A('Продолжить со страницы '+start))
- const hero='<section class="hero spotlight reader-hero">'+sky+'<div class="row eyebrow">'+I('book')+'Чтение сегодня</div>'+main+goal+link+'</section>'
- const formHtml=removal?removalPrompt():pageEdit?editPanel():pgChoice?pgPicker():pgForm(cov)
- return '<div class="reader-panels">'+hero+'<div class="reader-controls">'+formHtml+'</div></div>'+((!layout.analytics||!visibleNumbers().length)?'':scoreBoard(true))
-}
 // Reading a known page still counts as a reading on that date. Count a verse
 // once per day, excluding unconfirmed boundaries and unpaired half verses.
 function verseDates(){
@@ -4395,34 +5112,35 @@ function scoreBoard(home=false){
  if(!keys.length)return ''
  const d=home?today:state.date
  const pg=book.enabled?pgDaily():()=>0,verses=daily(1),knownToday=daily(0)
- const periodStart=state.period?mStart(d):d-dow(d)
- const last=Math.min(today,state.period?mStart(d,1)-1:periodStart+6)
+ const periodStart=home?today-6:interval(d).a
+ const last=home?today:Math.min(today,interval(d).b)
  const span=range(last-periodStart+1).map(i=>periodStart+i)
  const volume=span.reduce((s,j)=>s+pg(j),0)
  const done=span.filter(j=>pg(j)||!readerOnly()&&(verses(j)||knownToday(j))).length
  const cov=book.enabled?pgCoverage().filter(Boolean).length:0
  const values={pages:pg(d),verses:verses(d),known:knownToday(d),study:total(0,6236)[1],streak:streaks()[0],hatm:cov,days:done,pace:Number((volume/span.length).toFixed(1))}
- const units={pages:form(values.pages,'страницы','страниц','страница'),verses:'аятов',known:'аятов',study:'аятов',streak:form(values.streak,'дня','дней','день'),hatm:'из '+lastPage,days:state.period?'за месяц':'за неделю',pace:state.period?'за месяц':'за неделю'}
- const title=home?'Мой прогресс':pgDate(d)
- const labels={pages:'Прочитано',verses:'Аяты за день',known:'Выучено аятов',study:'Учу сейчас',streak:'Серия сейчас',hatm:'Хатм № '+(1+book.history.length),days:'Дни занятий',pace:'Стр. в день'}
+ const units={pages:'стр.',verses:form(values.verses),known:form(values.known),study:form(values.study),streak:form(values.streak,'дня','дней','день'),hatm:'из '+num(lastPage),days:'из '+span.length,pace:'стр.'}
+ const title=home?'Мой прогресс':'Показатели'+(d!==today||!layout.dayChart?' · '+pgDate(d):'')
+ const labels={pages:'Прочитано',verses:'Прочитано аятов',known:'Выучено',study:'Сейчас учу',streak:'Серия сейчас',hatm:'Хатм № '+(1+book.history.length),days:'Дни с отметками',pace:'В среднем за день'}
  const cells=keys.map(key=>{
   const m=metricNames.indexOf(key),val=values[key],caption=labels[key]
-  const sub=key==='verses'?form(val):key==='known'||key==='study'?'':units[key]
+  const sub=key==='verses'?'':units[key]
   const line='<span class="ins-symbol">'+I(indicators[key][1])+'</span><span class="ins-copy"><small>'+caption+'</small><strong>'+num(val)+(sub?' <em>'+sub+'</em>':'')+'</strong></span>'
   const name=indicators[key][0]+' · '+num(val)
-  if(m>=0)return B('insMetric:'+m,line,'insight m-'+key,A(name+' · Подробнее')+(home?'':' '+on(m===state.metric)))
+  if(m>=0&&layout.analytics&&(home||layout.dayChart||layout.details||layout.stats.includes('totals')))return B('insMetric:'+m,line,'insight m-'+key,A(name+' · Подробнее')+(home?'':' '+on(m===state.metric)))
   return '<div class="insight m-'+key+'">'+line+'</div>'
  }).join('')
- const heading=home?B('tab:1','Статистика '+I('right'),'ghost',A('Открыть статистику')):B('custom',I('tune')+'Показатели','ghost')
- const subtitle=!home&&showNumber('verses')&&book.enabled?'<small class="ins-foot">За день каждый аят учитывается один раз. Для страниц без разметки считаются только страницы.</small>':''
- return '<section class="paper insights"><div class="apart"><h3>'+title+'</h3>'+heading+'</div><div class="ins-grid count-'+keys.length+'">'+cells+'</div>'+(!home&&showNumber('pages')&&layout.breakdown?splitCopy(d,d):'')+subtitle+'</section>'
+ const heading=home?B('tab:1','Статистика '+I('right'),'ghost',A('Открыть статистику')):ib('custom','tune','Выбрать показатели','rw-small')
+ const subtitle=!home&&showNumber('verses')&&book.enabled?disclose('count',I('info')+'Как считаются аяты'+I('down'),'<small class="ins-foot">За день каждый аят учитывается один раз. Для страниц без разметки считаются только страницы.</small>'):''
+ const split=!home&&showNumber('pages')&&layout.breakdown?splitCopy(d,d):''
+ return '<section class="paper insights rw-insights"><div class="apart rw-head"><h3>'+title+'</h3>'+heading+'</div><div class="ins-grid count-'+keys.length+'">'+cells+'</div>'+split+subtitle+'</section>'
 }
 function insightAction(a,k,l){
  if(a==='insMetric'){
   dismissDates(false)
   state.metric=+k
   if(state.tab!==1){state.date=today;state.tab=1;pgReceipt=0;pgChoice=pageEdit=removal=null;markDay=today}
-  render();return true
+  render();if(state.tab===1&&layout.dayChart)$('.workarea').scrollTop=0;return true
  }
 
  return false
@@ -4433,10 +5151,515 @@ function statMenu(){
  if(metrics.length===1)return '<span class="row metric-title">'+I(['seal','book','layers'][m])+metricWords[m]+'</span>'
  return '<div class="tabs metrics">'+[0,1,2].filter(i=>metrics.includes(i)).map(i=>B('metric:'+i,I(['seal','book','layers'][i])+metricWords[i],'',on(i===m))).join('')+'</div>'
 }
-function readingForecast(){
- const left=lastPage-pgCoverage().filter(Boolean).length,n=book.goal[0]
- const days=n?Math.ceil(Math.max(0,left-Math.max(0,n-pgDaily()(today)))/n):0
- return '<section class="paper spaced"><h2 class="tilehead">'+I('trend')+'Прогноз чтения</h2><div class="apart"><span>Осталось '+pgWords(left)+'</span><b>'+(!left?'Хатм завершён':n?days?dateLabel(today+days):'Сегодня':'Без цели')+'</b></div></section>'
+// Look back seven days from the end of the selected interval. Calendar
+// weeks and calendar months keep their own boundaries.
+let rolling=true,plotStyle='line'
+const folds=new Set()
+function interval(d=state.date){
+ const m=state.period===1
+ const a=m?mStart(d):rolling?today-6-7*Math.floor((today-d)/7):d-dow(d)
+ const b=m?mStart(d,1)-1:a+6
+ const dates=range(b-a+1).map(i=>a+i)
+ const title=m?month[at(d).getUTCMonth()]+' '+at(d).getUTCFullYear():((at(a).getUTCMonth()===at(b).getUTCMonth()?dt(a):dateLabel(a))+' – '+dayStamp(b))
+ return {a,b,dates,title}
+}
+const metricTone=['jade','azure','gold']
+const readingMetric=()=>views().includes(state.metric)?state.metric:views()[0]
+function chartPoint(values,spread=100,top=0,bottom=100,high=Math.max(1,...values)){
+ const points=values.map((v,i)=>[+(spread*(i+.5)/values.length).toFixed(3),+(bottom-v*(bottom-top)/high).toFixed(3)])
+ return points
+}
+// Short cubic segments stay between the two recorded values, including zero days.
+function smooth(points){
+ let path=''
+ for(let i=0;i<points.length;i++){
+  const [x,y]=points[i]
+  if(!i){path='M'+x+' '+y;continue}
+  const [x0,y0]=points[i-1],mid=+((x+x0)/2).toFixed(3)
+  path+='C'+mid+' '+y0+' '+mid+' '+y+' '+x+' '+y
+ }
+ return path
+}
+function spark(values,id){
+ const points=chartPoint(values,120,5,39)
+ const [end,y]=points.at(-1),start=points[0][0]
+ const path=smooth(points)
+ return '<svg class="rw-spark" viewBox="0 0 120 46" aria-hidden="true" fill="none" preserveAspectRatio="none">'+
+ '<defs><linearGradient x1="0" x2="0" y1="0" y2="1" id="rw-fill-'+id+'"><stop stop-color="currentColor" stop-opacity=".27"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>'+
+ '<path d="'+path+'V46H'+start+'Z" fill="url(#rw-fill-'+id+')" />'+
+ '<path d="'+path+'" pathLength="1" class="rw-ink" stroke="currentColor" stroke-width="1.85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>'+
+ '<circle cx="'+end+'" cy="'+y+'" r="5" fill="currentColor" opacity=".17"/><circle cx="'+end+'" cy="'+y+'" r="2.6" fill="currentColor"/></svg>'
+}
+function gaugeRing(m,n,goal,ic){
+ const percent=goal?Math.min(100,n*100/goal):0
+ return '<span class="rw-wheel rw-'+metricTone[m]+'"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22"/><circle class="arc" cx="26" cy="26" r="22" pathLength="100" stroke-dasharray="'+percent+' 100" transform="rotate(-90 26 26)" opacity="'+(percent?1:0)+'"/></svg>'+I(goal&&percent>=100?'medal-star':ic)+'</span>'
+}
+function rwTools(){
+ const mode=safeText(modeName())
+ return '<div class="rw-tools">'+B('custom',I('tune')+'<span>'+mode+'</span>','custom-open current-mode',A('Настроить экран')+' data-tooltip="'+mode+'"')+ib('theme',state.dark?'sun':'moon',state.dark?'Светлая тема':'Тёмная тема','rw-scheme')+'</div>'
+}
+function compactGoals(){
+ const ms=shownGoals().filter(m=>!(m===2&&layout.reader)&&plan.goal[2*m])
+ const head='<div class="rw-head"><h3>Цели на день</h3>'+ib('adjust:goals','pen','Изменить цели','rw-small')+'</div>'
+ const items=ms.map(m=>{
+  const count=daily(m)(today),target=plan.goal[2*m]
+  const amt=metricWords[m]+' · '+num(count)+' из '+num(target)
+  const chart=layout.analytics&&showNumber(metricNames[m])
+  const action=chart?'insMetric:'+m:'adjust:goals'
+  return B(action,gaugeRing(m,count,target,['seal','book','layers'][m])+'<span class="rw-kpi"><small>'+metricWords[m]+'</small><b>'+num(count)+' <em>из '+num(target)+'</em></b></span>','rw-day-goal'+(m===2?' pg-meter':''),A(amt+' · '+(chart?'Показать статистику':'Изменить цели')))
+ }).join('')
+ return '<section class="paper rw-goals">'+head+'<div class="rw-dials" data-total="'+ms.length+'">'+(items||B('adjust:goals','Задать цели '+I('forward'),'ghost'))+'</div></section>'
+}
+function weekActivity(){
+ const streak=streaks()[0]
+ const history=[readerOnly()?()=>0:daily(0),readerOnly()?()=>0:daily(1),book.enabled?daily(2):()=>0]
+ const dates=range(7).map(i=>today+i-6)
+ const strip=dates.map((d,i)=>{
+  const checked=history.some(h=>h(d)>0)
+  const name=dateLabel(d)+' · '+(checked?'Было занятие':'Нет отметок')
+  const s='<span>'+days[dow(d)]+'</span><i>'+(checked?I('flame'):dt(d))+'</i>'
+  const cls='rw-bead'+(checked?' filled':'')+(i===6?' current':'')
+  return layout.analytics&&views().length?B('historyDay:'+d,s,cls,A(name)):'<span role="img" '+A(name)+' class="'+cls+'">'+s+'</span>'
+ }).join('')
+ return '<section class="paper run rw-run"><div class="rw-head"><h3>Серия занятий</h3><span class="rw-run-label">'+I('flame')+dayLabel(streak)+'</span></div><div class="rw-days">'+strip+'</div></section>'
+}
+function latestActivity(){
+ if(!layout.analytics||!visibleNumbers().length)return ''
+ const metrics=views()
+ const series=layout.reader&&metrics.includes(2)?2:layout.buttons.includes(2)&&metrics.includes(0)?0:metrics.includes(1)?1:metrics[0]
+ const h=series!=null?daily(series):null
+ const values=range(7).map(i=>h?h(today+i-6):0)
+ const total=values.reduce((a,b)=>a+b,0)
+ const amt=series===2?pgWords(total):ay(total)
+ const heading=['Выучено','Прочитано','Прочитано'][series]
+ const bar=h&&layout.dayChart?B('goTrend:'+series,'<span><small>'+heading+' за 7 дней</small><strong>'+amt+'</strong></span>'+spark(values,'latest')+I('right'),'rw-latest',A(heading+' за 7 дней · '+amt+' · Открыть график')):''
+ const more=scoreBoard(true)
+ const summary=I('chart')+'Все показатели'+I('down')
+ const details=readerOnly()||!bar?more:disclose('overview',summary,more)
+ return '<section class="paper rw-overview">'+bar+details+'</section>'
+}
+function disclose(id,summary,body){
+ return '<details class="rw-details" data-share="'+id+'"'+(folds.has(id)?' open':'')+'><summary class="cursor-interaction">'+summary+'</summary>'+body+'</details>'
+}
+// Reveal only the part hidden below the app viewport. Keep the summary in reach
+// for tall sections and leave the scroll position alone if the user moved on.
+function showDisclosure(d){
+ const area=d.closest('.workarea')
+ if(!area)return
+ const initial=area.scrollTop
+ const adjust=()=>{
+  if(!d.isConnected||!d.open||settingsGroup||Math.abs(area.scrollTop-initial)>4)return
+  const frame=area.getBoundingClientRect(),box=d.getBoundingClientRect()
+  const dy=Math.min(box.top-frame.top-10,box.bottom-frame.bottom+14)
+  if(dy>3)area.scrollBy?.({top:dy,behavior:reduce()?'instant':'smooth'})
+ }
+ const expanding=!reduce()&&window.CSS?.supports?.('interpolate-size:allow-keywords')&&window.CSS.supports('selector(details::details-content)')
+ if(expanding)setTimeout(adjust,280)
+ else adjust()
+}
+page.addEventListener('toggle',event=>{
+ const d=event.target
+ if(!d.matches?.('.rw-details')||!d.isConnected)return
+ const id=d.dataset.share
+ if(d.open===folds.has(id))return
+ if(d.open){
+  folds.add(id)
+  animate(d.lastElementChild,[{opacity:.2,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],260)
+  showDisclosure(d)
+ }else folds.delete(id)
+},true)
+function readingPanel(){
+ const cov=pgCoverage(),start=pgStart||pgNext(cov),count=pgDaily()(markDay),target=book.goal[0]
+ const pct=target?Math.min(100,count*100/target):0,n=cov.filter(Boolean).length
+ const heading=I('book')+(markDay===today?'Чтение сегодня':'Чтение · '+pgDate(markDay).toLowerCase())
+ const copy=target?'из '+num(target)+' '+form(target,'страниц','страниц','страницы'):form(count,'страницы','страниц','страница')
+ const amount='<strong>'+num(count)+'</strong><span>'+copy+'</span>'
+ const line=target?'<span class="rw-rail"><i style="width:'+pct+'%"></i></span>':''
+ const remaining=!target?'Задать цель':count>=target?'Цель выполнена':'Ещё '+pgWords(target-count)
+ const goal=B('adjust:goals','<span class="rw-amount">'+amount+'</span>'+line+'<span class="rw-balance">'+(target&&count>=target?I('medal-star'):'')+remaining+'</span>','rw-read-value',A((markDay===today?'Сегодня':dayStamp(markDay))+' · '+pgWords(count)+' · '+remaining+' · Изменить цели'))
+ const label=showNumber('hatm')?'Хатм · '+num(n)+' из '+num(lastPage):'К страницам'
+ const link=n===lastPage?B('pgRestart','Начать новый хатм '+I('right'),'rw-link'):B('pgJump',label+I('right'),'rw-link',A('Продолжить со страницы '+start))
+ const hero='<div class="hero spotlight reader-hero rw-scene">'+sky+'<div class="rw-brow">'+heading+'</div>'+goal+link+'</div>'
+ const controls=removal?removalPrompt():pageEdit?editPanel():pgChoice?pgPicker():pgForm(cov)
+ return '<section class="paper rw-reading">'+hero+'<div class="rw-controls">'+controls+'</div></section>'
+}
+function todayPage(){
+ const reader=book.enabled&&layout.reader
+ const keys=layout.home
+ const mainKey=!reader&&['resume','loop'].includes(keys[0])&&keys[0]
+ const shortcut=book.enabled&&mainKey&&keys.includes('resume')?B('pgJump',I('bookmark')+'<span>Страница '+pgNext()+'</span><small>'+pgWords(pgDaily()(today))+' сегодня</small>'+I('right'),'rw-page-link'):''
+ const lead=reader?readingPanel():mainKey?homePart(mainKey,true)+shortcut:shortcut
+ const intro=lead?'<div class="rw-prime">'+lead+(reader?latestActivity():layout.dayChart&&layout.analytics&&views().length?latestActivity():'')+'</div>':''
+ const pieces=[]
+ let cluster=''
+ function flush(){
+  if(!cluster)return
+  pieces.push('<div class="paper rw-group">'+cluster+'</div>');cluster=''
+ }
+ for(const key of keys){
+  if(key===mainKey)continue
+  if(key==='target'||key==='streak'){
+   flush()
+   pieces.push(key==='streak'?weekActivity():reader&&!shownGoals().some(m=>m!==2&&plan.goal[2*m])?pgGoals(pgRecords()):compactGoals())
+  }else cluster+=homePart(key,false)
+ }
+ flush()
+ if(!intro&&!pieces.length)return '<div class="paper empty">'+I('layers')+'<h3>Нет видимых блоков</h3>'+B('custom','Выбрать блоки','solid')+'</div>'
+ return '<div class="rw-board'+(lead&&pieces.length?' rw-double':'')+(reader?' has-reader':'')+(readerOnly()?' rw-pure':'')+'">'+intro+(pieces.length?'<div class="rw-queue">'+pieces.join('')+'</div>':'')+'</div>'
+}
+function rhythmAction(a,k){
+ if(a==='bestDay'){visitBestDay(+k);return true}
+ if(a==='historyDay'||a==='goTrend'){
+  if(!layout.analytics||!views().length)return true
+  const metric=a==='goTrend'?+k:views().includes(2)&&layout.reader?2:readingMetric()
+  if(!views().includes(metric))return true
+  state.metric=metric;rolling=true;state.period=0;act('tab:1:'+(a==='historyDay'?+k:today))
+  return true
+ }
+ if(a==='plot'){plotStyle=plotStyle==='line'?'bars':'line';render();return true}
+ if(a==='span'){rolling=true;state.period=0;render();return true}
+ if(a==='thisDay'){state.date=today;render();return true}
+ return false
+}
+function illuminate(refresh,oldPct){
+ const action=lastAction.split(':')[0]
+ if(refresh||action==='theme'){
+  page.querySelectorAll('.mq-night use').forEach((el,i)=>{
+   if(state.dark)animate(el,[{opacity:.23},{opacity:1,offset:.46},{opacity:.44,offset:.73},{opacity:1}],1310,{delay:i*147})
+  })
+  if(!state.dark)animate(page.querySelector('.mq-sun'),[{opacity:.44,transform:'translateY(7px)'},{opacity:1,transform:'none'}],640)
+ }
+ if(refresh||!['pgSave','pgUndo','rmConfirm','rmRestore'].includes(action))return
+ const fill=$('.rw-read-value .rw-rail i')
+ if(oldPct&&fill&&oldPct!==fill.style.width){
+  animate(fill,[{width:oldPct},{width:fill.style.width}],490)
+  if(fill.style.width==='100%')animate($('.rw-balance svg'),[{transform:'scale(.64) rotate(-23deg)'},{transform:'scale(1.25)',offset:.52},{transform:'none'}],580)
+ }
+ if(!oldPct||fill&&oldPct!==fill.style.width)animate($('.rw-amount strong'),[{opacity:.46,transform:'translateY(3px)'},{opacity:1,transform:'none'}],340)
+}
+// The map is a disclosure. Dates and personal bests stay in view when enabled.
+function reportIcon(key){
+ return '<span class="rw-fold-icon">'+I(fields.stats[key][1])+'</span>'
+}
+function chapterTotals(){
+ return chapters.map(c=>total(c.start,c.n))
+}
+function wholeSurahs(totals,learned){
+ return chapters.reduce((n,c,i)=>n+Number(totals[i][learned?2:0]===c.n),0)
+}
+function surahMap(totals){
+ const learned=showNumber('known')
+ const tiles=chapters.map((c,i)=>{
+  const [r,s,k]=totals[i]
+  const color=learned?(k===c.n?'known':s||k?'study':r?'read':''):(r===c.n?'read':r?'study':'')
+  return B('detail:'+c.id,c.id,'sq '+color,A(c.ru+(learned?' · выучил '+k:' · прочитал '+r)+' из '+c.n))
+ }).join('')
+ const labels=learned?['Выучил','Учу / часть выучена','Читал','Нет отметок']:['','Часть прочитана','Прочитал','Нет отметок']
+ const legend=labels.map((t,i)=>t?'<span class="flag '+['known','study','read',''][i]+'">'+t+'</span>':'').join('')
+ const caption=(learned?'Выучено ':'Прочитано ')+wholeSurahs(totals,learned)+' из '+chapters.length
+ const heading=reportIcon('mosaic')+'<strong>Карта сур</strong><small>'+caption+'</small>'+I('down')
+ const body='<div class="paper spaced"><div class="mosaic">'+tiles+'</div><div class="tracks">'+legend+'</div></div>'
+ return '<div class="paper rw-extra">'+disclose('mosaic',heading,body)+'</div>'
+}
+function horizonDate(days){
+ return days===0?'Сегодня':dayStamp(today+days)
+}
+function forecastHeading(title){
+ return '<h3 class="rw-medal-head">'+reportIcon('forecast')+title+'</h3>'
+}
+function forecastDays(n){
+ return n?'≈ '+num(n)+' '+form(n,'дня','дней','день'):''
+}
+function scheduleLine(label,days,rest){
+ return '<strong class="rw-eta">'+label+'</strong><span class="rw-horizon-note">'+[forecastDays(days),rest].filter(Boolean).join(' · ')+'</span>'
+}
+function predict(left){
+ if(!left)return scheduleLine('Коран выучен',0,'Все '+ay(N))
+ const n=Math.ceil(left/forecast)
+ return scheduleLine(horizonDate(n),n,'ещё '+ay(left))
+}
+function speedText(){
+ return ay(forecast)+' в день'
+}
+function speedFill(){
+ return ((forecast-1)*100/24).toFixed(2)+'%'
+}
+function speedChoice(){
+ return '<label class="rw-speed"><span id="rw-tempo">'+speedText()+'</span><input type="range" min="1" max="25" step="1" value="'+forecast+'" id="mq-speed" aria-label="Темп заучивания для прогноза" aria-valuetext="'+speedText()+'" style="--rw-level:'+speedFill()+'"></label>'
+}
+function updateEstimate(el){
+ forecast=el.valueAsNumber
+ const info=$('#mq-estimate')
+ info.innerHTML=predict(+info.dataset.left)
+ $('#rw-tempo').textContent=speedText()
+ el.setAttribute('aria-valuetext',speedText())
+ el.style.setProperty('--rw-level',speedFill())
+ persist()
+}
+// Page coverage is unique within the current khatm. Repeats only consume
+// today's allowance. Use the same rule as the reading screen.
+function readingPlan(pages){
+ const m=pages?2:1,goal=plan.goal[2*m]
+ const left=pages?lastPage-pgCoverage().filter(Boolean).length:N-total(0,N)[0]
+ const days=goal?remainingReadingDays(left,goal,daily(m)(today)):0
+ const quantity=n=>pages?pgWords(n):ay(n)
+ const finish=!left?(pages?'Хатм завершён':'Коран прочитан'):goal?horizonDate(days):''
+ return {goal,days,left,finish,total:pages?lastPage:N,name:pages?'Хатм':'Чтение',rest:left?'ещё '+quantity(left):quantity(pages?lastPage:N),pace:goal?quantity(goal)+' в день':'Задать цель'}
+}
+function readingMeter(r){
+ const done=r.total-r.left
+ const pct=100*done/r.total
+ const text=pct.toLocaleString('ru-RU',{maximumFractionDigits:2})+'%'
+ return '<div class="rw-projection-progress" role="progressbar" aria-label="Прочитано" aria-valuenow="'+done+'" aria-valuemax="'+r.total+'" aria-valuetext="'+num(done)+' из '+num(r.total)+'"><b>Прочитано '+text+'</b><span><i style="width:'+pct+'%"></i></span></div>'
+}
+function readingLine(r,compact){
+ if(compact){
+  const title=r.left?'До хатма · '+num(r.left)+' стр.':'Хатм'
+  const copy='<span class="rw-short-plan">'+I('book')+'<span><b>'+title+'</b><small>'+(r.left&&r.goal?r.pace:r.left?'Цель не задана':r.rest)+'</small></span></span>'
+  const value='<span class="rw-eta-mini"><b>'+(r.finish||'Задать цель')+'</b>'+(r.days?'<small>'+forecastDays(r.days)+'</small>':'')+'</span>'
+  return '<div class="rw-summary-base">'+(r.left?B('adjust:goals',copy+value+I('pen'),'rw-plan-link'):('<div class="rw-plan-link">'+copy+value+'</div>'))+'</div>'
+ }
+ const eta=scheduleLine(r.finish||(r.name==='Хатм'?'До хатма':'До завершения'),r.days,r.rest)
+ const change=r.left?B('adjust:goals',I('book')+'<span>'+r.pace+'</span>'+I('pen'),'rw-plan-link rw-target-edit',A('Цель чтения · '+r.pace+' · Изменить')):''
+ return '<div class="rw-main-plan">'+forecastHeading(r.name==='Хатм'?'Прогноз хатма':'Прогноз чтения')+'<div class="rw-horizon">'+eta+'</div></div>'+readingMeter(r)+(change?'<div class="rw-summary-base">'+change+'</div>':'')
+}
+function forecastCard(){
+ // Forecast has its own switch. With all metric chips hidden it still
+ // follows the active profile, including surah-only profiles.
+ const learn=showNumber('known')||(!book.enabled&&!showNumber('verses')&&visibleMarks().includes(2))
+ const pages=book.enabled&&(readerOnly()||needsPages.some(showNumber)||(!learn&&!showNumber('verses')))
+ const reading=pages||!learn
+ let main=''
+ if(learn){
+  const left=N-total(0,N)[2]
+  main='<div class="rw-main-plan">'+forecastHeading('Прогноз заучивания')+
+   '<div class="rw-horizon" id="mq-estimate" data-left="'+left+'" aria-live="polite" aria-atomic="true">'+predict(left)+'</div></div>'+(left?speedChoice():'')
+ }
+ const extra=reading?readingLine(readingPlan(pages),learn):''
+ return '<section class="paper rw-outlook" data-share="forecast">'+outlookArt()+main+extra+'</section>'
+}
+function bestActivity(metric,dates){
+ if(metric==null)return null
+ const h=daily(metric)
+ // In a reading profile streaks only follow page entries. An enabled verse
+ // graph still includes dated marks from other profiles.
+ if(readerOnly()&&metric!==2){
+  dates=new Set(dates)
+  for(const d of metric===0?known:read)if(d&&d!==UNDATED&&d<=today)dates.add(d)
+ }
+ let date=0,count=0
+ for(const day of dates){
+  const n=h(day)
+  if(n>count||n===count&&day>date){date=day;count=n}
+ }
+ return count?{date,count}:null
+}
+function bestRow(dates){
+ const m=readingMetric()
+ const best=bestActivity(m,dates)
+ if(!best)return ''
+ const {date,count}=best
+ const amount=m===2?pgWords(count):ay(count)
+ const label=m===0?'Больше всего выучено':'Больше всего прочитано'
+ const title=dayStamp(date)
+ const open=layout.dayChart||layout.details
+ const line=I('date')+'<span><b>'+label+'</b><small>'+title+'</small></span><strong>'+amount+'</strong>'
+ return '<div class="rw-summary-base">'+(open?B('bestDay:'+date,line+I('right'),'rw-plan-link rw-best',A(label+' · '+amount+' · '+title+' · Перейти к дню')):'<div class="rw-plan-link rw-best">'+line+'</div>')+'</div>'
+}
+function honorItem(kind,n,unit,label){
+ const caption=label+' · '+num(n)+(unit?' '+unit:'')
+ return '<div role="img" '+A(caption)+' class="rw-honor rw-prize-'+kind+(n?'':' rw-unearned')+'">'+honorArt(kind)+'<b>'+num(n)+(unit?' <em>'+unit+'</em>':'')+'</b><small>'+label+'</small></div>'
+}
+function honorsCard(totals){
+ const dates=activityDates()
+ const high=streaks(dates)[1]
+ const items=[honorItem('fire',high,form(high,'дня','дней','день'),'Лучшая серия')]
+ for(const learned of [false,true]){
+  if(!showNumber(learned?'known':'verses'))continue
+  const n=wholeSurahs(totals,learned)
+  items.push(honorItem(learned?'star':'book',n,form(n,'суры','сур','сура'),learned?'Выучено':'Прочитано'))
+ }
+ if(items.length<3&&book.enabled&&showNumber('hatm')){
+  const n=book.history.length+Number(pgCoverage().every(Boolean))
+  items.push(honorItem('moon',n,'','Полных хатмов'))
+ }
+ const header='<div class="rw-head"><h3 class="rw-medal-head">'+reportIcon('record')+'Достижения</h3><small>За всё время</small></div>'
+ return '<section class="paper rw-honors" data-share="record">'+header+'<div class="rw-honor-list">'+items.join('')+'</div>'+bestRow(dates)+'</section>'
+}
+function summaries(){
+ const keys=layout.stats
+ const totals=keys.includes('record')||keys.includes('mosaic')?chapterTotals():null
+ const forecastView=keys.includes('forecast')?forecastCard():''
+ const honors=keys.includes('record')?honorsCard(totals):''
+ const charts=forecastView||honors?'<div class="rw-highlights">'+forecastView+honors+'</div>':''
+ return {charts,map:keys.includes('mosaic')?surahMap(totals):'',both:!!forecastView&&!!honors}
+}
+function visitBestDay(d){
+ if(!pgValid(d,today)||state.tab!==1)return
+ act('date:'+d)
+ const area=$('.workarea'),target=layout.dayChart?$('.rw-chart'):$('.rw-log')
+ if(!target)return
+ const top=area.scrollTop+target.getBoundingClientRect().top-area.getBoundingClientRect().top-10
+ const focus=target.querySelector('.rw-date[aria-pressed=true],.rw-point[aria-pressed=true],.add-day')
+ focus?.focus({preventScroll:true})
+ area.scrollTo?.({top,behavior:reduce()?'instant':'smooth'})
+}
+
+// Decorative landscape, separate from the numeric projection. The track is a
+// path to the summit, not a series of invented observations.
+function outlookArt(){
+ if(!style.art)return ''
+ const sky=state.dark?
+  '<path fill="var(--out-light)" d="M111 15a13 13 0 1 0 12 19 14 14 0 0 1-12-19Z"/>'+
+  [[88,19,1],[147,26,1.3],[72,48,1],[183,16,1.5],[133,11,1],[201,31,.7],[99,53,1.2],[160,41,.75]].map(([x,y,r])=>'<circle fill="var(--out-light)" cx="'+x+'" cy="'+y+'" r="'+r+'"/>').join('')+
+  '<path class="rw-out-spark" fill="var(--out-light)" d="M83 31q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5Zm49 2q0 4 3 4-3 0-3 4 0-4-3-4 3 0 3-4Z"/>':
+  '<circle cx="109" cy="33" r="13" fill="var(--out-light)"/><g stroke="var(--out-light)" stroke-width="1" opacity=".8" fill="none"><circle cx="109" cy="33" r="18"/><circle cx="109" cy="33" r="25" opacity=".65"/></g>'+
+  '<path fill="var(--page)" opacity=".8" d="M53 41q5-7 11-5 10-12 21-1 7-2 14 4h16v2Zm77-20q7-4 11-3 8-7 15 0 4-2 8 3Z"/>'
+ return '<svg class="rw-landscape" viewBox="0 0 220 140" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" fill="none">'+
+  '<defs><radialGradient id="rw-dawn"><stop stop-color="var(--out-light)" stop-opacity=".42"/><stop offset="1" stop-color="var(--out-light)" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="rw-ridge" x2="0" y2="1"><stop stop-color="var(--out-cliff)"/><stop offset="1" stop-color="var(--out-fore)"/></linearGradient></defs>'+
+  '<circle cx="109" cy="32" r="61" fill="url(#rw-dawn)"/>'+sky+
+  '<path fill="var(--out-far)" d="M0 85Q26 77 63 65l15-9 10 5 13-7 16 6 19-9 15 4 53-25 16 8v89H0Z"/>'+
+  '<path fill="var(--out-mid)" d="m0 88 47-3 13-10 34-11 13 7 28-6 28-14 16 8 16-11 25-16v92H0Z"/>'+
+  '<path fill="var(--out-cliff)" d="m5 113 20-9 47-14 25-14 18-3 13-11 26-9 12-10 7 4 4 5 9 2 34 21v60H5Z"/>'+
+  '<path fill="url(#rw-ridge)" d="m67 113 52-28 15-15 16-2 16-25 9 9 3 1 8 1 28 17 6 6v63H67Z"/>'+
+  '<path fill="var(--out-edge)" d="m114 74 14-12 26-9 12-10-10 14-5 1-8 7-8-1-10 6Z"/>'+
+  '<path fill="var(--out-fore)" d="M0 128q30-26 72-23t69-9c31-13 59-37 79-31v75H0Z"/>'+
+  '<path fill="var(--out-edge)" opacity=".34" d="m0 127q35-25 80-21c59 6 95-42 140-41-50-3-77 42-140 38-41-3-54 5-80 20Z"/>'+
+  '<g stroke-linecap="round"><path d="M166 43V16" stroke="var(--out-flag)" stroke-width="1.7"/><path class="rw-route" d="M42 114q68-3 76-13c6-7-21-9 10-20s32-7 25-15c-5-6 5-8 10-19" stroke="var(--out-light)" stroke-width="1.65" stroke-dasharray="2.1 4.1"/></g>'+
+  '<g fill="var(--out-flag)"><circle cx="166" cy="16" r="1.85"/><path d="M167 19c10-7 14 5 25-1l-4 6 4 5c-10 6-16-5-25 0Z"/></g><g fill="var(--out-light)"><circle cx="118" cy="101" r="2.55"/><circle cx="128" cy="81" r="2.2"/><circle cx="153" cy="66" r="2"/></g>'+
+  '<path fill="var(--out-ink)" d="M85 140q18-19 64-29t71-23v52Z"/>'+
+  '<path stroke="var(--out-edge)" stroke-width="1" opacity=".45" d="M79 140q29-23 67-30t74-24"/></svg>'
+}
+function honorArt(kind){
+ const seal=kind==='star',id='rw-gem-'+kind
+ const motif={
+  fire:'<path d="M40 21c1 10-10 11-9 21-3-2-4-7-4-7-8 13 0 22 12 22 14 0 20-14 12-24-1 3-2 5-4 6 2-8-3-15-7-18Z"/><path fill="var(--med-core)" stroke="none" d="M40 38c2 5 8 8 4 14q-4 6-9 0c-4-5 3-8 5-14Z"/>',
+  book:'<g stroke-width="1.5"><path d="M23 33v19c7 0 12 1 17 4 5-3 10-4 17-4V33" fill="none"/><path d="M26 29q9 0 14 4 5-4 14-4v19q-8 0-14 4-6-4-14-4Z"/><path stroke="var(--med-core)" stroke-width="1.45" fill="none" d="M40 33v19M30 35q4 0 6 2m-6 3q4 0 6 2m8-5q3-2 6-2m-6 7q3-2 6-2"/></g>',
+  star:'<path d="m40 22 5.2 5.6 7.5-.3-.3 7.5L58 40l-5.6 5.2.3 7.5-7.5-.3L40 58l-5.2-5.6-7.5.3.3-7.5L22 40l5.6-5.2-.3-7.5 7.5.3Z"/><path fill="var(--med-core)" stroke="none" d="m40 28 3.2 6.8 7.4.9-5.4 5.3 1.4 7.5-6.6-3.6-6.6 3.6 1.4-7.5-5.4-5.3 7.4-.9Z"/>',
+  moon:'<path d="M42 24a16 16 0 1 0 13 25 17 17 0 0 1-13-25Zm8 3 1.8 6.2L58 35l-6.2 1.8L50 43l-1.8-6.2L42 35l6.2-1.8Z"/>'
+ }[kind]
+ const edge=seal?'M40 6 51 14 64 16 66 29 74 40 66 51 64 64 51 66 40 74 29 66 16 64 14 51 6 40 14 29 16 16 29 14Z':'M40 6a34 34 0 1 0 .01 0Z'
+ const leaves='<path d="M34 70C17 67 8 54 7 42M27 67Q14 70 11 62q10-2 16 5Zm-9-6Q6 60 4 52q9 1 14 9ZM11 52Q1 48 3 39q6 4 8 13Z"/>'
+ return '<svg viewBox="-4 -2 88 84" class="rw-medal" aria-hidden="true" fill="none">'+
+ '<defs><linearGradient id="'+id+'-rim" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="var(--med-lit)"/><stop offset=".34" stop-color="var(--med-body)"/><stop offset=".65" stop-color="var(--med-shadow)"/><stop offset="1" stop-color="var(--med-lit)"/></linearGradient>'+
+ '<linearGradient id="'+id+'-inner" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="var(--med-shadow)"/><stop offset=".8" stop-color="var(--med-core)"/><stop offset="1" stop-color="var(--med-shadow)"/></linearGradient></defs>'+
+ '<circle cx="40" cy="40" r="39" fill="var(--med-body)" opacity=".08"/>'+
+ '<g transform="translate(5 4) scale(.875)"><path d="'+edge+'" fill="var(--med-shadow)" transform="translate(0 3)"/><path d="'+edge+'" fill="url(#'+id+'-rim)" stroke="var(--med-body)"/>'+
+ '<circle cx="40" cy="40" r="29" fill="url(#'+id+'-inner)" stroke="var(--med-lit)" stroke-width="1.1"/>'+
+ '<circle cx="40" cy="40" r="25.6" stroke="var(--med-body)" opacity=".7" stroke-width=".92" stroke-dasharray="1 3"/>'+
+ '<g fill="url(#'+id+'-rim)" stroke="var(--med-lit)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+motif+'</g></g>'+
+ '<g fill="var(--med-body)" stroke="var(--med-body)" stroke-width=".66">'+leaves+'<g transform="translate(80 0) scale(-1 1)">'+leaves+'</g></g>'+
+ '<path class="rw-glint" fill="var(--med-lit)" d="M61 6q.4 7 7 8-6.6 1-7 8-.5-7-7-8 6.5-1 7-8ZM12 17q.4 4.5 5 5-4.6.4-5 5-.4-4.6-5-5 4.6-.5 5-5Z"/>'+
+ '<g fill="var(--med-body)"><circle cx="70" cy="26" r="1.65"/><circle cx="22" cy="7" r="1.2"/></g></svg>'
+}
+// The same calendar and day-selection actions drive the graph and the journal.
+function rangePicker(){
+ const m=state.period===1
+ const list=B('span:0','7 дней','',on(rolling&&!m))+B('period:0','Неделя','',on(!rolling&&!m))+B('period:1','Месяц','',on(m))
+ return '<div class="rw-period" role="group" aria-label="Период">'+list+'</div>'
+}
+function calendarCell(d,n,max){
+ const disabled=d>today||d<1
+ const attr=on(d===state.date)+' '+A(dayStamp(d)+', '+statAmount(n))+(disabled?' disabled':'')
+ const heat=n?10+Math.round(30*n/max):0
+ return B('date:'+d,'<span>'+dt(d)+'</span><b>'+(disabled?'':n>=1000?String(n):num(n))+'</b>','rw-date'+(n>=1000?' rw-big':'')+(d===today?' current':''),attr+' style="--rw-heat:'+heat+'%"')
+}
+function monthPlot(dates,values){
+ const high=Math.max(1,...values)
+ const labels=days.map(n=>'<span class="rw-weekday">'+n+'</span>').join('')
+ const body=dates.map((d,i)=>calendarCell(d,values[i],high)).join('')
+ return '<div class="cal rw-calendar">'+labels+'<span></span>'.repeat(dow(dates[0]))+body+'</div><small class="rw-calendar-key">Под датой · '+(state.metric===2?'страниц прочитано':state.metric===1?'аятов прочитано':'аятов выучено')+'</small>'
+}
+function dayPlot(dates,values){
+ const high=Math.max(1,...values)
+ const empty=!values.some(Boolean)
+ const hint=empty&&layout.details?'<small class="rw-plot-hint">'+I('date')+'Выбери день для записи</small>':''
+ const bars=plotStyle==='bars'
+ const points=chartPoint(values,700,0,100,high).filter((p,i)=>dates[i]<=today&&dates[i]>0)
+ let line=''
+ if(!bars&&points.length>1){
+  const path=smooth(points)
+  const fill=path+'V101H'+points[0][0]+'Z'
+  line='<svg viewBox="0 0 700 100" preserveAspectRatio="none" fill="none" class="rw-curve" aria-hidden="true">'+
+   '<defs><linearGradient id="rw-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".27"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>'+
+   '<path d="'+fill+'" fill="url(#rw-area)" class="rw-area"/><path class="rw-ink" pathLength="1" d="'+path+'" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+ }
+ const pointsHTML=dates.map((d,i)=>{
+  const n=values[i],disabled=d>today||d<1
+  const attr=on(d===state.date)+' '+A(dayStamp(d)+', '+statAmount(n))+(disabled?' disabled':'')
+  const labels='<span class="rw-x"><span>'+days[dow(d)]+'</span><b>'+dt(d)+'</b></span>'
+  const point=disabled?'':'<span class="rw-vol"><i></i><b>'+num(n)+'</b></span>'
+  return B('date:'+d,point+labels,'rw-point'+(d===today?' current':'')+(n?'':' rw-zero')+(n>=1000?' rw-big':''),attr+' style="--rw-h:'+(n*100/high).toFixed(3)+'%"')
+ }).join('')
+ return hint+'<div class="week rw-plot '+(bars?'rw-columns':'rw-line')+(empty?' rw-unfilled':'')+'">'+line+pointsHTML+'</div>'
+}
+function chart(){
+ const {a,b,dates,title}=interval(),m=state.metric,p=state.period
+ const h=daily(),values=dates.map(d=>d>today||d<1?0:h(d))
+ const sum=values.reduce((s,n)=>s+n,0),done=values.filter(Boolean).length
+ const chartType=p?'':ib('plot',plotStyle==='line'?'chart':'curve',plotStyle==='line'?'Показать столбцы':'Показать линию','rw-plot-kind')
+ const periodName=p?['Предыдущий месяц','Следующий месяц']:rolling?['Предыдущие 7 дней','Следующие 7 дней']:['Предыдущая неделя','Следующая неделя']
+ const back=ib('periodShift:-1','left',periodName[0],'rw-time',a<=1?'disabled':'')
+ const next=ib('periodShift:1','right',periodName[1],'rw-time',b>=today?'disabled':'')
+ const label='<div class="rw-chart-label"><strong>'+statAmount(sum)+'</strong><small>'+dayLabel(done)+(m===0?' заучивания':' чтения')+'</small></div>'
+ const heading='<div class="rw-scale">'+label+rangePicker()+'</div>'
+ const when='<div class="rw-when">'+back+'<b>'+title+'</b>'+next+'</div>'
+ const reset=state.date===today?'':B('thisDay',I('undo')+'Сегодня','rw-reset')
+ const body=p?monthPlot(dates,values):dayPlot(dates,values)
+ const selected=!layout.details?'<div class="rw-selection" aria-live="polite"><b>'+dayStamp(state.date)+' · '+statAmount(h(state.date))+'</b>'+reset+'</div>':''
+ return '<section class="paper rw-chart rw-'+metricTone[m]+'"><div class="rw-chart-head">'+statMenu()+chartType+'</div>'+heading+when+body+selected+'</section>'
+}
+function goalReport(){
+ const m=state.metric,h=daily(),readOnly=readerOnly()&&m!==2
+ const date=state.date,start=mStart(date)
+ const values=[h(date),range(Math.min(today,mStart(date,1)-1)-start+1).reduce((a,i)=>a+h(start+i),0)]
+ const controls=values.map((n,i)=>{
+  const goal=readOnly?0:plan.goal[m*2+i]
+  const title=i?month[at(date).getUTCMonth()]:pgDate(date)
+  const unit=goal?'из '+num(goal):m===2?'стр.':form(n)
+  const body=gaugeRing(m,n,goal,i?'date':'target')+'<span class="rw-kpi"><small>'+title+'</small><b>'+num(n)+' <em>'+unit+'</em></b></span>'
+  return readOnly?'<span class="rw-day-goal">'+body+'</span>':B('adjust:goals',body,'rw-day-goal',A(title+' · '+statAmount(n)+(goal?' из '+num(goal):'')+' · Изменить цель'))
+ }).join('')
+ const title=readOnly?'Прочитано аятов':['Цели по заучиванию','Цели по чтению','Цели по страницам'][m]
+ return '<section class="paper rw-goals rw-metrics"><div class="rw-head"><h3>'+title+'</h3>'+(readOnly?'':ib('adjust:goals','pen','Настроить цели','rw-small'))+'</div><div class="rw-dials">'+controls+'</div></section>'
+}
+function statistics(){
+ const hasMetrics=views().length>0
+ const history=hasMetrics&&layout.dayChart
+ const goals=hasMetrics&&layout.stats.includes('totals')
+ const details=hasMetrics&&layout.details
+ const lead=history?chart():hasMetrics&&(goals||details)?'<div class="paper rw-switch rw-'+metricTone[state.metric]+'">'+statMenu()+'</div>':''
+ const body=details?'<div class="rw-log">'+detail()+'</div>':''
+ const secondary=(goals?goalReport():'')+scoreBoard()
+ const {charts,map,both}=summaries()
+ const undated=[known,read].some(arr=>arr.includes(UNDATED))
+ const notice=undated?'<small class="historic">Старые отметки без даты входят в общий прогресс. Для графика и целей учитываются отметки с датой.</small>':''
+ const primary=lead+body
+ if(!primary&&!secondary&&!charts&&!map)return '<div class="paper empty">'+I('chart')+'<h3>Показатели скрыты</h3>'+B('custom','Выбрать показатели','solid')+'</div>'
+ const paired=primary&&secondary
+ const beside=paired&&history&&!both
+ const left=primary?'<div class="rw-panel">'+primary+'</div>':''
+ const right=secondary?'<div class="rw-panel">'+secondary+(beside?charts:'')+'</div>':''
+ return '<div class="rw-report'+(paired?' rw-paired':'')+'">'+left+right+(beside?'':charts)+map+'</div>'+notice
+}
+glyph.curve='<path d="M3 4v14a2 2 0 0 0 2 2h16M6 14l4-5 5 4 6-8"/>'
+function journalHeader(d,action){
+ const relative=d===today?'Сегодня':d===today-1?'Вчера':days[dow(d)]
+ const stamp=dayStamp(d)
+ const reset=d===today?'':ib('thisDay','undo','Вернуться к сегодняшнему дню','rw-small')
+ const title='<h3 aria-live="polite">'+relative+', '+stamp+'</h3>'
+ const plus=B(action,I('plus')+'Добавить','add-day',A('Добавить отметку за '+stamp))
+ return '<div class="rw-day-title"><div class="row">'+title+reset+'</div>'+plus+'</div>'
+}
+glyph.info='<circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.5v-.2"/>'
+function revealGraph(){
+ for(const el of page.querySelectorAll('.rw-ink')){
+  animate(el,[{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],610)
+ }
+ for(const el of page.querySelectorAll('.rw-area'))animate(el,[{opacity:0},{opacity:1}],540)
+ page.querySelectorAll('.rw-columns .rw-vol i').forEach((el,i)=>animate(el,[{transform:'scaleY(.06)'},{transform:'scaleY(1)'}],370,{delay:25*i,fill:'backwards'}))
+ page.querySelectorAll('.rw-line .rw-vol i').forEach((el,i)=>animate(el,[{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'scale(1)'}],260,{delay:38*i,fill:'backwards'}))
 }
 // Store reversible changes, never an entire second copy of the user's journal.
 let edits=[],inspectEdit=-1,restoredEdit=''
@@ -4962,6 +6185,7 @@ function nativeClient(params){
    setItem:(key,value,cb)=>invoke('saveStorageValue',{key,value},cb)
   },
   BackButton:{show:()=>show(true),hide:()=>show(false),onClick:fn=>{backHandler=fn},get isVisible(){return back}},
+  SettingsButton:{show:()=>send('setup_settings_button',{is_visible:true}),onClick:fn=>events.set('settingsButtonClicked',fn)},
   HapticFeedback:{notificationOccurred:type=>send('trigger_haptic_feedback',{type:'notification',notification_type:type})},
   onEvent:(key,fn)=>events.set(key,fn),
   ready(){
@@ -4989,6 +6213,7 @@ function nativeClient(params){
  function receiveEvent(name,data){
   if(name==='custom_method_invoked')pending.get(data?.req_id)?.(data)
   else if(name==='back_button_pressed'&&back)backHandler?.()
+  else if(name==='settings_button_pressed')events.get('settingsButtonClicked')?.()
   else if(name==='deactivated')api.isActive=false
   else if(name==='activated'){api.isActive=true;events.get('activated')?.()}
   else if(name==='theme_changed'){applyTheme(data?.theme_params?.bg_color);events.get('themeChanged')?.()}
@@ -5208,6 +6433,7 @@ function persist(){
  syncChrome()
  const theme=state.dark?'dark':'light'
  if(pref('mq.theme')!==theme&&lastAction==='theme')remember('mq.theme',theme)
+ if(lastAction==='plot'&&pref('mq.graph')!==plotStyle)remember('mq.graph',plotStyle)
  const cfgNext=cfg()
  for(const k of Object.keys(cfgNext))if(lastConfig[k]!==cfgNext[k])queue(k,cfgNext[k])
  lastConfig=cfgNext
@@ -5307,7 +6533,10 @@ async function refresh(){
    const el=$('.search input');el.focus({preventScroll:true});el.setSelectionRange(...pos)
   }
  }
- if(!wasLoaded)checkReminder()
+ if(!wasLoaded){
+  openFromTelegram()
+  checkReminder()
+ }
 }
 async function run(refreshNow=false){
  if(!connected)return
@@ -5592,14 +6821,43 @@ function calendarLanding(){
   $('#landing a').before(button)
  }catch{}
 }
+// The workarea is the only scroll container in a chapter. Keep keyboard
+// focus clear of the sticky controls, also when the date wraps or resizes.
+let chapterSource='',taskScroll=0
+function verseInset(tools){
+ const style=getComputedStyle(tools)
+ return style.position==='sticky'?Math.max(0,tools.offsetHeight+(parseFloat(style.top)||0)):0
+}
+function measureVerseTools(tools){
+ tools.style.setProperty('--mode-height',tools.querySelector('.mode').offsetHeight+'px')
+ const inset=verseInset(tools)
+ tools.parentElement.style.setProperty('--chapter-inset',inset+'px')
+ return inset
+}
+const verseResize=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)measureVerseTools(target)
+}):null
+function revealVerse(area,inset){
+ const current=page.querySelector('[data-k="pick:'+lo+'"]')
+ if(!current||!area.clientHeight)return
+ const el=current.getBoundingClientRect(),box=area.getBoundingClientRect()
+ if(el.bottom<=box.top+area.clientHeight-10)return
+ const space=Math.max(0,area.clientHeight-inset-el.height)
+ area.scrollTop+=el.top-box.top-inset-space*.38
+}
 function render(){
  if(!loaded)return
  const oldScreen=page.dataset.view
+ const oldPct=$('.rw-read-value .rw-rail i')?.style.width
  if(state.tab===1&&!views().includes(state.metric))state.metric=views()[0]??1
  const oldProgress=!busyClose&&!reduce()&&['mark','undo','pick','mode'].includes(lastAction.split(':')[0])?readProgress():null
- const area=$('.workarea'),oldY=area.scrollTop,oldGrid=$('.squares')?.scrollTop??lastGrid
+ const area=$('.workarea'),oldY=area.scrollTop
  const screen=pageId?'sura'+pageId:task?'task'+task.c.id+':'+task.from+':'+task.to+':'+task.grade:inPages()?'pages':'tab'+state.tab
  const refresh=page.dataset.view!==screen
+ const returnY=oldScreen?.startsWith('sura')&&screen===chapterSource?listTop:
+  oldScreen?.startsWith('task')&&lastAction==='closeTask'?taskScroll:0
+ const oldGridTop=!refresh&&pageId&&oldY>0?page.querySelector('.squares')?.offsetTop:null
+ verseResize?.disconnect()
  const oldTab=$('nav [aria-current]')?.getBoundingClientRect()
  const oldName=$('nav [aria-current]')?.textContent
  header()
@@ -5614,28 +6872,33 @@ function render(){
  if(sizeEdit)sizeUpdate()
  if(pageEdit)updateEdit()
  if(!busyClose&&task?.type==='quiz'&&(refresh||lastAction==='quizChange'||lastAction.startsWith('rate:')))showReview()
- else if(oldScreen&&refresh&&!busyClose)enterScreen()
+ else if(oldScreen&&refresh&&!busyClose){
+  if(returnY)animate(page,[{opacity:.7},{opacity:1}],175)
+  else enterScreen()
+ }
+ if(oldScreen&&!settingsGroup&&!busyClose&&(refresh||['metric','insMetric','period','span','periodShift','thisDay','plot'].includes(lastAction.split(':')[0])))revealGraph()
+ if(oldScreen&&!settingsGroup&&!busyClose&&!reduce())illuminate(refresh,oldPct)
  if(settingsGroup)drawPanel()
  if(!busyClose&&!refresh&&!settingsGroup)touchFeedback()
  if($('.feed')){
   $('.search input').value=query
   results()
  }
- if($('.squares')){
-  const sq=$('.squares')
-  sq.scrollTop=oldGrid
-  if(restoreDay){
-   const el=sq.querySelector('[data-k="pick:'+lo+'"]')
-   if(el)sq.scrollTop+=el.getBoundingClientRect().top-sq.getBoundingClientRect().top-sq.clientHeight*.35
-   restoreDay=false
-  }
-  sq.onscroll=()=>{lastGrid=sq.scrollTop}
- }
  if(oldProgress)animateProgress(oldProgress)
- if(!settingsGroup&&oldScreen!==screen&&oldScreen){
-  if(oldScreen==='tab0'&&pageId)listTop=oldY
-  area.scrollTop=screen==='tab0'&&oldScreen.startsWith('sura')?listTop:0
+ if(!settingsGroup&&refresh&&oldScreen){
+  if(pageId){chapterSource=oldScreen;listTop=oldY}
+  area.scrollTop=returnY
+ }else if(oldGridTop!=null){
+  area.scrollTop=oldY+page.querySelector('.squares').offsetTop-oldGridTop
  }else area.scrollTop=oldY
+ const tools=pageId&&page.querySelector('.rw-verse-tools')
+ if(tools){
+  const inset=measureVerseTools(tools)
+  verseResize?.observe(tools)
+  // An ordinary list entry should start at the title, even on a short phone.
+  // A bookmark or a journal entry points to a specific verse instead.
+  if(refresh&&!lastAction.startsWith('open:'))revealVerse(area,inset)
+ }
  syncChrome()
 }
 function act(key){
@@ -5657,10 +6920,14 @@ function act(key){
    return
   }
  }
+ if(rhythmAction(a,k))return true
  if(historicAction(a,k)||editionAction(a,k)||insightAction(a,k,l)||dateAction(a,k,l))return
  if(pgAction(a,k,l))return
  if(configAction(a,k,l))return
- if(a==='train')practiceTask(k)
+ if(a==='train'){
+  if(!task)taskScroll=$('.workarea').scrollTop
+  practiceTask(k)
+ }
  if(a==='rate'&&task)rate(v)
  if(a==='closeTask')task=null
  if(a==='clear'){message.innerHTML='';return}
@@ -5669,13 +6936,13 @@ function act(key){
  if(a==='theme')state.dark=!state.dark
  if(a==='tab'){
   task=null;settingsGroup=''
-  if(v===1&&state.tab!==1){state.date=state.tab===0?markDay:today;if(inPages())state.metric=2;else if(state.tab===0&&state.metric===2)state.metric=1}
+  if(v===1&&state.tab!==1){state.date=l&&+l>0&&+l<=today?+l:state.tab===0?markDay:today;if(inPages())state.metric=2;else if(state.tab===0&&state.metric===2)state.metric=1}
   if(v!==0||state.tab!==0)markDay=today
   state.tab=v;pageId=0
   undo=null;message.innerHTML=''
  }
  if(a==='metric')state.metric=v
- if(a==='period')state.period=v
+ if(a==='period'){rolling=false;state.period=v}
  if(a==='date')state.date=v
  if(a==='periodShift'){
   const d=state.date
@@ -5694,7 +6961,6 @@ function act(key){
   origin=state.tab
   state.tab=0;pageId=v;mode=phase=0
   lo=hi=+l||ids.findIndex(i=>study[i])+1||ids.findIndex(i=>!known[i])+1||1
-  restoreDay=true;lastGrid=0
   undo=null;message.innerHTML=''
  }
  if(a==='back'){
@@ -5746,6 +7012,57 @@ function recheck(){
  checkReminder()
  if(!running&&!settingsGroup&&Date.now()-lastCheck>1000)run(true)
 }
+// Launch hints never execute arbitrary UI actions. Consume one after the first
+// successful CloudStorage read, without persisting it or changing a profile.
+function openFromTelegram(){
+ const query=new URLSearchParams(location.search)
+ const id=tg.initDataUnsafe?.start_param||new URLSearchParams(tg.initData).get('start_param')||
+  query.get('tgWebAppStartParam')||(query.get('entry')==='today'?'today':'')
+ if(typeof id!=='string'||!id||id.length>32)return
+ const pages=/^read(?:_([1-9]\d{0,3})(?:_([1-9]\d{0,3}))?)?$/.exec(id)
+ if(pages||id==='resume'&&readerOnly()){
+  if(!book.enabled){
+   act('pgSuras')
+   flash('Учёт страниц выключен. Его можно включить в настройках.')
+   return
+  }
+  const start=pages?.[2]?Number(pages[2]):pgNext(),count=Number(pages?.[1]||1)
+  if(start+count-1>lastPage){
+   act('pgJump')
+   flash('Диапазон выходит за пределы книги. Проверь номера страниц.')
+   return
+  }
+  state.tab=0;book.view=true;pgStart=start;pgCount=count
+  render()
+  return
+ }
+ if(id==='today'){
+  if(layout.today)act('tab:3')
+  return
+ }
+ if(id==='stats'||id==='week'){
+  if(layout.analytics)act('tab:1')
+  else flash('Статистика скрыта. Её можно включить в настройках вида.')
+  return
+ }
+ if(id==='suras'){act('pgSuras');return}
+ if(id==='settings'){act('tab:2');return}
+ if(id==='goals'||id==='reminders'){act(id==='goals'?'adjust:goals':'adjust:reminders');return}
+ if(!['resume','quiz','quick'].includes(id))return
+ if(layout.today)act('tab:3')
+ if(id==='resume'){
+  if(total(0,N).some(Boolean))act('resume:'+cur.join(':'))
+  else act('pgSuras')
+ }else if(readerOnly()||!layout.today||!layout.home.includes(id)){
+  flash('Занятие скрыто в этом режиме. Открой «Вид приложения» в настройках.')
+ }else if(id==='quiz')act('train:quiz')
+ else if(sessions('quick').length)act('train:quick')
+ else flash('Для повторения сначала отметь выученные аяты.')
+}
+function telegramSettings(){
+ if(!loaded||blocked||settingsGroup||busyClose||task||pendingClear||sizeEdit||pageEdit||pgChoice||removal||datePopup)return
+ act('tab:2')
+}
 function goBack(){
  if(!loaded||busyClose)return
  if(datePopup){dismissDates();return}
@@ -5769,6 +7086,7 @@ function retryConnection(at,message){
  return retry
 }
 async function start(){
+ plotStyle=pref('mq.graph')==='bars'?'bars':'line'
  const params=new URLSearchParams(location.hash.slice(1))
  const inside=params.has('tgWebAppVersion')||params.has('tgWebAppData')||!!window.TelegramWebviewProxy||typeof window.external?.notify==='function'
  if(inside&&!window.Telegram?.WebApp&&document.readyState==='loading'){
@@ -5795,6 +7113,12 @@ async function start(){
  }
  writer=await claimWriter()
  try{tg.ready();tg.expand();tg.disableVerticalSwipes?.()}catch{}
+ try{
+  if(tg.isVersionAtLeast('6.10')&&tg.SettingsButton){
+   tg.SettingsButton.onClick(telegramSettings)
+   tg.SettingsButton.show()
+  }
+ }catch{}
  try{
   tg.BackButton.onClick(goBack)
   tg.onEvent('activated',recheck)
