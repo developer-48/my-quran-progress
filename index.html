@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="application-version" content="2026.12.29.1">
+  <meta name="application-version" content="2026.12.29.2">
   <meta name="theme-color" content="#104e47">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -6214,8 +6214,8 @@ function nativeClient(params){
   if(name==='custom_method_invoked')pending.get(data?.req_id)?.(data)
   else if(name==='back_button_pressed'&&back)backHandler?.()
   else if(name==='settings_button_pressed')events.get('settingsButtonClicked')?.()
-  else if(name==='deactivated')api.isActive=false
-  else if(name==='activated'){api.isActive=true;events.get('activated')?.()}
+  else if(name==='deactivated'||name==='visibility_changed'&&data?.is_visible===false)api.isActive=false
+  else if(name==='activated'||name==='visibility_changed'&&data?.is_visible===true){api.isActive=true;events.get('activated')?.()}
   else if(name==='theme_changed'){applyTheme(data?.theme_params?.bg_color);events.get('themeChanged')?.()}
   else if(name==='safe_area_changed'||name==='content_safe_area_changed'){
    const prefix=name==='safe_area_changed'?'safe':'content-safe'
@@ -6229,6 +6229,19 @@ function nativeClient(params){
  window.Telegram.WebView={receiveEvent}
  window.TelegramGameProxy={receiveEvent}
  window.TelegramGameProxy_receiveEvent=receiveEvent
+ // If the deferred SDK arrives after the native client has been selected,
+ // keep its pending request IDs and forward events through the new WebView.
+ // Never start a second reader or writer when the SDK finishes loading.
+ let attached
+ function followSdk(){
+  const view=window.Telegram?.WebView
+  if(tg!==api||!view?.onEvent||view===attached||view.receiveEvent===receiveEvent)return
+  attached=view
+  for(const name of ['custom_method_invoked','back_button_pressed','settings_button_pressed','deactivated','activated','visibility_changed','theme_changed','safe_area_changed','content_safe_area_changed'])view.onEvent(name,receiveEvent)
+  if(loaded){api.backgroundColor=api.headerColor=null;syncChrome()}
+ }
+ document.querySelector('script[src^="https://telegram.org/js/telegram-web-app.js"]')?.addEventListener('load',followSdk,{once:true})
+ document.addEventListener('DOMContentLoaded',followSdk,{once:true})
  return api
 }
 // The original mq1_ contract is still the source of truth for the three flags.
@@ -7089,14 +7102,25 @@ async function start(){
  plotStyle=pref('mq.graph')==='bars'?'bars':'line'
  const params=new URLSearchParams(location.hash.slice(1))
  const inside=params.has('tgWebAppVersion')||params.has('tgWebAppData')||!!window.TelegramWebviewProxy||typeof window.external?.notify==='function'
+ let direct,signalled=false
  if(inside&&!window.Telegram?.WebApp&&document.readyState==='loading'){
+  // The loading screen is already rendered. A slow deferred SDK must not
+  // keep native Telegram's launch overlay up or block access to CloudStorage.
+  direct=nativeClient(params)
+  if(direct)try{direct.ready();signalled=true}catch{}
   const wait=setTimeout(()=>retryConnection($('#boot'),'Telegram долго отвечает. Можно повторить загрузку.'),9000)
-  await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
+  await new Promise(resolve=>{
+   let timer
+   const finish=()=>{clearTimeout(timer);document.removeEventListener('DOMContentLoaded',finish);resolve()}
+   document.addEventListener('DOMContentLoaded',finish,{once:true})
+   if(direct)timer=setTimeout(finish,1200)
+  })
   clearTimeout(wait)
   $('#boot button')?.remove()
   $('#boot span').textContent='Загружаю отметки…'
  }
- tg=window.Telegram?.WebApp||nativeClient(params)
+ tg=window.Telegram?.WebApp||direct||nativeClient(params)
+ if(!signalled&&tg?.initData)try{tg.ready()}catch{}
  connected=!!(tg?.initData&&tg.CloudStorage&&tg.isVersionAtLeast?.('6.9'))
  const savedTheme=pref('mq.theme')
  state.dark=(['dark','light'].includes(savedTheme)?savedTheme:tg?.colorScheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'
@@ -7111,8 +7135,8 @@ async function start(){
   }else if(!tg?.initData)calendarLanding()
   return
  }
+ try{tg.expand();tg.disableVerticalSwipes?.()}catch{}
  writer=await claimWriter()
- try{tg.ready();tg.expand();tg.disableVerticalSwipes?.()}catch{}
  try{
   if(tg.isVersionAtLeast('6.10')&&tg.SettingsButton){
    tg.SettingsButton.onClick(telegramSettings)
