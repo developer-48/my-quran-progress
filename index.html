@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="application-version" content="2026.12.28.1">
+  <meta name="application-version" content="2026.12.28.2">
   <meta name="theme-color" content="#104e47">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Мой Коран · Занятия</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23104e47'/%3E%3Cpath d='M32 6L40 14H50V24L58 32L50 40V50H40L32 58L24 50H14V40L6 32L14 24V14H24Z M22 31L29 38L42 25' fill='none' stroke='%23f8dfab' stroke-width='3'/%3E%3C/svg%3E">
-  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
 </head>
 <body>
 <noscript>Для работы трекера включи JavaScript и открой приложение в Telegram.</noscript>
@@ -2042,6 +2042,7 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
  & #backup-text{resize:vertical;font:400 14px/1.5 monospace;padding:10px;color:var(--txt);border:1px solid var(--edge);background:var(--ground);border-radius:12px;width:100%;overflow-wrap:anywhere;word-break:break-all}
  & .transfer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  & .transfer .setting-option{font-size:12px;justify-content:center;text-align:center;padding:10px 6px}
+ & .version-note{display:block;text-align:center;padding:6px 0 2px;color:var(--ink2);font-size:11px}
  & .historic{display:block;line-height:1.55;padding:0 3px}
  & #boot,& #landing{max-width:410px;display:grid;gap:18px;text-align:center;justify-items:center;align-content:center;height:100%;margin:auto;padding:20px;overflow:auto}
  & #boot b,& #landing h1{font-size:27px;font-weight:800;letter-spacing:-.7px}
@@ -2061,7 +2062,7 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
  & .app .summary-line{bottom:0;box-shadow:0 6px var(--page);padding-block:0}
  & .app .datemenu{max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain}
  & #calendar-link{display:block;color:var(--sea);font-weight:750;margin:8px 0}
- & #landing .download{display:block;min-height:44px;background:var(--sea);color:var(--page);padding:10px 24px;border-radius:14px}
+ & #boot .download,& #landing .download{display:block;min-height:44px;background:var(--sea);color:var(--page);padding:10px 24px;border-radius:14px}
  @container mq (max-width:610px){
    & .app .tools{padding-block:10px 11px;gap:10px}
    & .app .tools .apart{flex-wrap:nowrap;gap:7px}
@@ -4915,10 +4916,99 @@ async function writeDocument(key,raw){
  await cloud('setItem',key,head)
  docHeads.set(key,head)
 }
+// The regular client is Telegram's SDK. When telegram.org is unreachable,
+// native clients still expose the very same Telegram web events. Only use
+// this path in a top-level webview with launch data and a native transport.
+// No local progress store and no third-party frame or network destination.
+function nativeClient(params){
+ if(window.self!==window.top||!params.get('tgWebAppData')||window.Telegram?.WebApp)return null
+ const proxy=window.TelegramWebviewProxy
+ const post=typeof proxy?.postEvent==='function'?(name,data)=>proxy.postEvent(name,JSON.stringify(data)):
+  typeof window.external?.notify==='function'?(name,data)=>window.external.notify(JSON.stringify({eventType:name,eventData:data})):null
+ if(!post)return null
+ const version=params.get('tgWebAppVersion')||''
+ if(!/^\d{1,3}\.\d{1,3}(?:\.\d+)?$/.test(version))return null
+ const [major,minor]=version.split('.').map(Number)
+ function supports(v){
+  const [a,b]=v.split('.').map(Number)
+  return major>a||major===a&&minor>=b
+ }
+ if(!supports('6.9'))return null
+ const pending=new Map(),events=new Map()
+ const send=(name,data='')=>post('web_app_'+name,data)
+ function invoke(method,params,cb){
+  const req_id=freshWriter()
+  const clear=()=>{clearTimeout(timer);pending.delete(req_id)}
+  const timer=setTimeout(()=>{clear();cb('timeout')},12500)
+  pending.set(req_id,reply=>{clear();cb(reply.error,reply.result)})
+  try{send('invoke_custom_method',{method,params,req_id})}catch{clear();cb('unavailable')}
+ }
+ let back=false,backHandler,uid
+ const initData=params.get('tgWebAppData')
+ try{
+  const id=JSON.parse(new URLSearchParams(initData).get('user')).id
+  if(Number.isSafeInteger(id)&&id>0)uid=id
+ }catch{}
+ function show(value){
+  if(back===value)return
+  send('setup_back_button',{is_visible:value})
+  back=value
+ }
+ const api={
+  initData,initDataUnsafe:{user:{id:uid}},version,isVersionAtLeast:supports,isActive:true,
+  CloudStorage:{
+   getKeys:cb=>invoke('getStorageKeys',{},cb),
+   getItems:(keys,cb)=>invoke('getStorageValues',{keys},cb),
+   setItem:(key,value,cb)=>invoke('saveStorageValue',{key,value},cb)
+  },
+  BackButton:{show:()=>show(true),hide:()=>show(false),onClick:fn=>{backHandler=fn},get isVisible(){return back}},
+  HapticFeedback:{notificationOccurred:type=>send('trigger_haptic_feedback',{type:'notification',notification_type:type})},
+  onEvent:(key,fn)=>events.set(key,fn),
+  ready(){
+   send('ready')
+   if(supports('8.0')){send('request_safe_area');send('request_content_safe_area')}
+  },
+  expand:()=>send('expand'),
+  disableVerticalSwipes:()=>{if(supports('7.7'))send('setup_swipe_behavior',{allow_vertical_swipe:false})},
+  enableClosingConfirmation:()=>send('setup_closing_behavior',{need_confirmation:true}),
+  disableClosingConfirmation:()=>send('setup_closing_behavior',{need_confirmation:false}),
+  setBackgroundColor(color){send('set_background_color',{color});api.backgroundColor=color},
+  setHeaderColor(color){send('set_header_color',{color});api.headerColor=color},
+  openLink(url){
+   const u=new URL(url)
+   if(u.origin!==location.origin||u.protocol!=='https:'||u.pathname!==location.pathname||u.search!=='?calendar=v2'||!u.hash.startsWith('#calendar='))throw Error('schedule')
+   send('open_link',{url:u.href})
+  }
+ }
+ function applyTheme(bg){
+  if(!/^#[\da-f]{6}$/i.test(bg))return
+  const [r,g,b]=bg.slice(1).match(/../g).map(v=>parseInt(v,16))
+  api.colorScheme=.299*r+.587*g+.114*b<128?'dark':'light'
+ }
+ try{applyTheme(JSON.parse(params.get('tgWebAppThemeParams')).bg_color)}catch{}
+ function receiveEvent(name,data){
+  if(name==='custom_method_invoked')pending.get(data?.req_id)?.(data)
+  else if(name==='back_button_pressed'&&back)backHandler?.()
+  else if(name==='deactivated')api.isActive=false
+  else if(name==='activated'){api.isActive=true;events.get('activated')?.()}
+  else if(name==='theme_changed'){applyTheme(data?.theme_params?.bg_color);events.get('themeChanged')?.()}
+  else if(name==='safe_area_changed'||name==='content_safe_area_changed'){
+   const prefix=name==='safe_area_changed'?'safe':'content-safe'
+   for(const side of ['top','bottom','left','right']){
+    const v=data?.[side]
+    if(Number.isFinite(v)&&v>=0&&v<500)document.documentElement.style.setProperty('--tg-'+prefix+'-area-inset-'+side,v+'px')
+   }
+  }
+ }
+ window.Telegram??={}
+ window.Telegram.WebView={receiveEvent}
+ window.TelegramGameProxy={receiveEvent}
+ window.TelegramGameProxy_receiveEvent=receiveEvent
+ return api
+}
 // The original mq1_ contract is still the source of truth for the three flags.
 // A different writer namespace leaves every pre-update record untouched.
-const tg=window.Telegram?.WebApp
-const connected=!!(tg?.initData&&tg.CloudStorage&&tg.isVersionAtLeast?.('6.9'))
+let tg,connected=false
 const N=6236,size=256,keyPattern=/^mq1_([a-f0-9]{16})_([0-9]{1,2})$/
 const datePattern=/^mqd2_([a-f0-9]{16})_([0-9]{1,2})$/
 const reviewPattern=/^mqr2_([a-f0-9]{16})_([0-9]{1,2})$/
@@ -5312,7 +5402,7 @@ function summaryOf(a){
 }
 function storagePanel(){
  if(copyPending)return '<h3>Восстановить отметки?</h3><div class="pad"><b>Сейчас</b><span>'+summaryOf(allFlags())+'</span></div><div class="pad"><b>В копии</b><span>'+summaryOf(copyPending.a)+'</span></div><p class="article">'+(copyPending.tracker?'Восстановятся отметки, даты, повторения, страницы, режимы и цели. Настройки напоминаний останутся прежними.':'Копия заменит отметки в этом аккаунте. Журнал страниц и режимы сохранятся. Для старых копий сохранятся даты совпадающих отметок.')+'</p>'+B('backup:cancel','Отмена','setting-option')+B('backup:apply',copyPending.tracker?'Восстановить копию':'Заменить отметки','solid')
- return '<div class="pad"><h3>Telegram</h3><p class="article">'+summaryOf(allFlags())+'</p><small>Открой этого же бота на другом устройстве в том же аккаунте. Чтобы обновить данные, нажми на строку синхронизации под экраном.</small></div><div class="line"></div><div class="pad"><h3>Резервная копия</h3>'+B('backup:file','Сохранить полную копию'+I('storage'),'setting-option')+B('backup:json','Скопировать JSON'+I('storage'),'setting-option')+B('backup:load','Загрузить из файла'+I('right'),'setting-option')+'<input id="loadfile" type="file" accept=".json,.txt,application/json,text/plain" hidden><small>Код MQ1 содержит только отметки. Файл JSON также сохраняет даты, повторения, журнал страниц, режимы и цели. Храни копии в надёжном месте.</small></div><div class="pad"><textarea aria-label="Код резервной копии" id="backup-text" maxlength="12582912" placeholder="MQ1-… или JSON" autocapitalize="off" spellcheck="false" rows="2"></textarea><div class="transfer">'+B('backup:copy','Скопировать код','setting-option')+B('backup:check','Проверить код','setting-option')+'</div><small role="status" id="copy-msg"></small></div>'+(rollback?B('backup:rollback','Отменить восстановление'+I('undo'),'setting-option'):'')
+ return '<div class="pad"><h3>Telegram</h3><p class="article">'+summaryOf(allFlags())+'</p><small>Открой этого же бота на другом устройстве в том же аккаунте. Чтобы обновить данные, нажми на строку синхронизации под экраном.</small></div><div class="line"></div><div class="pad"><h3>Резервная копия</h3>'+B('backup:file','Сохранить полную копию'+I('storage'),'setting-option')+B('backup:json','Скопировать JSON'+I('storage'),'setting-option')+B('backup:load','Загрузить из файла'+I('right'),'setting-option')+'<input id="loadfile" type="file" accept=".json,.txt,application/json,text/plain" hidden><small>Код MQ1 содержит только отметки. Файл JSON также сохраняет даты, повторения, журнал страниц, режимы и цели. Храни копии в надёжном месте.</small></div><div class="pad"><textarea aria-label="Код резервной копии" id="backup-text" maxlength="12582912" placeholder="MQ1-… или JSON" autocapitalize="off" spellcheck="false" rows="2"></textarea><div class="transfer">'+B('backup:copy','Скопировать код','setting-option')+B('backup:check','Проверить код','setting-option')+'</div><small role="status" id="copy-msg"></small><small class="version-note">Версия '+document.querySelector('meta[name="application-version"]').content+'</small></div>'+(rollback?B('backup:rollback','Отменить восстановление'+I('undo'),'setting-option'):'')
 }
 async function offerFile(name,body,type,area){
  const file=new File([body],name,{type})
@@ -5669,13 +5759,38 @@ function goBack(){
  else if(task)act('closeTask')
  syncChrome()
 }
+function retryConnection(at,message){
+ const retry=document.createElement('button')
+ retry.type='button';retry.className='download'
+ retry.textContent='Загрузить ещё раз'
+ retry.onclick=()=>{if(!connected&&!loaded)location.reload()}
+ at.querySelector('span,p').textContent=message
+ at.append(retry)
+ return retry
+}
 async function start(){
+ const params=new URLSearchParams(location.hash.slice(1))
+ const inside=params.has('tgWebAppVersion')||params.has('tgWebAppData')||!!window.TelegramWebviewProxy||typeof window.external?.notify==='function'
+ if(inside&&!window.Telegram?.WebApp&&document.readyState==='loading'){
+  const wait=setTimeout(()=>retryConnection($('#boot'),'Telegram долго отвечает. Можно повторить загрузку.'),9000)
+  await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
+  clearTimeout(wait)
+  $('#boot button')?.remove()
+  $('#boot span').textContent='Загружаю отметки…'
+ }
+ tg=window.Telegram?.WebApp||nativeClient(params)
+ connected=!!(tg?.initData&&tg.CloudStorage&&tg.isVersionAtLeast?.('6.9'))
  const savedTheme=pref('mq.theme')
  state.dark=(['dark','light'].includes(savedTheme)?savedTheme:tg?.colorScheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'
  document.documentElement.style.colorScheme=app.style.colorScheme=state.dark?'dark':'light'
  if(!connected){
   $('#boot').hidden=true;$('#landing').hidden=false;$('#brandpic').innerHTML=logo
-  if(!tg?.initData)calendarLanding()
+  if(inside&&!location.hash.startsWith('#calendar=')){
+   $('#landing a').hidden=true
+   const old=tg?.initData&&!tg.isVersionAtLeast?.('6.9')
+   $('#landing small').textContent=old?'Обнови Telegram и открой приложение снова.':'Отметки не менялись. Проверь подключение к интернету и попробуй снова.'
+   retryConnection($('#landing'),old?'Эта версия Telegram не поддерживает хранение отметок.':'Не удалось подключиться к Telegram.')
+  }else if(!tg?.initData)calendarLanding()
   return
  }
  writer=await claimWriter()
