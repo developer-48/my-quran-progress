@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="application-version" content="2026.12.31.1">
+  <meta name="application-version" content="2026.12.31.2">
   <meta name="theme-color" content="#104e47">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -2948,7 +2948,9 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
  & .rd-bism{text-align:center;font:400 clamp(24px,7.6cqw,33px)/1.78 QMHafs;letter-spacing:normal;color:var(--rd-text);padding:0 0 4px;overflow-wrap:normal}
  & .rd-script,& .rd-flow{font-family:QMHafs;font-style:normal;font-weight:400;font-variant:normal;letter-spacing:normal;font-synthesis:none;word-break:normal;overflow-wrap:normal;hyphens:none;text-transform:none;text-indent:0}
  & .rd-flow{font-size:var(--rd-size);line-height:var(--rd-space);text-align:justify;text-align-last:center;unicode-bidi:isolate;color:var(--rd-text);padding-block:2px 0}
- & .rd-flow .rd-script{display:inline}
+ /* The entire page flow is already RTL. Isolating each verse with nested
+    color runs can keep its numbered seal past the left edge in WebKit. */
+ & .rd-flow .rd-script{display:inline;unicode-bidi:normal}
  & .rd-token{--shade:transparent;border-radius:.32em;transition:background .16s,box-shadow .16s;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:var(--shade);box-shadow:0 0 0 1.5px var(--shade)}
  & .rd-token[data-picked=true]{--shade:var(--rd-lights)}
  & .rd-glue{white-space:nowrap;unicode-bidi:normal}
@@ -3234,14 +3236,26 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
   & .app .rd-arrow:enabled:last-child:hover .q-ic{transform:translateX(2px)}
  }
 }
-#qmRingStudy [data-ink]::highlight(qm-ink-1){color:var(--rd-ink1)}
-#qmRingStudy [data-ink]::highlight(qm-ink-2){color:var(--rd-ink2)}
-#qmRingStudy [data-ink]::highlight(qm-ink-3){color:var(--rd-ink3)}
-#qmRingStudy [data-ink]::highlight(qm-ink-4){color:var(--rd-ink4)}
-#qmRingStudy [data-ink]::highlight(qm-ink-5){color:var(--rd-ink5)}
-#qmRingStudy [data-ink]::highlight(qm-ink-6){color:var(--rd-ink6)}
-#qmRingStudy [data-ink]::highlight(qm-ink-7){color:var(--rd-ink7)}
-#qmRingStudy [data-ink]::highlight(qm-ink-8){color:var(--rd-ink8)}
+/* Paint only. No inline blocks, direction overrides, or extra characters
+   between connected Arabic letters. The key stays colored in plain mode. */
+#qmRingStudy [data-ink] :is([data-tone],[data-sign]){
+ display:inline;unicode-bidi:normal;-webkit-text-fill-color:currentColor
+}
+#qmRingStudy :is([data-tone="1"],[data-sign="1"]){--rd-tone:var(--rd-ink1)}
+#qmRingStudy :is([data-tone="2"],[data-sign="2"]){--rd-tone:var(--rd-ink2)}
+#qmRingStudy :is([data-tone="3"],[data-sign="3"]){--rd-tone:var(--rd-ink3)}
+#qmRingStudy :is([data-tone="4"],[data-sign="4"]){--rd-tone:var(--rd-ink4)}
+#qmRingStudy :is([data-tone="5"],[data-sign="5"]){--rd-tone:var(--rd-ink5)}
+#qmRingStudy :is([data-tone="6"],[data-sign="6"]){--rd-tone:var(--rd-ink6)}
+#qmRingStudy :is([data-tone="7"],[data-sign="7"]){--rd-tone:var(--rd-ink7)}
+#qmRingStudy :is([data-tone="8"],[data-sign="8"]){--rd-tone:var(--rd-ink8)}
+#qmRingStudy.rd-colors [data-ink] [data-tone],
+#qmRingStudy [data-example] [data-tone]{color:var(--rd-tone)}
+#qmRingStudy.rd-colors [data-ink] [data-sign],
+#qmRingStudy [data-example] [data-sign]{
+ background:radial-gradient(ellipse 75% 34% at 50% var(--rd-mark-y,31%),color-mix(in srgb,var(--rd-tone) 35%,transparent) 25%,transparent)
+}
+#qmRingStudy [data-sign].rd-below{--rd-mark-y:74%}
 /* Keep the same reading size, give the whole sheet the available width. */
 #qmRingStudy{
  --ra-row:44px;
@@ -7899,7 +7913,6 @@ function loadEdition(){
 const editionReady=loadEdition()
 // Optional reading view. All positions are zero-based offsets into the verified edition.
 const rdTop=$('#rd-top'),rdDock=$('#rd-dock'),rdArea=$('.workarea'),rdModal=$('#rd-modal'),rdDialog=$('#rd-dialog')
-const rdSupports=!!(globalThis.CSS?.highlights&&globalThis.Highlight)
 const rdDefaults=()=>({spread:true,active:false,pos:0,mode:1,whole:true,white:true,colors:true,size:26,spacious:false,hints:true,link:true,aid:{memory:true,hard:true,pins:true,focus:true},pins:[],hard:[]})
 const rd=rdDefaults()
 let rdPanel='',rdOpener='',rdReturn=0,rdBackKey='',rdDay=0,rdKey='',rdDirection=0,rdTransition=0,rdLastPos=-1
@@ -8001,27 +8014,43 @@ function rdExit(){
  if(btn)btn.focus({preventScroll:true})
 }
 function rdCleanColors(){
- if(rdSupports)for(let k=1;k<=8;k++)CSS.highlights.delete('qm-ink-'+k)
+ rdRoot.classList.remove('rd-colors')
 }
 function rdPaint(){
- rdCleanColors()
- if(!rdSupports||!rd.colors&&rdPanel!=='legend')return
- const highlights=Array.from({length:9},()=>new Highlight())
- for(const span of app.querySelectorAll('[data-ink]')){
-  const i=+span.dataset.ink,t=span.firstChild,start=Number(span.dataset.at||0),example=Number(span.dataset.example||0)
-  if(!rd.colors&&!example)continue
-  if(!t||t.nodeType!==3||!rdInk[i]||!rdText[i].startsWith(t.textContent,start))continue
-  const colors=rdInk[i].subarray(start,start+t.length)
-  for(let j=0;j<t.length;){
-   const tone=colors[j],a=j++
-   while(j<t.length&&colors[j]===tone)j++
-   if(!tone||example&&tone!==example)continue
-   const r=new Range()
-   r.setStart(t,a);r.setEnd(t,j)
-   highlights[tone].add(r)
+ rdRoot.classList.toggle('rd-colors',rd.colors)
+}
+// Some WebViews expose CSS.highlights without painting the Arabic ranges.
+// Use ordinary inline text paint. Keep the same runs with colors on and off.
+// Index the original edition, even in a partial hint or a repeated word.
+function rdRunText(i,raw,start=0,example=0){
+ const ink=rdInk[i]
+ if(!ink||!rdText[i].startsWith(raw,start))return raw
+ function runs(j,end){
+  let html=''
+  while(j<end){
+   const tone=ink[start+j],a=j++
+   while(j<end&&ink[start+j]===tone)j++
+   const text=raw.slice(a,j)
+   html+=tone&&(!example||example===tone)?'<span data-tone="'+tone+'">'+text+'</span>':text
+  }
+  return html
+ }
+ // Attached marks can share a glyph with their base, even across a color
+ // boundary. Show their own rule on the background without recoloring the base.
+ let out='',from=0
+ for(const {index,0:unit} of raw.matchAll(/\P{M}\p{M}+/gu)){
+  const end=index+unit.length,letter=ink[start+index]
+  for(let j=index+1;j<end;j++){
+   const sign=ink[start+j]
+   if(!sign||sign===letter||example&&sign!==example)continue
+   // The edition uses open kasratan and small low meem below the baseline.
+   const below=/[\u08f2\u06ed]/u.test(raw[j])
+   out+=runs(from,index)+'<span data-sign="'+sign+'"'+(below?' class="rd-below"':'')+'>'+runs(index,end)+'</span>'
+   from=end
+   break
   }
  }
- for(let k=1;k<=8;k++)CSS.highlights.set('qm-ink-'+k,highlights[k])
+ return out+runs(from,raw.length)
 }
 const rdSealSvg='<svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor"><path d="M0-19 4-16 9.5-16.5 12-12 16.5-9.5 16-4 19 0 16 4 16.5 9.5 12 12 9.5 16.5 4 16 0 19-4 16-9.5 16.5-12 12-16.5 9.5-16 4-19 0-16-4-16.5-9.5-12-12-9.5-16.5-4-16Z" stroke-width="1.25"/><circle r="13.8" stroke-width="1.05"/><circle r="16.5" stroke-dasharray=".65 8" stroke-width="1.6" stroke-linecap="round"/></svg>'
 function rdSeal(i,interactive=true){
@@ -8040,7 +8069,7 @@ function rdIntro(c){
  const band='<div class="rd-band">'+rdRosette()+rdFiligree+'<span class="rd-sura" lang="ar" dir="rtl">'+rdLayout.names[c.id-1]+'</span>'+rdFiligree+rdRosette()+'</div>'
  const intro=rdLayout.intro.values[rdLayout.intro.index[c.id-1]]
  const ink=intro===rdText[0]?' data-ink="0"':''
- return band+(intro?'<div class="rd-bism" dir="rtl" lang="ar" data-chapter="'+c.id+'"><span'+ink+'>'+intro+'</span></div>':'')
+ return band+(intro?'<div class="rd-bism" dir="rtl" lang="ar" data-chapter="'+c.id+'"><span'+ink+'>'+(ink?rdRunText(0,intro):intro)+'</span></div>':'')
 }
 function rdScript(i,limit=0){
  const raw=rdText[i]
@@ -8050,7 +8079,7 @@ function rdScript(i,limit=0){
   const next=rdUnits(i).filter(x=>x.word)[limit]
   if(next)out=raw.slice(0,next.at).trimEnd()
  }
- return '<span lang="ar" dir="rtl" class="rd-script" data-ink="'+i+'">'+out+'</span>'
+ return '<span lang="ar" dir="rtl" class="rd-script" data-ink="'+i+'">'+rdRunText(i,out)+'</span>'
 }
 function rdFragment(a,b){
  let body='',open=false
@@ -8094,7 +8123,7 @@ function rdRibbon(){
  const immersive=rd.aid.focus?ib('rdFocus','rdExpand','Погружение · скрыть панели','rd-expand'):''
  const kit=rdHasKit()?B('rdMenu:kit',I('rdGrid')+'<span>Ещё</span>','rd-kit',A('Инструменты чтения')+' aria-haspopup="dialog"'):''
  const segmented=rsModes()
- const toggle=rdSupports?B('rdColors',rdPalette()+'<span>Таджвид</span>','rd-color',A('Таджвид')+' '+on(rd.colors)):B('rdMenu:legend',rdPalette()+'<span>Правила</span>','rd-color',A('Правила таджвида'))
+ const toggle=B('rdColors',rdPalette()+'<span>Таджвид</span>','rd-color',A('Таджвид')+' '+on(rd.colors))
  return '<div class="rd-inner"><div class="rd-head">'+back+title+prefs+immersive+'</div><div class="rd-tools">'+segmented+toggle+kit+'</div></div>'
 }
 function rdControls(){
@@ -8226,7 +8255,18 @@ function rdAlignControls(){
 }
 // Keep a real text position at a fixed height through wrapping and font changes.
 // The probe never splits or rewrites any of the displayed Arabic text nodes.
-function rdLineY(node,index,view){
+function rdLineMap(span){
+ const nodes=[],ends=[]
+ let length=0
+ const walker=document.createTreeWalker(span,NodeFilter.SHOW_TEXT)
+ for(let t=walker.nextNode();t;t=walker.nextNode()){
+  if(!t.length)continue
+  nodes.push(t);length+=t.length;ends.push(length)
+ }
+ return {nodes,ends,length}
+}
+function rdLineY(map,offset,view){
+ const run=rdIndex(map.ends,offset),node=map.nodes[run],index=offset-(map.ends[run-1]||0)
  const line=new Range()
  line.setStart(node,index);line.setEnd(node,index+1)
  return line.getBoundingClientRect().top-view.getBoundingClientRect().top
@@ -8235,20 +8275,23 @@ function rdLineAnchor(view=rsArea()){
  if(!rd.active||view.scrollTop<3||rdGhost)return
  const above=view.getBoundingClientRect().top+25
  const span=[...view.querySelectorAll('.rd-script')].find(el=>el.getBoundingClientRect().bottom>=above)
- const node=span?.firstChild
- if(!node||node.nodeType!==3||!node.length)return
- let lo=0,hi=node.length-1
+ if(!span)return
+ const map=rdLineMap(span)
+ if(!map.length)return
+ let lo=0,hi=map.length-1
  while(lo<hi){
   const mid=(lo+hi)>>1
-  if(rdLineY(node,mid,view)<10)lo=mid+1
+  if(rdLineY(map,mid,view)<10)lo=mid+1
   else hi=mid
  }
- return {i:span.dataset.ink,at:lo,y:rdLineY(node,lo,view)}
+ return {i:span.dataset.ink,at:lo,y:rdLineY(map,lo,view)}
 }
 function rdRestoreLine(saved,view=rsArea()){
  if(!saved)return
- const node=view.querySelector('.rd-script[data-ink="'+saved.i+'"]')?.firstChild
- if(node?.nodeType===3&&node.length>saved.at)view.scrollTop+=rdLineY(node,saved.at,view)-saved.y
+ const span=view.querySelector('.rd-script[data-ink="'+saved.i+'"]')
+ if(!span)return
+ const map=rdLineMap(span)
+ if(map.length>saved.at)view.scrollTop+=rdLineY(map,saved.at,view)-saved.y
 }
 function rdWatchViewport(){
  rdArea.addEventListener('scroll',rsOnScroll,{passive:true,capture:true})
@@ -8425,7 +8468,7 @@ function rdPrefs(){
  const size='<div class="rd-option rd-size"><span class="rd-option-body"><b>Размер текста</b><small>Uthmanic Hafs</small></span><div class="rd-stepper">'+ib('rdSize:-2','minus','Уменьшить шрифт','rd-box',rd.size<=22?'disabled':'')+'<b aria-live="polite">'+rd.size+'</b>'+ib('rdSize:2','plus','Увеличить шрифт','rd-box',rd.size>=44?'disabled':'')+'</div></div>'
  const mode='<div class="rd-open-mode"><b>Открывать</b>'+rsModes()+'</div>'
  const controls=rdOpt('white','rdPaper','Всегда белый лист','Даже в тёмной теме',rd.white)+rdOpt('spacious','rdLine','Широкий интервал','Больше места между строками',rd.spacious)
- const palette=rdSupports?rdOpt('colors','rdSwatch','Таджвид','Цветовая разметка правил',rd.colors)+rdTile('legend','Значение цветов') : rdTile('legend','Правила таджвида','rdSwatch')
+ const palette=rdOpt('colors','rdSwatch','Таджвид','Цветовая разметка правил',rd.colors)+rdTile('legend','Значение цветов')
  return sample+'<div class="rd-pref-set">'+size+rdTile('features','Инструменты чтения','rdGrid')+controls+palette+'</div><div class="rd-pref-set">'+mode+rdOpt('hints','rdLight','Подсказки','В самопроверке и повторении',rd.hints)+'</div>'+rdTile('sources','Текст и источники','rdInfo')
 }
 function rdLegend(){
@@ -8441,15 +8484,16 @@ function rdLegend(){
  }
  function row(cls,example=false){
   const ex=examples.get(cls)
-  const word=example&&ex?'<span class="rd-rule-word" lang="ar" dir="rtl" data-example="'+cls+'" data-ink="'+idx+'" data-at="'+ex.start+'">'+ex.word+'</span>':''
+  const word=example&&ex?'<span class="rd-rule-word" lang="ar" dir="rtl" data-example="'+cls+'" data-ink="'+idx+'" data-at="'+ex.start+'">'+rdRunText(idx,ex.word,ex.start,cls)+'</span>':''
   return '<div class="rd-rule"><i style="background:var(--rd-ink'+cls+')"></i><span>'+rdRuleNames[cls-1]+'</span>'+word+'</div>'
  }
  const box='<div class="rd-rules '+(rd.white?'rd-white':'')+'">'
- const main=examples.size?'<b class="rd-legend-title">'+rdPlace()+'</b>'+box+[...examples.keys()].sort().map(k=>row(k,true)).join('')+'</div>':''
+ const title='<b class="rd-legend-title">'+rdPlace()+'</b>'
+ const main=examples.size?box+[...examples.keys()].sort().map(k=>row(k,true)).join('')+'</div>':'<small class="rd-note">В источнике для этого аята нет цветовых выделений.</small>'
  const extra=range(8).map(i=>i+1).filter(k=>!examples.has(k)).map(k=>row(k)).join('')
- const rest=extra?(main?'<b class="rd-legend-title">Другие обозначения</b>':'')+box+extra+'</div>':''
- const note=rdSupports?'Цвета адаптированы к фону. Отдельные надстрочные знаки могут сохранять цвет буквы.':'Браузер поддерживает список правил без подсветки в тексте.'
- return main+rest+'<small class="rd-note">Схема Dār al-Maʿrifa для Хафса. '+note+' Знаки остановки видны в обоих режимах.</small>'+rdTile('sources','Источники разметки','rdInfo')
+ const rest=extra?'<b class="rd-legend-title">'+(examples.size?'Другие обозначения':'Все обозначения')+'</b>'+box+extra+'</div>':''
+ const note='Цвет буквы обозначает правило чтения. Мягкая подсветка показывает отдельное правило для знака над буквой или под ней.'
+ return title+main+rest+'<small class="rd-note">Схема Dār al-Maʿrifa для Хафса. '+note+' Знаки остановки видны в обоих режимах.</small>'+rdTile('sources','Источники разметки','rdInfo')
 }
 function rdSources(){
  const note=(a,b,c)=>'<div class="rd-credit"><b>'+a+'</b><span>'+b+'</span><small>'+c+'</small></div>'
@@ -8512,7 +8556,7 @@ function rdPanelData(){
  if(tool)return tool
  if(rdPanel==='prefs')return ['Чтение Корана',rdPrefs(),'Готово','rdDismiss']
  if(rdPanel==='sources')return ['Источники',rdSources(),'Готово','rdDismiss']
- if(rdPanel==='legend')return ['Цвета таджвида',rdLegend(),rd.colors||!rdSupports?'Готово':'Включить подсветку',rd.colors||!rdSupports?'rdDismiss':'rdTurnOn']
+ if(rdPanel==='legend')return ['Цвета таджвида',rdLegend(),rd.colors?'Готово':'Включить подсветку',rd.colors?'rdDismiss':'rdTurnOn']
  if(rdPanel==='list')return ['Выбор суры','<label class="rd-search">'+I('find')+'<input id="rd-filter" type="search" aria-label="Поиск суры" placeholder="Название или номер" maxlength="60" autocomplete="off"></label><div id="rd-options">'+rdJumpRows()+'</div>','','']
  if(rdPanel==='jump')return ['Перейти к чтению',rdJump(),'Открыть','rdGo']
  if(rdPanel==='repeat')return ['Повторное чтение','<div class="rd-repeat"><b>Страница '+rdPage()+' уже прочитана</b><p>'+verseLabel(...rdRange(rdPage()))+'</p><small>Добавить ещё одно чтение за '+(markDay===today?'сегодня':dayStamp(markDay))+'? Первые даты аятов сохранятся.</small></div>','Записать повтор','rdRepeat']
@@ -8899,7 +8943,7 @@ function rdWordTable(i,kind,which=-1){
   const slot=kind==='review'&&which===j
   const hidden=slot?!rdMask.has(j):kind==='memory'&&word&&rdMask.has(j)
   const hard=kind==='hard'&&word&&rd.hard.includes(rdOrdinal(i,j))
-  const ink='<span data-ink="'+i+'" data-at="'+at+'"'+(hidden?' aria-hidden="true"':'')+'>'+raw+'</span>'
+  const ink='<span data-ink="'+i+'" data-at="'+at+'"'+(hidden?' aria-hidden="true"':'')+'>'+rdRunText(i,raw,at)+'</span>'
   const gap=at?rdText[i][at-1]:''
   if(!word||kind==='review'&&!slot)return gap+ink
   const label=kind==='hard'?(hard?'Снять отметку':'Отметить')+' · '+raw:hidden?'Открыть слово '+(j+1):'Скрыть · '+raw
@@ -9212,12 +9256,12 @@ function rdAct(a,k,l){
   else{rdPanel=rdPanelStack.pop();rdDrawPanel(true);rdBackScroll()}
   return true
  }
- if(a==='rdColors'){if(rdSupports){rd.colors=!rd.colors;render()}return true}
+ if(a==='rdColors'){rd.colors=!rd.colors;render();return true}
  if(a==='rdMode'||a==='rdSize'||a==='rdPref'||a==='rdTurnOn'){
   if(a==='rdMode')rsSetMode(v)
   if(a==='rdSize')rd.size=Math.max(22,Math.min(44,rd.size+v))
   if(a==='rdPref'&&['white','spacious','colors','hints'].includes(k))rd[k]=!rd[k]
-  if(a==='rdTurnOn'){rd.colors=rdSupports;rdClose(true)}
+  if(a==='rdTurnOn'){rd.colors=true;rdClose(true)}
   render()
   if(rdPanel)rdDrawPanel()
   return true
