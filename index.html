@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="application-version" content="2027.01.01.2">
+  <meta name="application-version" content="2027.01.01.3">
   <meta name="theme-color" content="#104e47">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org/js/telegram-web-app.js; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -3719,6 +3719,81 @@ html,body,main{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
   & .app button.tj-card[aria-pressed=false]:hover{border-color:var(--sea);filter:none}
  }
 }
+#qmRingStudy{
+ & .app .pagehead .mq-contact-toggle{display:none;border-radius:22px;gap:7px;min-height:44px;font-size:13px;font-weight:720;letter-spacing:-.25px;line-height:1.28;padding:8px 13px;color:var(--deep);background:var(--mint);max-width:100%}
+ & .app .mq-contact-toggle .q-ic{width:18px;height:18px}
+ & .mq-contact-card{
+  --plane-top:light-dark(#18a881,#a3efd0);--plane-front:light-dark(#06765d,#5bccaa);
+  --plane-back:light-dark(#014938,#288574);--plane-edge:light-dark(#298c7b,#3eac94);
+  --plane-line:light-dark(#ffffff7a,#ecfff5a8);--mq-gold:light-dark(#c58c34,#f9cf84);
+  position:relative;isolation:isolate;display:grid;align-content:center;min-width:0;gap:14px;grid-template-columns:minmax(0,1fr)
+ }
+ & .app .hubgroup .mq-contact-wide{
+  margin-top:20px;flex:auto;border:1px solid color-mix(in srgb,var(--mint) 60%,var(--edge));
+  border-radius:var(--rad);padding:clamp(17px,2.1cqw,24px);overflow:hidden;
+  background:radial-gradient(ellipse at 98% 0,color-mix(in srgb,var(--sea) 14%,transparent),transparent 68%),linear-gradient(130deg,var(--rw-wash),var(--page));
+  box-shadow:var(--rw-shade)
+ }
+ & .app .mq-contact-copy{display:grid;gap:7px}
+ & .app .mq-contact-copy :is(h2,h3){font-size:21px;letter-spacing:-.65px;font-weight:780;line-height:1.25;color:var(--txt);padding:0}
+ & .app .mq-contact-copy p{font-size:14px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+ & .mq-contact-card .mq-letter{display:block;color:var(--sea);width:100%;height:auto;overflow:visible;pointer-events:none}
+ & .mq-contact-wide .mq-letter{position:absolute;width:min(32%,157px);top:calc(50% - 104px);right:13px;z-index:-1}
+ & .mq-contact-wide .mq-contact-copy{padding-right:31%;align-content:center;min-height:95px}
+ & .app .mq-contact-cta,& :is(#landing,#boot) a.mq-contact-simple{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;
+  min-height:46px;font-size:14px;font-weight:750;line-height:1.35;letter-spacing:-.21px;
+  text-decoration:none;touch-action:manipulation;cursor:var(--mq-cursor,auto);
+  transition:transform .19s var(--ease),filter .17s
+ }
+ & .app .mq-contact-cta{padding:10px 12px;color:var(--page);border-radius:15px}
+ & :is(#landing,#boot) a.mq-contact-simple{padding:8px 12px;color:var(--sea);border-radius:14px;background:var(--mint)}
+ & :is(#landing,#boot):has([data-mq-contact]){align-content:safe center}
+ & :is(#landing,#boot):has([data-mq-contact]) :is(.download,.mq-contact-simple){width:min(100%,222px);min-height:46px}
+ & a[data-mq-contact]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+ & .mq-contact-card .mq-contact-cta .q-ic{width:20px;height:20px}
+ & .mq-contact-card small{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.45;font-weight:560;font-size:12px;text-align:center;text-wrap:balance}
+ & .mq-contact-card small .q-ic{width:14px;height:14px}
+ & .app #qa-dialog[data-name=contact]{width:min(100%,406px);background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--sea) 11%,transparent),transparent 72%),var(--page)}
+ & .app .mq-contact-close{position:absolute;z-index:2;right:14px;top:15px;width:44px;height:44px}
+ & .app .mq-contact-modal{padding:0 6px 5px;text-align:center;align-content:start}
+ & .mq-contact-modal .mq-letter{width:min(45%,155px);justify-self:center}
+ & .app .mq-contact-modal .mq-contact-copy{max-width:314px;justify-self:center;gap:8px;margin-bottom:4px}
+ & .app .mq-contact-modal h2{font-size:23px}
+ @container mq (min-width:700px){
+  & .app .hubgroup:has(> .mq-contact-wide){display:flex;flex-direction:column;align-self:stretch}
+ }
+ @container mq (max-width:870px){
+  & .app .mq-contact-wide .mq-contact-copy{padding-right:25%}
+  & .app .mq-contact-wide .mq-letter{width:28%;top:calc(50% - 89px);right:8px}
+  & .app .mq-contact-wide .mq-contact-copy h3{font-size:19px}
+ }
+ @container mq (max-width:699px){
+  & .app .pagehead .mq-contact-toggle{display:inline-flex}
+  & .app .hubgroup .mq-contact-wide{display:none}
+ }
+ @container mq (max-width:610px){
+  & .app #qa-dialog[data-name=contact]{width:100%}
+ }
+ @container mq (max-width:359px){
+  & .app .pagehead .mq-contact-toggle{font-size:12px;padding:8px 10px;gap:5px}
+  & .app .mq-contact-modal{padding-inline:1px}
+ }
+ @media (max-height:450px){
+  & :is(#landing,#boot):has([data-mq-contact]){padding:12px 18px;gap:9px}
+  & #landing:has([data-mq-contact]) #brandpic svg{display:block;width:40px;height:40px}
+  & #landing:has([data-mq-contact]) h1{font-size:22px}
+  & .app .mq-contact-modal .mq-letter{width:70px}
+  & .app .mq-contact-modal{gap:9px}
+  & .app .mq-contact-modal .mq-contact-copy{gap:5px}
+ }
+ @media (hover:hover){
+  & .app .mq-contact-card .mq-contact-cta:hover,& :is(#landing,#boot) a.mq-contact-simple:hover{filter:brightness(1.055)}
+  & .app .mq-contact-card:hover .mq-letter-fold{transform:translate(3px,-3px)}
+ }
+ & .mq-letter-fold{transition:transform .42s var(--ease)}
+ & .app .mq-contact-cta:active{transform:scale(.982)}
+}
 </style>
 <script>
 (()=>{
@@ -4235,7 +4310,7 @@ function hubItem(key,caption){
 }
 function settingsHub(){
  const goals=readerOnly()?(plan.goal[4]?'Прочитать '+pgWords(plan.goal[4],true)+' в день':'Выбрать цель'):plan.goal[0]?'Выучить '+ay(plan.goal[0])+' в день':plan.goal[2]?'Прочитать '+ay(plan.goal[2])+' в день':book.enabled&&plan.goal[4]?'Прочитать '+pgWords(plan.goal[4],true)+' в день':'Выбрать цель'
- return '<div class="pagehead apart"><h2>Настройки</h2></div><div class="hubgrid"><div class="hubgroup"><h3>Оформление</h3><section class="paper">'+hubItem('layout',safeText(modeName())+' · Настроить экраны')+hubItem('theme')+rdPreferenceRow()+hubItem('motion')+pgToggle()+'</section></div><div class="hubgroup"><h3>Занятия</h3><section class="paper">'+hubItem('goals',goals)+hubItem('loop','Интервалы в днях · '+intervals().join(', '))+hubItem('quiz',quizName())+hubItem('reminders',plan.active?plan.times.join(' · '):'Выключены')+'</section></div><div class="hubgroup"><h3>Прогресс</h3><section class="paper">'+hubItem('history','Посмотреть или отменить')+hubItem('storage','Резервная копия и перенос')+'</section></div></div>'
+ return '<div class="pagehead apart"><h2>Настройки</h2>'+contactToggle()+'</div><div class="hubgrid"><div class="hubgroup"><h3>Оформление</h3><section class="paper">'+hubItem('layout',safeText(modeName())+' · Настроить экраны')+hubItem('theme')+rdPreferenceRow()+hubItem('motion')+pgToggle()+'</section></div><div class="hubgroup"><h3>Занятия</h3><section class="paper">'+hubItem('goals',goals)+hubItem('loop','Интервалы в днях · '+intervals().join(', '))+hubItem('quiz',quizName())+hubItem('reminders',plan.active?plan.times.join(' · '):'Выключены')+'</section>'+contactCard()+'</div><div class="hubgroup"><h3>Прогресс</h3><section class="paper">'+hubItem('history','Посмотреть или отменить')+hubItem('storage','Резервная копия и перенос')+'</section></div></div>'
 }
 function layoutPanel(){
  const group=groups[section],active=tabs().includes(section),allowed=layout[group],list=section===3?homeOrder:Object.keys(fields[group])
@@ -4276,7 +4351,7 @@ function drawPanel(){
  if(busyClose)return
  shell.setAttribute('inert','')
  shade.hidden=false;dialog.dataset.name=settingsGroup
- dialog.innerHTML='<div class="sheethead"><span class="hubg '+settingsGroup+'">'+I(ic)+'</span><h2 id="qa-title">'+title+'</h2>'+ib('closePanel','x','Закрыть','circle')+'</div><div class="sheetbody '+(layoutMode?'layout-options':'setup')+'">'+contentPanel()+'</div><div class="error" id="mq-validation" role="alert" '+(err?'':'hidden')+'>'+err+'</div><div class="sheetfoot"><small class="row" aria-live="polite">'+I('checkSave')+'<span>'+savedLabel()+'</span></small>'+B('done','Готово','solid')+'</div>'
+ dialog.innerHTML=settingsGroup==='contact'?contactSheet():'<div class="sheethead"><span class="hubg '+settingsGroup+'">'+I(ic)+'</span><h2 id="qa-title">'+title+'</h2>'+ib('closePanel','x','Закрыть','circle')+'</div><div class="sheetbody '+(layoutMode?'layout-options':'setup')+'">'+contentPanel()+'</div><div class="error" id="mq-validation" role="alert" '+(err?'':'hidden')+'>'+err+'</div><div class="sheetfoot"><small class="row" aria-live="polite">'+I('checkSave')+'<span>'+savedLabel()+'</span></small>'+B('done','Готово','solid')+'</div>'
  if(!first)dialog.querySelector('.sheetbody').scrollTop=lastAction.startsWith('section:')||settingsGroup==='history'?0:bodyY
  if(layoutMode&&modeEdit){
   const btn=dialog.querySelector('[data-k="done"]')
@@ -4287,6 +4362,7 @@ function drawPanel(){
   const narrow=$('.surface').clientWidth<610
   animate(shade,[{opacity:0},{opacity:1}],220)
   animate(dialog,[{transform:narrow?'translateY(96%)':'translateY(22px) scale(.945)',opacity:.5},{transform:'none',opacity:1}],narrow?395:295)
+  if(settingsGroup==='contact')animate(dialog.querySelector('.mq-letter'),[{opacity:0,transform:'translate(-8px,6px)'},{opacity:1,transform:'none'}],390,{delay:90,fill:'backwards'})
   if(lastAction!=='welcome')dialog.querySelector('[data-k="closePanel"]').focus({preventScroll:true})
  }else{
   const fresh=dialog.querySelector('[data-k="'+lastAction+'"]')
@@ -4374,7 +4450,7 @@ function finishPanel(){
   cancelOpening()
   shade.classList.remove('releasing')
   busyClose=false;shell.removeAttribute('inert');syncChrome();if(requestRefresh)run()
-  const target=(task?.type==='quiz'&&shell.querySelector('[data-k="rate:0"],.rq-next'))||shell.querySelector('[data-k="'+focusKey+'"]')||shell.querySelector('nav [aria-current]')
+  const target=(task?.type==='quiz'&&shell.querySelector('[data-k="rate:0"],.rq-next'))||(focusKey==='adjust:contact'&&shell.querySelector('.mq-contact-wide a')?.getClientRects().length?shell.querySelector('.mq-contact-wide a'):shell.querySelector('[data-k="'+focusKey+'"]'))||shell.querySelector('nav [aria-current]')
   target?.focus({preventScroll:true})
  }
  if(exit&&fade){
@@ -4417,6 +4493,57 @@ function configAction(a,k,l){
 shade.addEventListener('click',e=>{
  if(e.target!==shade||busyClose||dragging)return
  lastAction='closePanel';finishPanel();persist()
+})
+// Both entry points open this channel's private inbox. Never add launch data,
+// a Telegram ID, tracker state or a prefilled message to this destination.
+const contactPath='/MyQuranProgressHelp?direct'
+const contactURL='https://t.me'+contactPath
+Object.assign(glyph,{
+ mqTalk:'<path d="M7 3.2h7.3a4.4 4.4 0 0 1 4.4 4.4v3.8a4.4 4.4 0 0 1-4.4 4.4H9l-4.5 3.1v-3.8a4.4 4.4 0 0 1-2-3.7V7.6A4.4 4.4 0 0 1 7 3.2Z"/><path d="M21.5 10.1v5.2a3.7 3.7 0 0 1-1.6 3.1v2.8l-3.8-2.7h-3.7m-5.8-9h.1m3.8 0h.1m3.8 0h.1"/>',
+ mqPlane:'<path fill="currentColor" stroke="none" d="M20.7 3.3c1.1-.4 1.8.25 1.52 1.92l-3 14.13c-.24 1-.85 1.36-1.73.84l-6.24-4.61c-.76-.55-.76-.9.03-1.6l6.58-6.14c.35-.32.13-.6-.31-.34L8.7 13.1c-.6.39-1.11.44-1.91.18l-4.52-1.39c-1.21-.38-1.16-1.13.26-1.7Z"/>',
+ mqPrivate:'<rect x="4.3" y="10.1" width="15.4" height="11" rx="3.1"/><path d="M7.2 10V7.4a4.8 4.8 0 1 1 9.6 0V10m-4.8 4.6v2.3"/>'
+})
+captions.contact=['Обратная связь','mqTalk']
+function contactToggle(){
+ return B('adjust:contact',I('mqTalk')+'Обратная связь','mq-contact-toggle','aria-haspopup="dialog" aria-controls="qa-dialog"')
+}
+function contactLink(small=false){
+ return '<a data-mq-contact class="cursor-interaction '+(small?'mq-contact-simple':'solid mq-contact-cta')+'" href="'+contactURL+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+I('mqPlane')+'Написать в поддержку</a>'
+}
+function contactArt(){
+ return `<svg class="mq-letter" aria-hidden="true" viewBox="0 0 174 114" fill="none">
+  <g stroke="currentColor" opacity=".19"><circle cx="92" cy="58" r="52"/><circle cx="92" cy="58" r="42" stroke-dasharray="2 4"/><path d="m92 3 16 16h23v23l16 16-16 16v23h-23l-16 16-16-16H53V74L37 58l16-16V19h23Z"/></g>
+  <g fill="currentColor"><circle cx="34" cy="35" r="1.75"/><circle cx="152" cy="51" r="1.6"/><circle cx="116" cy="98" r="1.4"/><path d="m57 13 1.8 5.3L64 20l-5.2 1.7L57 27l-1.8-5.3L50 20l5.2-1.7Z"/></g>
+  <path class="mq-flight" d="M4 74c10-15 33-14 40-3 13 21-19 27-16 8 3-17 33-6 44-22" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="3 5"/>
+  <g class="mq-letter-fold" stroke-linejoin="round" stroke-width="2">
+   <path fill="var(--plane-top)" stroke="var(--plane-top)" d="m49 48 88-26-61 40Z"/>
+   <path fill="var(--plane-back)" stroke="var(--plane-back)" d="m76 62 61-40-52 48-5 14Z"/>
+   <path fill="var(--plane-edge)" stroke="var(--plane-edge)" d="m80 84 5-14 14 8Z"/>
+   <path fill="var(--plane-front)" stroke="var(--plane-front)" d="m85 70 52-48-25 67Z"/>
+   <path d="m49 48 88-26-25 67-27-19 52-48-61 40Z" stroke="var(--plane-line)" stroke-width="1.1"/>
+  </g>
+  <path fill="var(--mq-gold)" d="m143 70 2.4 7.6L153 80l-7.6 2.4L143 90l-2.4-7.6L133 80l7.6-2.4ZM89 12l1.5 4.5L95 18l-4.5 1.5L89 24l-1.5-4.5L83 18l4.5-1.5Z"/>
+ </svg>`
+}
+function contactCard(modal=false){
+ const title=modal?'<h2 id="qa-title">Обратная связь</h2>':'<h3>Обратная связь</h3>'
+ return '<section class="mq-contact-card'+(modal?' mq-contact-modal':' mq-contact-wide')+'">'+
+  contactArt()+'<div class="mq-contact-copy">'+title+'<p>Задай вопрос, сообщи об ошибке или предложи идею в Telegram.</p></div>'+
+  contactLink()+'<small>'+I('mqPrivate')+'<span>Сообщения видны только тебе и поддержке</span></small></section>'
+}
+function contactSheet(){
+ return ib('closePanel','x','Закрыть','circle mq-contact-close')+'<div class="sheetbody">'+contactCard(true)+'</div>'
+}
+// The real link is also usable outside a WebView. target=_blank prevents
+// Telegram's SDK document handler from opening the same link a second time.
+app.addEventListener('click',e=>{
+ const link=e.target.closest('a[data-mq-contact]')
+ if(!link||e.defaultPrevented)return
+ if(busyClose||link.closest('[inert]')||link.href!==contactURL||e.detail>1){e.preventDefault();return}
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
+ if(typeof tg?.openTelegramLink==='function'&&tg.initData&&tg.isVersionAtLeast?.('6.1')){
+  try{tg.openTelegramLink(contactURL);e.preventDefault()}catch{}
+ }
 })
 let dragging=null,tapped='',suppressGrip=false
 const findRow=k=>dialog.querySelector('[data-row="'+k+'"]')
@@ -4522,7 +4649,12 @@ document.addEventListener('keydown',e=>{
   if(n!==i&&n>=0&&n<homeOrder.length){moveBlock(i,n);persist()}
  }
  if(e.key==='Tab'){
-  const focusable=Array.from(dialog.querySelectorAll('button:not(:disabled),input:not(:disabled):not([hidden]),textarea')),first=focusable[0],last=focusable.at(-1)
+  const focusable=Array.from(dialog.querySelectorAll('button:not(:disabled),input:not(:disabled):not([hidden]),textarea,a[data-mq-contact]')),first=focusable[0],last=focusable.at(-1)
+  // Safari can skip links during normal tab navigation. Both controls in
+  // the contact sheet must stay reachable with a physical keyboard.
+  if(settingsGroup==='contact' && (e.target===first||e.target===last)){
+   e.preventDefault();(e.target===first?last:first).focus({preventScroll:true});return
+  }
   if(!dialog.contains(e.target)||e.shiftKey&&e.target===first||!e.shiftKey&&e.target===last){
    e.preventDefault();(e.shiftKey?last:first).focus({preventScroll:true})
   }
@@ -7108,6 +7240,10 @@ function nativeClient(params){
   disableClosingConfirmation:()=>send('setup_closing_behavior',{need_confirmation:false}),
   setBackgroundColor(color){send('set_background_color',{color});api.backgroundColor=color},
   setHeaderColor(color){send('set_header_color',{color});api.headerColor=color},
+  openTelegramLink(url){
+   if(url!==contactURL)throw Error('contact')
+   send('open_tg_link',{path_full:contactPath})
+  },
   openLink(url){
    const u=new URL(url)
    if(u.origin!==location.origin||u.protocol!=='https:'||u.pathname!==location.pathname||u.search!=='?calendar=v2'||!u.hash.startsWith('#calendar='))throw Error('schedule')
@@ -10118,6 +10254,7 @@ function retryConnection(at,message){
  retry.onclick=()=>{if(!connected&&!loaded)location.reload()}
  at.querySelector('span,p').textContent=message
  at.append(retry)
+ if(!at.querySelector('[data-mq-contact]'))at.insertAdjacentHTML('beforeend',contactLink(true))
  return retry
 }
 async function start(){
@@ -10139,6 +10276,7 @@ async function start(){
   })
   clearTimeout(wait)
   $('#boot button')?.remove()
+  $('#boot [data-mq-contact]')?.remove()
   $('#boot span').textContent='Загружаю отметки…'
  }
  tg=window.Telegram?.WebApp||direct||nativeClient(params)
